@@ -14,4 +14,4 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 SKIP_BUILD_CHECKS=1
 COPY --from=build /app ./
 USER node
 EXPOSE 3000
-CMD ["npx", "next", "start"]
+CMD ["node", "scripts/run-next.mjs", "start"]

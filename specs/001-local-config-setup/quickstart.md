@@ -6,7 +6,7 @@ Comprueba la funcionalidad ya implementada. El formato de los mensajes está en
 ## Requisitos
 
 - Docker Desktop encendido, con Compose v2.
-- Para los tests: Python 3.13 y Node.js 20.12 o superior.
+- Para los tests: Python 3.13 con `microservices/requirements-dev.txt`, y Node.js 20.19 o superior.
 
 > El nombre del proyecto de Compose es fijo, así que un clon nuevo usa **los mismos volúmenes** que tu
 > copia de trabajo. En todos los escenarios con un clon agregá `-p onceo-check`, y antes detené tu copia

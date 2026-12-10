@@ -94,7 +94,7 @@ async def disconnect_oauth_user(credentials: HTTPAuthorizationCredentials = Depe
         # Decode and validate the token
         payload = jwt.decode(
             credentials.credentials,
-            config['api']['secret_key'],  # Use the same secret key as NextAuth
+            config["secrets"]["NEXTAUTH_SECRET"],  # Use the same secret key as NextAuth
             algorithms=["HS256"]
         )
     except jwt.ExpiredSignatureError:

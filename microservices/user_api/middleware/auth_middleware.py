@@ -21,7 +21,7 @@ class AuthMiddleware(BaseHTTPMiddleware):
             token = auth_header.split("Bearer ")[1]
             try:
                 # Decode the JWT
-                payload = jwt.decode(token, config["api"]["secret_key"], algorithms=["HS256"])
+                payload = jwt.decode(token, config["secrets"]["NEXTAUTH_SECRET"], algorithms=["HS256"])
                 request.state.user = payload  # Attach the decoded payload to the request state
             except jwt.ExpiredSignatureError:
                 return JSONResponse({"detail": "Token expired"}, status_code=401)

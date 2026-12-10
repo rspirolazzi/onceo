@@ -45,8 +45,9 @@ El mismo formato se usa en los servicios Python, en el frontend y al importar da
 
 | Función | Comportamiento |
 |---|---|
-| `load_config(service_dir, required=())` | Devuelve la configuración combinada, o termina con el error anterior |
+| `load_config(service, service_dir, required=())` | Devuelve la configuración combinada, o termina con el error anterior |
 | `require_env(name)` | Devuelve el valor de una variable, o termina con el error anterior |
+| `rabbitmq_credentials()` | Devuelve usuario y contraseña, o nada para usar el acceso por defecto |
 
 Los servicios siguen importando `config` y `get_config` desde su propio `config.py`.
 

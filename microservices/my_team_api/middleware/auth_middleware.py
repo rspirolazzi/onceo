@@ -21,7 +21,7 @@ class AuthMiddleware(BaseHTTPMiddleware):
             token = auth_header.split("Bearer ")[1]
             try:
                 # Decode the JWT
-                payload = jwt.decode(token, config["api"]["secret_key"], algorithms=["HS256"])
+                payload = jwt.decode(token, config["secrets"]["NEXTAUTH_SECRET"], algorithms=["HS256"])
                 if not '_id' in payload:
                     return JSONResponse({"detail": "Invalid token"}, status_code=401)
                 request.state.user = payload  # Attach the decoded payload to the request state

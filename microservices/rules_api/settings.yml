@@ -1,0 +1,19 @@
+# Non-secret settings, versioned in git. Secrets go in the .env file at the project root.
+mongodb:
+  uri: "mongodb://localhost:27017"
+  database: "rules_fuchibol"
+
+rabbitmq:
+  host: "localhost"
+  port: 5672
+  queue_teams: "fuchibol.rules.teams"
+  queue_players: "fuchibol.rules.players"
+  queue_fixtures_players_statistics: "fuchibol.rules.fixtures_players_statistics"
+  exchange_gateway: "fuchibol.gateway"
+  exchange_player: "fuchibol.rules"
+
+api:
+  #host: "0.0.0.0"
+  #port: 8004
+  name: Rules
+  code: rules

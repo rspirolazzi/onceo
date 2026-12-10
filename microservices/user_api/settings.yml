@@ -1,0 +1,16 @@
+# Non-secret settings, versioned in git. Secrets go in the .env file at the project root.
+mongodb:
+  uri: "mongodb://localhost:27017"
+  database: "users_fuchibol"
+
+rabbitmq:
+  host: "localhost"
+  port: 5672
+  exchange_gateway: fuchibol.gateway
+
+
+api:
+  host: "0.0.0.0"
+  port: 8003
+  name: Users
+  code: users

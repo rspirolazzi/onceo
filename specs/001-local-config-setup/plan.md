@@ -13,7 +13,7 @@ arrancar y, si falta alguno, se detiene y lo nombra. Las decisiones están en [r
 
 ## Technical Context
 
-**Language/Version**: Python 3.13 (backend); TypeScript 5 y Node.js 20.12 o superior (frontend)
+**Language/Version**: Python 3.13 (backend); TypeScript 5 y Node.js 20.19 o superior (lo pide Vitest) (frontend)
 
 **Primary Dependencies**: FastAPI, PyYAML y Next.js 15 con NextAuth 4, ya presentes. Nuevas:
 `python-dotenv`; en desarrollo, Vitest, Testing Library y jsdom

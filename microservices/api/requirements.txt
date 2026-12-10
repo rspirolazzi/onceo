@@ -4,3 +4,4 @@ pymongo
 pika
 pyyaml
 uvicorn
+python-dotenv

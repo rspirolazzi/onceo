@@ -25,8 +25,8 @@ app = FastAPI(lifespan=lifespan)
 app.prefix = "/api/v1"  # Set the prefix to /api
 logger = get_logger("gateway")
 db = get_database()
-# Load the token from config.yml
-VALID_TOKEN = config.get("TOKEN")
+# Always set: the service does not start without it
+VALID_TOKEN = config["secrets"]["X_TOKEN"]
 
 
 @app.middleware("http")

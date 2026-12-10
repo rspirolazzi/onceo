@@ -1,0 +1,15 @@
+# Non-secret settings, versioned in git. Secrets go in the .env file at the project root.
+api:
+  league: 1032
+  season: 2023
+rabbitmq:
+  host: localhost
+  port: 5672
+  exchange_name_teams: fuchibol.teams
+  exchange_name_players: fuchibol.players
+  exchange_name_fixtures: fuchibol.fixtures
+  routing_key: sync
+  routing_key_fixtures_players_statistics: players_statistics
+mongodb:
+  uri:  mongodb://localhost:27017
+  database: fetch_fuchibol
