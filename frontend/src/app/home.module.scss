@@ -1,0 +1,177 @@
+// Las bandas salen del Container del layout y ocupan todo el ancho
+.banda {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.titular,
+.subtitulo {
+  font-stretch: 115%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.titular {
+  margin: 0;
+  font-size: clamp(3.75rem, 11vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.subtitulo {
+  margin: 0 0 2.5rem;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.08;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--onceo-negro);
+  background: var(--onceo-terracota);
+
+}
+
+.heroTexto { position: relative; }
+
+.ronda {
+  position: absolute;
+  top: 50%;
+  right: -9vw;
+  width: min(56vw, 50rem);
+  transform: translateY(-50%);
+}
+
+.bajada {
+  max-width: 25rem;
+  margin: 1.75rem 0 2rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+.boton {
+  padding: 0.95rem 1.75rem;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--onceo-negro);
+  border-radius: 0.75rem;
+
+  &:hover { color: var(--onceo-negro); background: #fff; }
+}
+
+.enlace {
+  padding-block: 0.75rem;
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+
+  &:hover { color: inherit; text-decoration-thickness: 2px; }
+}
+
+.boton:focus-visible,
+.enlace:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.juego {
+  color: #fff;
+  background: var(--onceo-negro);
+}
+
+.dosColumnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: clamp(2.5rem, 8vw, 7rem);
+  align-items: center;
+}
+
+.pasos {
+  display: grid;
+  gap: 2rem;
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+
+  li {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    counter-increment: paso;
+
+    &::before {
+      grid-row: span 2;
+      color: var(--onceo-terracota);
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      content: counter(paso);
+    }
+  }
+
+  h3 { margin: 0 0 0.4rem; font-size: 1.5rem; }
+  p { margin: 0; color: #D9D4CF; font-size: 1.1rem; line-height: 1.5; }
+}
+
+.cancha { width: 100%; height: auto; }
+
+.goles { background: #fff; }
+
+.puntos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+
+  div { display: flex; flex-direction: column-reverse; }
+  dt { font-size: 1.15rem; font-weight: 500; }
+
+  dd {
+    margin: 0;
+    font-size: clamp(3.25rem, 8vw, 6.5rem);
+    font-stretch: 115%;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  div:last-child dd { color: var(--onceo-terracota); }
+}
+
+.nota { margin: 2rem 0 0; font-size: 1.1rem; }
+
+.origen {
+  background: var(--onceo-cielo);
+
+  .subtitulo { margin-bottom: 1.25rem; }
+  p { max-width: 42rem; margin: 0; font-size: 1.25rem; line-height: 1.55; }
+}
+
+@media (max-width: 767px) {
+  .hero { padding-bottom: 78vw; }
+
+  .ronda {
+    top: auto;
+    right: -14vw;
+    bottom: -26vw;
+    width: 92vw;
+    transform: none;
+  }
+
+  .dosColumnas { grid-template-columns: minmax(0, 1fr); }
+  .cancha { max-width: 22rem; margin-inline: auto; }
+  .puntos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

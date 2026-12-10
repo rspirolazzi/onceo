@@ -1,0 +1,106 @@
+name: fuchibol
+
+x-backend-env: &backend-env
+  MONGODB_URI: mongodb://mongo:27017
+  RABBITMQ_HOST: rabbitmq
+
+x-infra: &infra
+  mongo:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+  mongo:
+    image: mongo:7
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["mongo_data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: rabbitmq
+    ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672"]
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - ./docker/rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-fuchibol.conf:ro
+      - ./docker/rabbitmq/definitions.json:/etc/rabbitmq/definitions.json:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+    restart: unless-stopped
+
+  # Gateway: único punto de entrada al backend
+  api:
+    build: { context: ./microservices, args: { SERVICE: api } }
+    command: uvicorn main:app --host 0.0.0.0 --port 8000
+    environment: *backend-env
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: *infra
+    restart: unless-stopped
+
+  league_api:
+    build: { context: ./microservices, args: { SERVICE: league_api } }
+    command: uvicorn main:app --host 0.0.0.0 --port 8001
+    environment: { <<: *backend-env, SERVICE_HOST: league_api }
+    ports: ["127.0.0.1:8001:8001"]
+    depends_on: *infra
+    restart: unless-stopped
+
+  my_team_api:
+    build: { context: ./microservices, args: { SERVICE: my_team_api } }
+    command: uvicorn main:app --host 0.0.0.0 --port 8002
+    environment: { <<: *backend-env, SERVICE_HOST: my_team_api }
+    ports: ["127.0.0.1:8002:8002"]
+    depends_on: *infra
+    restart: unless-stopped
+
+  user_api:
+    build: { context: ./microservices, args: { SERVICE: user_api } }
+    command: uvicorn main:app --host 0.0.0.0 --port 8003
+    environment: { <<: *backend-env, SERVICE_HOST: user_api }
+    ports: ["127.0.0.1:8003:8003"]
+    depends_on: *infra
+    restart: unless-stopped
+
+  # Worker de puntajes (sin HTTP)
+  rules_api:
+    build: { context: ./microservices, args: { SERVICE: rules_api } }
+    environment: *backend-env
+    depends_on: *infra
+    restart: unless-stopped
+
+  # Carga los datos de ejemplo una vez y termina
+  seed:
+    build: { context: ./microservices, args: { SERVICE: fetch_rapidapi } }
+    command: python seed_dummy.py
+    environment: *backend-env
+    depends_on:
+      <<: *infra
+      league_api:
+        condition: service_started
+      my_team_api:
+        condition: service_started
+      rules_api:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    env_file: ./frontend/.env
+    environment:
+      API_URL: http://api:8000/api/v1
+      NEXTAUTH_URL: http://localhost:3000
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  rabbitmq_data:

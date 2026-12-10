@@ -1,0 +1,129 @@
+[Español](../es/docker.md) | **English** · [Home](../../README.en.md)
+
+# Running Onceo with Docker
+
+## Requirements
+
+- Docker Desktop running, with Compose v2.
+- Free ports: 3000, 8000 to 8003, 27017, 5672 and 15672.
+- Internet access for the first build (images, packages and Google fonts).
+
+## Configuration
+
+Frontend secrets live in `frontend/.env`. If the file does not exist:
+
+```powershell
+Copy-Item frontend/.env.example frontend/.env
+```
+
+| Variable | Value |
+|---|---|
+| `X_TOKEN` | Same as `TOKEN` in `microservices/api/config.yml` |
+| `NEXTAUTH_SECRET` | Same as `api.secret_key` in the `config.yml` of `user_api`, `my_team_api` and `rules_api` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Cloud OAuth credential |
+
+In Google Cloud, the credential must authorize this redirect URI:
+
+```
+http://localhost:3000/api/auth/callback/google
+```
+
+Compose overrides `API_URL` and `NEXTAUTH_URL` inside the container, so the same `.env` works with and without Docker.
+
+## Commands
+
+Build and start everything:
+
+```powershell
+docker compose up -d --build
+```
+
+Check the status. `seed` should read `Exited (0)`: it loads the data and finishes.
+
+```powershell
+docker compose ps -a
+```
+
+Stop, keeping the data:
+
+```powershell
+docker compose down
+```
+
+Stop and **delete the whole database**, including users and teams:
+
+```powershell
+docker compose down -v
+```
+
+Rebuild a service after changing its code:
+
+```powershell
+docker compose up -d --build league_api
+```
+
+## Services
+
+| Service | Address | Role |
+|---|---|---|
+| `frontend` | <http://localhost:3000> | Website (Next.js in production mode) |
+| `api` | <http://localhost:8000> | Gateway; requires the `X-TOKEN` header |
+| `league_api` | <http://localhost:8001/docs> | Teams, players and matches |
+| `my_team_api` | <http://localhost:8002/docs> | Users' teams |
+| `user_api` | <http://localhost:8003/docs> | Users |
+| `rules_api` | no port | Score calculation |
+| `seed` | no port | Initial load, runs once |
+| `mongo` | `localhost:27017` | Database |
+| `rabbitmq` | <http://localhost:15672> (`guest` / `guest`) | Messaging and dashboard |
+
+Ports are published on `127.0.0.1` only: other computers cannot reach them.
+
+## How it is put together
+
+- **`microservices/Dockerfile`** is shared by all Python services. The `SERVICE` argument selects the folder to package.
+- **`frontend/Dockerfile`** builds with `SKIP_BUILD_CHECKS=1` because the code has pre-existing type errors.
+- **`docker/rabbitmq/definitions.json`** creates exchanges, queues and bindings before the services start. This is required: the code does not bind the team, player and match queues.
+- **`wait_for_rabbitmq.py`** holds each service until RabbitMQ responds, including after a computer restart.
+- **Backend variables:** `MONGODB_URI`, `RABBITMQ_HOST` and `SERVICE_HOST` replace the `localhost` values in the `config.yml` files.
+
+## Sample data and scores
+
+`seed` publishes the JSON files in `microservices/fetch_rapidapi/dummy/` to RabbitMQ without using the external API. If the data is already there, it does nothing.
+
+Points go to players who are already in a team when the statistics are processed. To give a team created later its points:
+
+```powershell
+docker compose run --rm seed python seed_dummy.py --recalcular
+```
+
+It deletes the calculated scores (not users or teams) and generates them again. It takes about 40 seconds. Do not run two at once: scores would be counted twice. If that happens, run it once more.
+
+## Logs
+
+```powershell
+docker compose logs -f api frontend
+```
+
+Except for the gateway, Python services write their messages to an internal file:
+
+```powershell
+docker compose exec league_api tail -n 50 logs/app.log
+```
+
+Frontend logs include tokens and user data. Review them before sharing.
+
+## Troubleshooting
+
+| Symptom | What to check |
+|---|---|
+| `error during connect` | Docker Desktop is not running |
+| `port is already allocated` | Another program is using the port; close it or change the left-hand port in `docker-compose.yml` |
+| Empty lists | `docker compose logs seed`: the load may still be running |
+| Error 500 on every call | `X_TOKEN` does not match the gateway's `TOKEN` |
+| `Service ... not found` | The service did not register: `docker compose restart league_api` (or whichever is missing) |
+| Google shows `redirect_uri_mismatch` | The URI in [Configuration](#configuration) is not authorized |
+| Login returns an error | `NEXTAUTH_SECRET` does not match the backend's `secret_key` |
+
+## Before publishing it
+
+This setup is for local development. The `config.yml` files contain secrets and end up inside the images: do not push them to a public registry. Production needs external secrets, MongoDB and RabbitMQ credentials, and HTTPS.

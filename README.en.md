@@ -1,0 +1,139 @@
+[Español](README.md) | **English**
+
+# Onceo
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="frontend/public/brand/onceo-isologotipo-negativo.svg">
+  <img src="frontend/public/brand/onceo-isologotipo.svg" alt="Onceo" width="320">
+</picture>
+
+Onceo is a **fantasy football game for the Argentine league**. You build a team of real players and earn points for what they did in their matches: goals, clean sheets, cards, penalties and match rating.
+
+The included data covers the **2023 Copa de la Liga Profesional**: 28 teams, their squads and 204 matches, 111 of them with per-player statistics.
+
+The web interface is in Spanish. This guide uses the labels as they appear on screen.
+
+## What you can do
+
+| Section | What it is for | Account needed? |
+|---|---|---|
+| **Equipos** (teams) | Browse teams, their players and each player's statistics | No |
+| **Fixture 2023** | See matches by round, with score, cards, goals and ratings | No |
+| **Reglas** (rules) | Read the rules of the game | No |
+| **Mis equipos** (my teams) | Create your teams, pick players and starters, and see points | Yes |
+| **Perfil** (profile) | See your account details | Yes |
+
+## How to play
+
+1. Go to **Ingresar** (sign in) and sign in with your Google account.
+2. From the menu on your picture, choose **Mis equipos** (my teams), then **Crear equipo** (create team). Give it a name (unaccented letters, numbers and spaces).
+3. Use the **Armar plantel** (build squad) button to build the squad: up to 3 goalkeepers, 4 defenders, 4 midfielders and 4 attackers. Press **Guardar plantel** (save squad).
+4. Use the **Titulares y puntos** (starters and points) button to pick the 11 starters: up to 1 goalkeeper, 4 defenders, 4 midfielders and 4 attackers. They appear on the pitch.
+5. The same screen shows each player's points and the total. The total counts only the starters: if you change one, the total updates.
+
+Points arrive when matches are processed. If you build your team after that, you will see 0 until the administrator [recalculates the scores](docs/en/docker.md#sample-data-and-scores).
+
+## Game rules
+
+These are the rules the system applies today.
+
+### Team and squad
+
+- You can create several teams. The name needs at least 3 characters: unaccented letters, numbers and spaces.
+- A squad has up to **15 players**. You can save it before it is full.
+- There is no budget and no limit on players from the same club.
+- A player cannot appear twice in a squad. Because of a technical limitation, they cannot be in two Onceo teams at once either, even if the teams belong to different users.
+
+| Position | Squad (maximum) | Starters (maximum) |
+|---|---|---|
+| Goalkeepers | 3 | 1 |
+| Defenders | 4 | 4 |
+| Midfielders | 4 | 4 |
+| Attackers | 4 | 4 |
+| **Total** | **15** | **11** |
+
+### Starters
+
+- Within those limits you can play, for example, 4-4-2, 4-3-3 or 3-4-3.
+- **Only starters count** towards the team total. Substitutes' points are shown but not added.
+- You can change starters at any time, as often as you like.
+- When you add a starter, all the points they have earned during the season count, including those from matches when they were a substitute.
+
+### Points per match
+
+Each player gains or loses points for what they did in the real match:
+
+| Action | Points | Applies to |
+|---|---|---|
+| Match rating | 0 to 10 | Everyone with a rating |
+| Man of the match | +4 | The best rating in the match |
+| Goal | +4 | Attacker |
+| Goal | +6 | Midfielder |
+| Goal | +9 | Defender |
+| Goal | +12 | Goalkeeper |
+| Penalty goal | +3 extra | Everyone |
+| Away goal | +2 extra | Everyone |
+| Clean sheet | +3 | Goalkeeper who played |
+| Clean sheet | +2 | Defender who played |
+| Penalty saved | +4 | Goalkeeper |
+| Goal conceded | −1 per goal | Goalkeeper |
+| Yellow card | −2 | Everyone |
+| Red card | −4 | Everyone |
+| Missed penalty | −4 | Everyone |
+
+### Details
+
+- **Extras:** they are added to the value of the goal. A penalty scored by an away attacker is worth 4 + 3 + 2 = 9.
+- **Man of the match:** there is one per match, across both teams. If several players tie for the best rating, they all get the points.
+- **Clean sheet:** the team must not concede in the whole match. Players who did not come on get nothing.
+- **Captain:** this is whoever captained their club in the real match; you do not choose them. Only their rating is doubled.
+- **Position:** points use the player's position in that match, even if your squad lists them in another one.
+- **Own goals:** they do not cost points yet, because the data does not say who scored them.
+- **Negative scores:** these are possible when a player loses more points than they gain.
+
+### Example
+
+An away attacker who captains their club, with a 7.5 rating, two goals (one a penalty) and a yellow card:
+
+| Item | Points |
+|---|---|
+| Rating | 7.5 |
+| Captain: doubles the rating | +7.5 |
+| Two goals by an attacker | +8 |
+| One penalty goal | +3 |
+| Two away goals | +4 |
+| Yellow card | −2 |
+| **Total** | **28** |
+
+### Team total
+
+A player's score is the sum of all their matches in the season. The team total is the sum of its starters.
+
+## Not available yet
+
+The **Reglas** page lists the first six features as "Próximamente" (coming soon):
+
+- **Leagues:** public or private, to compete with friends.
+- **Automatic substitutions:** if a starter does not play, the substitute in that position comes in.
+- **Transfers:** a limited number per week.
+- **Own goals:** they will cost 2 points.
+- **Budget:** a limit for building the squad.
+- **Prizes:** for the best teams of the season.
+- **Email sign-up:** for now, Google is the only way in.
+
+## Try it on your computer
+
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and a configured `frontend/.env` file ([how to do it](docs/en/docker.md#configuration)). From the project folder:
+
+```powershell
+docker compose up -d --build
+```
+
+Then open <http://localhost:3000>. The initial data load takes about a minute.
+
+## Documentation
+
+- [Brand: logo, colors, typeface and voice](docs/en/brand.md)
+- [Run everything with Docker](docs/en/docker.md)
+- [Frontend](docs/en/frontend.md)
+- [Backend](docs/en/backend.md)

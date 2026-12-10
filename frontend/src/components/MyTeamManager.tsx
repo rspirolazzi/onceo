@@ -1,0 +1,207 @@
+'use client';
+import React, { useEffect, useState } from "react";
+import { apiFrontend } from "@/lib/frontend";
+import Link from "next/link";
+import { Table, Form, Row, Col } from "react-bootstrap";
+import { puesto } from "@/lib/etiquetas";
+import "./MyTeamManager.css"; // Estilos de la cancha
+import { Player } from "@/models/players";
+
+type Team = {
+    id: string;
+    name: string;
+};
+
+type MyTeamManagerProps = {
+    teamId: string;
+};
+
+const puntos = (valor: number) => valor.toLocaleString("es-AR", { maximumFractionDigits: 1 });
+
+export default function MyTeamManager({ teamId }: MyTeamManagerProps) {
+    const [team, setTeam] = useState<Team | null>(null);
+    const [players, setPlayers] = useState<Player[]>([]);
+    const [selectedPlayers, setSelectedPlayers] = useState<Set<string>>(new Set());
+    const [loading, setLoading] = useState(true);
+    const [highlightedPlayer, setHighlightedPlayer] = useState<string | null>(null); // Estado para el jugador resaltado
+
+    useEffect(() => {
+        async function fetchData() {
+            try {
+                const teamResponse = await apiFrontend.get<Team>(`/my-team/teams/${teamId}`);
+                setTeam(teamResponse.data);
+
+                const playersResponse = await apiFrontend.get<Player[]>(`/my-team/my-players/my-team/${teamId}`);
+                setPlayers(Array.isArray(playersResponse.data) ? playersResponse.data : []);
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            } finally {
+                setLoading(false);
+            }
+        }
+        fetchData();
+    }, [teamId]);
+
+    useEffect(() => {
+        if (players.length) {
+            setSelectedPlayers(players
+                .filter(player => player.starter)
+                .reduce((acc, player) => {
+                    acc.add(player._id);
+                    return acc;
+                }, new Set<string>()));
+        }
+    }, [players]);
+
+    const handleSwitchChange = async (playerId: string, position: string) => {
+        const positionLimits: any = {
+            Goalkeeper: 1,
+            Defender: 4,
+            Midfielder: 4,
+            Attacker: 4,
+        };
+
+        const totalLimit = 11;
+
+        const positionCount = Array.from(selectedPlayers).filter(
+            (id) => players.find((player) => player._id === id)?.statistics[0].games.position === position
+        ).length;
+
+        const isCurrentlySelected = selectedPlayers.has(playerId);
+
+        if (isCurrentlySelected) {
+            setSelectedPlayers((prev) => {
+                const updated = new Set(prev);
+                updated.delete(playerId);
+                return updated;
+            });
+        } else if (
+            selectedPlayers.size < totalLimit &&
+            positionCount < positionLimits[position]
+        ) {
+            setSelectedPlayers((prev) => new Set(prev).add(playerId));
+        } else {
+            return; // No hay lugar para otro titular en ese puesto
+        }
+
+        try {
+            if (!isCurrentlySelected) {
+                await apiFrontend.post(`/my-team/my-players/my-team/${teamId}/starter/${playerId}`, {});
+            } else {
+                await apiFrontend.delete(`/my-team/my-players/my-team/${teamId}/starter/${playerId}`);
+            }
+        } catch (error) {
+            console.error("Error updating player status:", error);
+        }
+    };
+
+    const handleMouseEnter = (playerId: string) => setHighlightedPlayer(playerId);
+    const handleMouseLeave = () => setHighlightedPlayer(null);
+
+    const getPlayersByPosition = (position: string) =>
+        Array.from(selectedPlayers)
+            .map((id) => players.find((player) => player._id === id))
+            .filter((player) => player?.statistics[0].games.position === position);
+
+    if (loading) return <p className="pt-4">Cargando equipo…</p>;
+
+    // Solo suman los titulares
+    const total = players
+        .filter((player) => selectedPlayers.has(player._id))
+        .reduce((acc, player) => acc + Number(player.current_score || 0), 0);
+
+    return (
+        <>
+            <h1>{team?.name ?? "Titulares"}</h1>
+            {!players.length ? (
+                <div className="aviso">
+                    <p>Este equipo todavía no tiene jugadores.</p>
+                    <Link href={`/my-team/${teamId}/view`} className="btn btn-primary">Armar plantel</Link>
+                </div>
+            ) : (
+                <Row className="g-4">
+                    <Col lg={7}>
+                        <p className="fs-5">
+                            <strong>{selectedPlayers.size} de 11</strong> titulares elegidos
+                        </p>
+                        <div className="tabla-marco">
+                            <Table>
+                                <thead>
+                                    <tr>
+                                        <th>Jugador</th>
+                                        <th className="text-center">Titular</th>
+                                        <th className="text-end d-none d-sm-table-cell">Partidos</th>
+                                        <th className="text-end">Puntos</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {players.map((player) => (
+                                        <tr
+                                            key={player.id}
+                                            onMouseEnter={() => handleMouseEnter(player._id)}
+                                            onMouseLeave={handleMouseLeave}
+                                            className={highlightedPlayer === player._id ? "fila-elegida" : ""}
+                                        >
+                                            <td>
+                                                <div className="d-flex align-items-center gap-3">
+                                                    <img className="foto-jugador" src={player.photo} alt="" />
+                                                    <div>
+                                                        <strong>{player.name}</strong>
+                                                        <div className="text-secondary">
+                                                            {puesto(player.statistics[0].games.position)}, {player.statistics[0].team.name}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <Form.Check
+                                                    type="switch"
+                                                    className="d-flex justify-content-center fs-5"
+                                                    id={`switch-${player.id}`}
+                                                    aria-label={`${player.name} es titular`}
+                                                    checked={selectedPlayers.has(player._id)}
+                                                    onChange={() =>
+                                                        handleSwitchChange(player._id, player.statistics[0].games.position)
+                                                    }
+                                                />
+                                            </td>
+                                            <td className="text-end d-none d-sm-table-cell">{player.games_played || 0}</td>
+                                            <td className={`text-end ${selectedPlayers.has(player._id) ? "fw-bold" : "text-secondary"}`}>{puntos(Number(player.current_score || 0))}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                                <tfoot>
+                                    <tr className="fs-5 fw-bold">
+                                        <td colSpan={2}>Total de los titulares</td>
+                                        <td className="d-none d-sm-table-cell" />
+                                        <td className="text-end">{puntos(total)}</td>
+                                    </tr>
+                                </tfoot>
+                            </Table>
+                        </div>
+                    </Col>
+                    <Col lg={5}>
+                        <div className="cancha">
+                            <div className="cancha-lineas" aria-hidden="true" />
+                            {["Attacker", "Midfielder", "Defender", "Goalkeeper"].map((position) => (
+                                <div className="cancha-fila" key={position}>
+                                    {getPlayersByPosition(position).map((player) => (
+                                        <div
+                                            key={player?.id}
+                                            className={`cancha-jugador ${highlightedPlayer === player?._id ? "destacado" : ""}`}
+                                            onMouseEnter={() => handleMouseEnter(player?._id!)}
+                                            onMouseLeave={handleMouseLeave}
+                                        >
+                                            <img src={player?.photo} alt="" />
+                                            <span>{player?.name}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            ))}
+                        </div>
+                    </Col>
+                </Row>
+            )}
+        </>
+    );
+}

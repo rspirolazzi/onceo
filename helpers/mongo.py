@@ -1,0 +1,12 @@
+def printhola():
+    print("Hello, World!")
+    print("This is a test.")
+    print("This is another test.")
+    print("This is a third test.")
+    print("This is a fourth test.")
+    print("This is a fifth test.")
+    print("This is a sixth test.")
+    print("This is a seventh test.")
+    print("This is an eighth test.")
+    print("This is a ninth test.")
+    print("This is a tenth test.")

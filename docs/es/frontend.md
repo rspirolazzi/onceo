@@ -1,0 +1,119 @@
+**Español** | [English](../en/frontend.md) · [Inicio](../../README.md)
+
+# Frontend
+
+Aplicación **Next.js 15** (App Router) con React 19 y TypeScript. Usa React Bootstrap y Sass para la interfaz, TanStack Table para las tablas, React Hook Form, Axios y NextAuth 4.
+
+## Estructura
+
+```
+frontend/
+├── models/MyTeams.ts          Tipo MyTeam
+└── src/
+    ├── app/                   Páginas y rutas de servidor
+    │   ├── api/auth/          NextAuth (login con Google)
+    │   └── api/v1/[...slug]/  Proxy hacia el gateway
+    ├── components/            Componentes
+    ├── lib/backend.ts         Cliente HTTP del servidor → gateway
+    ├── lib/etiquetas.ts       Traducción de puestos, estados y estadísticas
+    ├── lib/frontend.ts        Cliente HTTP del navegador → proxy
+    └── models/                Tipos de datos
+```
+
+| Ruta | Contenido | Datos (`/api/v1`) |
+|---|---|---|
+| `/` | Inicio | — |
+| `/teams` | Equipos | `/league/teams` |
+| `/teams/[team_id]/players` | Plantel | `/league/teams/{id}/players` |
+| `/teams/[team_id]/players/[player_id]/statistics` | Estadísticas | `/league/players/{id}` |
+| `/fixtures/[season]` | Partidos | `/league/fixtures/{season}` |
+| `/rules` | Reglas (texto fijo) | — |
+| `/auth/login` | Login con Google | — |
+| `/auth/register` | Formulario sin funcionar: usa un proveedor de email no configurado | — |
+| `/profile` | Datos de la sesión | — |
+| `/my-team`, `/my-team/new` | Listar y crear equipos | `/my-team/teams` |
+| `/my-team/[id]/view` | Armar el plantel | `/my-team/players`, `/my-team/my-players/my-team/{id}` |
+| `/my-team/[id]/manage` | Elegir titulares y ver puntos | `/my-team/my-players/my-team/{id}` |
+
+## Marca
+
+Los logos, colores, tipografía y reglas de uso están en el [manual de marca](marca.md). En el código, los colores y la tipografía se definen en `src/app/global.scss`, y los logos están en `public/brand/`.
+
+## Conexión con el backend
+
+El navegador nunca llama directo al backend:
+
+```
+Navegador ──/api/v1/...──▶ Next.js ──X-TOKEN──▶ Gateway :8000 ──▶ microservicio
+          Authorization: Bearer <jwt>
+```
+
+1. Los componentes usan `apiFrontend` (`lib/frontend.ts`), que agrega el JWT de la sesión si existe.
+2. `app/api/v1/[...slug]/route.ts` reenvía la llamada con `apiBackend`.
+3. `lib/backend.ts` apunta a `API_URL` y agrega `X-TOKEN`. Ambos quedan en el servidor.
+
+La primera parte de la ruta indica el servicio: `/api/v1/league/teams` llega a `league_api` como `/teams`.
+
+### Autenticación
+
+1. El usuario entra con Google mediante NextAuth.
+2. El callback `signIn` firma un JWT (HS256, 24 horas) con `NEXTAUTH_SECRET` y llama a `POST /users/oauth`, que crea o actualiza el usuario.
+3. El `_id` de MongoDB se incluye en un segundo JWT, guardado en `session.user.jwt`.
+4. `user_api` y `my_team_api` validan ese JWT con su `secret_key`, que debe ser igual a `NEXTAUTH_SECRET`.
+
+Si la sincronización con `user_api` falla, el login se rechaza.
+
+## Levantarlo en desarrollo
+
+Requisitos: Node.js 20 o superior y el backend funcionando. Lo más simple es levantar todo con [Docker](docker.md) y reemplazar solo el frontend. Desde la raíz del proyecto:
+
+```powershell
+docker compose up -d --build
+```
+
+```powershell
+docker compose stop frontend
+```
+
+Crear `.env` si no existe y completarlo:
+
+```powershell
+Copy-Item frontend/.env.example frontend/.env
+```
+
+| Variable | Descripción |
+|---|---|
+| `API_URL` | URL del gateway, con `/api/v1`. Local: `http://localhost:8000/api/v1` |
+| `X_TOKEN` | Igual a `TOKEN` en `microservices/api/config.yml` |
+| `NEXTAUTH_SECRET` | Igual a `api.secret_key` de los servicios |
+| `NEXTAUTH_URL` | URL pública de la web: `http://localhost:3000` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Credencial OAuth, con la redirección `http://localhost:3000/api/auth/callback/google` autorizada |
+
+`EMAIL_SERVER` y `EMAIL_FROM` pueden estar en el `.env`, pero el código actual no los usa.
+
+Instalar e iniciar:
+
+```powershell
+npm --prefix frontend install
+```
+
+```powershell
+npm --prefix frontend run dev
+```
+
+Para comprobar la conexión, <http://localhost:3000/api/v1/league/teams> debe devolver los 28 equipos.
+
+| Script | Uso |
+|---|---|
+| `npm run dev` | Desarrollo con Turbopack |
+| `npm run build` | Compilación, con validación de tipos y lint |
+| `npm run start` | Servir lo compilado |
+| `npm run lint` | ESLint |
+
+## Problemas conocidos
+
+- El código tiene errores de tipos (por ejemplo, `session.user.jwt` no está declarado), por lo que `npm run build` puede fallar. La imagen Docker los omite con `SKIP_BUILD_CHECKS=1`.
+- `lib/backend.ts` y los callbacks de NextAuth imprimen tokens y datos del usuario en la consola del servidor.
+- El JWT del backend vence a las 24 horas y la sesión web a los 30 días. Pasado un día hay que volver a entrar para usar **Mis equipos**.
+- El proxy reenvía el `Content-Length` original pero vuelve a serializar el cuerpo. Un cliente que envíe JSON con espacios (Postman, curl) puede quedar esperando. Los navegadores no se ven afectados.
+- `/default-avatar.png`, la imagen de respaldo del avatar, no existe en `public/`.
