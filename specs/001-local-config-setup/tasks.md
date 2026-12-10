@@ -67,8 +67,8 @@
 - [X] T026 [P] Actualizar `docs/es/backend.md` y `docs/en/backend.md`: configuración, prioridades, tests y problemas conocidos
 - [X] T027 [P] Actualizar `docs/es/docker.md` y `docs/en/docker.md`: preparar desde cero, migrar, reemplazar cada secreto y errores frecuentes
 - [X] T028 [P] Actualizar `docs/es/frontend.md`, `docs/en/frontend.md`, `README.md` y `README.en.md`
-- [ ] T029 Correr todos los tests y los escenarios 1 a 3 de quickstart.md en un clon con `-p onceo-check`
-- [ ] T030 Buscar secretos en los archivos versionados y comprobar SC-002 a SC-005
+- [X] T029 Correr todos los tests y los escenarios 1 a 3 de quickstart.md en un clon con `-p onceo-check`
+- [X] T030 Buscar secretos en los archivos versionados y comprobar SC-002 a SC-005
 - [ ] T031 Migrar la instalación actual con el escenario 4 de quickstart.md y comparar las cantidades (lo autoriza el responsable)
 
 ## Dependencies & Execution Order
