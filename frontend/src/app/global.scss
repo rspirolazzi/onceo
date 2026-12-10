@@ -1,0 +1,286 @@
+$white:    #fff !default;
+$gray-100: #f8f9fa !default;
+$gray-200: #e9ecef !default;
+$gray-300: #dee2e6 !default;
+$gray-400: #ced4da !default;
+$gray-500: #adb5bd !default;
+$gray-600: #6c757d !default;
+$gray-700: #495057 !default;
+$gray-800: #343a40 !default;
+$gray-900: #212529 !default;
+$black:    #000 !default;
+
+$blue:    #a3c9f1 !default; // Pastel blue
+$indigo:  #b5a3f1 !default; // Pastel indigo
+$purple:  #d4a3f1 !default; // Pastel purple
+$pink:    #f1a3c9 !default; // Pastel pink
+$red:     #f1a3a3 !default; // Pastel red
+$orange:  #f1c9a3 !default; // Pastel orange
+$yellow:  #f1e3a3 !default; // Pastel yellow
+$green:   #a3f1a3 !default; // Pastel green
+$teal:    #a3f1d4 !default; // Pastel teal
+$cyan:    #a3eaf1 !default; // Pastel cyan
+
+// Marca Onceo (paleta Ánfora)
+$onceo-terracota: #F0531C;
+$onceo-negro:     #17130F;
+$onceo-cielo:     #A8D4EC;
+$onceo-niebla:    #F2F3F5;
+$onceo-enlace:    #B83A0E; // terracota oscura: contraste suficiente para texto
+
+$primary:             $onceo-terracota;
+$info:                #1F6E96; // cielo oscuro: se usa como color de texto
+$secondary:           #5B544E;
+$success:             #1F7A4D;
+$warning:             #F2B705;
+$danger:              #B3152B;
+$body-bg:             $onceo-niebla;
+$body-color:          $onceo-negro;
+$link-color:          $onceo-enlace;
+$nav-link-color:      $onceo-negro;
+$nav-link-hover-color: $onceo-enlace;
+$font-family-sans-serif: var(--font-archivo), system-ui, sans-serif;
+$headings-font-weight: 700;
+
+$card-bg:                  #FFFFFF;
+$card-cap-bg:              transparent;
+$card-border-color:        #D9DCE1;
+$modal-content-bg:         #FFFFFF;
+$border-radius:            0.6rem;
+$btn-border-radius:        0.6rem;
+$btn-font-weight:          600;
+$table-bg:                 #FFFFFF;
+$table-striped-bg:         #F7F8FA;
+$table-border-color:       #D9DCE1;
+$table-cell-padding-y:     0.65rem;
+$input-bg:                 #FFFFFF;
+$form-check-input-border:  1px solid #7B746D;
+$nav-tabs-link-active-bg:  #FFFFFF;
+$font-size-base: 0.87rem; // 14px
+
+// Import Bootstrap's SCSS
+@import "~bootstrap/scss/bootstrap";
+
+
+:root {
+  --onceo-terracota: #{$onceo-terracota};
+  --onceo-negro: #{$onceo-negro};
+  --onceo-cielo: #{$onceo-cielo};
+  --onceo-niebla: #{$onceo-niebla};
+}
+
+// Evita el scroll horizontal de las bandas de ancho completo
+body { overflow-x: clip; }
+
+// En celular, el menú entra en una sola línea
+@media (max-width: 575px) {
+  header .nav { margin-inline: -0.4rem; }
+  header .nav-link { padding-inline: 0.4rem; }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// Pantallas internas
+.interior {
+  padding-bottom: 5rem;
+
+  h1 {
+    margin: 2rem 0 1.5rem;
+    font-size: clamp(2.1rem, 5vw, 3.25rem);
+    font-stretch: 115%;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+}
+
+header .nav-link.active { font-weight: 700; color: $onceo-negro; }
+
+.tabla-marco {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid $card-border-color;
+  border-radius: $border-radius;
+
+  > .table {
+    margin: 0;
+    vertical-align: middle;
+    > tbody > tr:last-child > td { border-bottom: 0; }
+  }
+
+  thead th { vertical-align: top; }
+}
+
+.fila-elegida > td { --bs-table-bg-state: #{$onceo-cielo}; --bs-table-bg-type: #{$onceo-cielo}; }
+
+// Orden de columnas
+.boton-orden {
+  padding: 0 0 0.35rem;
+  color: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+}
+
+.foto-jugador {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: cover;
+  background: $onceo-niebla;
+  border-radius: 50%;
+}
+
+.tarjeta-amarilla,
+.tarjeta-roja {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.85rem;
+  margin-right: 0.2rem;
+  vertical-align: -0.1em;
+  background: $warning;
+  border-radius: 2px;
+}
+.tarjeta-roja { background: $danger; }
+
+// Calificación: solo se destacan las buenas
+.calificacion {
+  display: inline-block;
+  min-width: 2.4rem;
+  padding: 0.1rem 0.4rem;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 0.35rem;
+}
+.calificacion-buena { background: $onceo-cielo; }
+.calificacion-muy-buena { color: #fff; background: $onceo-negro; }
+.calificacion-excelente { background: $onceo-terracota; }
+
+.aviso {
+  max-width: 36rem;
+  padding: 2rem;
+  font-size: 1.1rem;
+  background: #fff;
+  border: 1px solid $card-border-color;
+  border-radius: $border-radius;
+
+  p:last-child { margin: 0; }
+}
+
+// Equipos
+.escudos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    height: 100%;
+    padding: 1.5rem 1rem;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid $card-border-color;
+    border-radius: $border-radius;
+
+    &:hover { border-color: $onceo-negro; }
+  }
+
+  img { width: 5rem; height: 5rem; object-fit: contain; }
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+
+  div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  dt { font-weight: 400; color: $secondary; }
+  dd { margin: 0; font-size: 1.4rem; font-weight: 700; }
+}
+
+// Pie
+.pie {
+  padding-block: 2.5rem;
+  color: #fff;
+  background: $onceo-negro;
+
+  > .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2.5rem;
+  }
+
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  a { padding-block: 0.6rem; color: #fff; }
+  p { margin: 0; color: #D9D4CF; }
+}
+
+// Mis equipos
+.mis-equipos {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid $card-border-color;
+    border-radius: $border-radius;
+  }
+}
+
+.plantel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.5rem;
+
+  section {
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid $card-border-color;
+    border-radius: $border-radius;
+  }
+
+  ul { margin: 0 0 1rem; padding: 0; list-style: none; }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid $card-border-color;
+  }
+}
+
+.reglas {
+  max-width: 46rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+
+  section { margin-bottom: 3rem; }
+  .table td:last-child, .table th:last-child { font-weight: 700; text-align: right; white-space: nowrap; }
+}

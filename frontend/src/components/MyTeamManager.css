@@ -1,0 +1,86 @@
+/* Cancha en los colores de Onceo: las filas van de los delanteros al arquero */
+.cancha {
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    aspect-ratio: 2 / 3;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding: 1.25rem 0.75rem;
+    background-color: var(--onceo-negro);
+    border-radius: 0.6rem;
+}
+
+/* Círculo central y mitad de cancha */
+.cancha-lineas {
+    position: absolute;
+    inset: 0.75rem;
+    border: 2px solid #5E554D;
+}
+
+.cancha-lineas::before {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    border-top: 2px solid #5E554D;
+    content: "";
+}
+
+.cancha-lineas::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 28%;
+    aspect-ratio: 1;
+    border: 2px solid #5E554D;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    content: "";
+}
+
+.cancha-fila {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.cancha-jugador {
+    display: flex;
+    flex: 0 1 25%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.cancha-jugador img {
+    width: 3.1rem;
+    height: 3.1rem;
+    object-fit: cover;
+    background: #fff;
+    border: 3px solid #fff;
+    border-radius: 50%;
+}
+
+.cancha-jugador span {
+    max-width: 100%;
+    padding-inline: 0.2rem;
+    overflow-wrap: anywhere;
+    background: var(--onceo-negro);
+}
+
+.cancha-jugador.destacado img {
+    border-color: var(--onceo-terracota);
+}
+
+.cancha-jugador.destacado span {
+    color: var(--onceo-terracota);
+}

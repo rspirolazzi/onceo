@@ -1,0 +1,197 @@
+{
+  "users": [
+    {
+      "name": "guest",
+      "password_hash": "sYuNGyNuk3kpriDSA2DJKZ4vd+a6XWLhPOzBcyVHmDp1/b2Y",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "administrator"
+      ]
+    }
+  ],
+  "vhosts": [
+    {
+      "name": "/"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "guest",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "fuchibol.gateway",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.teams",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.players",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.fixtures",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.rules",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "fuchibol.gateway",
+      "vhost": "/",
+      "durable": false,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.teams",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.players",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.my-players",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.fixtures",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.fixtures_players_statistics",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.rules.fixtures_players_statistics",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "fuchibol.my_fixtures_rule_players_statistics",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "fuchibol.gateway",
+      "vhost": "/",
+      "destination": "fuchibol.gateway",
+      "destination_type": "queue",
+      "routing_key": "",
+      "arguments": {}
+    },
+    {
+      "source": "fuchibol.teams",
+      "vhost": "/",
+      "destination": "fuchibol.teams",
+      "destination_type": "queue",
+      "routing_key": "sync",
+      "arguments": {}
+    },
+    {
+      "source": "fuchibol.players",
+      "vhost": "/",
+      "destination": "fuchibol.players",
+      "destination_type": "queue",
+      "routing_key": "sync",
+      "arguments": {}
+    },
+    {
+      "source": "fuchibol.players",
+      "vhost": "/",
+      "destination": "fuchibol.my-players",
+      "destination_type": "queue",
+      "routing_key": "sync",
+      "arguments": {}
+    },
+    {
+      "source": "fuchibol.fixtures",
+      "vhost": "/",
+      "destination": "fuchibol.fixtures",
+      "destination_type": "queue",
+      "routing_key": "sync",
+      "arguments": {}
+    },
+    {
+      "source": "fuchibol.fixtures",
+      "vhost": "/",
+      "destination": "fuchibol.fixtures_players_statistics",
+      "destination_type": "queue",
+      "routing_key": "players_statistics",
+      "arguments": {}
+    },
+    {
+      "source": "fuchibol.fixtures",
+      "vhost": "/",
+      "destination": "fuchibol.rules.fixtures_players_statistics",
+      "destination_type": "queue",
+      "routing_key": "players_statistics",
+      "arguments": {}
+    },
+    {
+      "source": "fuchibol.rules",
+      "vhost": "/",
+      "destination": "fuchibol.my_fixtures_rule_players_statistics",
+      "destination_type": "queue",
+      "routing_key": "players_statistics",
+      "arguments": {}
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+fastapi
+motor
+aio_pika
+pyyaml
+uvicorn

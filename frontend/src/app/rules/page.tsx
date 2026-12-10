@@ -1,0 +1,114 @@
+export default function RulesPage() {
+    return (
+        <div className="reglas">
+            <h1>Reglas del juego</h1>
+            <section>
+                <h2>1. Armá tu equipo</h2>
+                <p>
+                    Elegí jugadores de la liga argentina: hasta 3 arqueros, 4 defensores, 4 mediocampistas y 4 delanteros.
+                    Después definí los 11 titulares.
+                </p>
+            </section>
+            <section>
+                <h2>2. Puntuación</h2>
+                <p>
+                    Tus jugadores suman o restan según lo que hicieron en cada partido real. El total de tu equipo cuenta solo a los 11 titulares.
+                </p>
+                <table className="table mt-4">
+                    <thead>
+                        <tr>
+                            <th>Acción</th>
+                            <th>Puntos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Calificación Onceo</td>
+                            <td>0 a 10 puntos</td>
+                        </tr>
+                        <tr>
+                            <td>Figura de la cancha</td>
+                            <td>+4</td>
+                        </tr>
+                        <tr>
+                            <td>Gol convertido por delantero</td>
+                            <td>+4</td>
+                        </tr>
+                        <tr>
+                            <td>Gol convertido por volante</td>
+                            <td>+6</td>
+                        </tr>
+                        <tr>
+                            <td>Gol convertido por defensor</td>
+                            <td>+9</td>
+                        </tr>
+                        <tr>
+                            <td>Gol convertido por arquero</td>
+                            <td>+12</td>
+                        </tr>
+                        <tr>
+                            <td>Gol de penal</td>
+                            <td>+3 adicionales</td>
+                        </tr>
+                        <tr>
+                            <td>Gol de visitante</td>
+                            <td>+2 adicionales</td>
+                        </tr>
+                        <tr>
+                            <td>Valla invicta (arquero)</td>
+                            <td>+3</td>
+                        </tr>
+                        <tr>
+                            <td>Valla invicta (defensor)</td>
+                            <td>+2</td>
+                        </tr>
+                        <tr>
+                            <td>Penal atajado</td>
+                            <td>+4</td>
+                        </tr>
+                        <tr>
+                            <td>Goles recibidos (arquero)</td>
+                            <td>-1 por gol</td>
+                        </tr>
+                        <tr>
+                            <td>Tarjeta amarilla</td>
+                            <td>-2</td>
+                        </tr>
+                        <tr>
+                            <td>Tarjeta roja</td>
+                            <td>-4</td>
+                        </tr>
+                        <tr>
+                            <td>Penal errado</td>
+                            <td>-4</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p className="mt-4">
+                    <strong>Figura de la cancha:</strong> es el jugador con la mejor calificación del partido. Si hay empate, suman todos los que la comparten.
+                </p>
+                <p>
+                    <strong>Valla invicta:</strong> suman los arqueros y defensores que jugaron, si su equipo no recibió goles en todo el partido.
+                </p>
+                <p>
+                    <strong>Capitán:</strong> quien fue capitán de su equipo en el partido real duplica únicamente su Calificación Onceo. Las demás acciones se suman o restan normalmente.
+                </p>
+                <p>
+                    <strong>Penalidades adicionales:</strong> Si un jugador que no es arquero ocupa el arco, no se le asignan puntos por goles recibidos ni por atajar penales.
+                </p>
+            </section>
+            <section>
+                <h2>3. Próximamente</h2>
+                <p>Estas funciones todavía no están disponibles:</p>
+                <ul>
+                    <li><strong>Ligas:</strong> públicas o privadas, para competir con amigos.</li>
+                    <li><strong>Suplentes automáticos:</strong> si un titular no juega, entra el suplente de su puesto.</li>
+                    <li><strong>Transferencias:</strong> una cantidad limitada por semana.</li>
+                    <li><strong>Goles en contra:</strong> van a restar 2 puntos.</li>
+                    <li><strong>Presupuesto:</strong> un límite para armar el plantel.</li>
+                    <li><strong>Premios:</strong> para los mejores equipos de la temporada.</li>
+                </ul>
+            </section>
+        </div>
+    );
+}
