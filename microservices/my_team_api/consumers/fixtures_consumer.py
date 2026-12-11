@@ -16,9 +16,8 @@ async def consume_fixtures_players_statistics():
         async with message.process():
             try:
                 statistics = strip(json.loads(message.body.decode()))
-                #await my_player_service.calculate_player_score({"fixture.id": statistics["fixture_id"]}, statistics["statistics"])
                 await my_fixture_service.update_player_score(statistics)
-                logger.info(f"Processed player statistics: {statistics}")
+                logger.info("Processed the score of player %s", statistics.get("player_id"))
             except json.JSONDecodeError:
                 logger.error("Invalid JSON format in message body.")
                 continue

@@ -35,6 +35,9 @@ class MongoDB:
     @classmethod
     async def initialize_database(cls):
         db = cls.get_database()
+        # Squads from before spec 004 move into their team
+        from migrations import migrate_squads
+        await migrate_squads(db)
         # Images and injury status saved before they were removed (data_policy.py)
         await clean_database_async(db)
         # Verificar y crear la colección "teams" si no existe

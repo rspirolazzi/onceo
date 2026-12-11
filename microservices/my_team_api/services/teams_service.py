@@ -1,8 +1,6 @@
 from mongo import MongoDB
 from bson import ObjectId  # Importar ObjectId para manejar conversiones
 from .base_service import Service
-from .players_service import PlayersService
-players_service = PlayersService()
 
 class TeamsService(Service):
     def __init__(self):
@@ -25,17 +23,13 @@ class TeamsService(Service):
         return [self.serialize(team) for team in teams]
     
     async def delete_team(self, team_id, user_id:ObjectId):
-        result = await self.collection.delete_one({"_id": team_id, 'user_id':user_id})
-        if result.deleted_count:
-            await self.db["my-players"].delete_many({"my_team_id": str(team_id)})
-        return result
+        # The squad lives inside the team and goes with it
+        return await self.collection.delete_one({"_id": team_id, 'user_id':user_id})
 
     async def delete_all(self, user_id: ObjectId):
-        """Every team of the user and their squads."""
-        ids = [team["_id"] async for team in self.collection.find({"user_id": user_id}, {"_id": 1})]
-        await self.db["my-players"].delete_many({"my_team_id": {"$in": [str(i) for i in ids]}})
-        await self.collection.delete_many({"user_id": user_id})
-        return len(ids)
+        """Every team of the user, with their squads."""
+        result = await self.collection.delete_many({"user_id": user_id})
+        return result.deleted_count
 
     async def upsert_team(self, team):
         existing = await self.collection.find_one({"id": team["id"]})
