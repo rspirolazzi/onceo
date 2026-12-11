@@ -1,0 +1,46 @@
+# Moves the data of an installation that still uses the former project name.
+# Only used together with the main file. See docs/en/rename-migration.md.
+#
+#   docker compose -f docker-compose.yml -f docker/migration/docker-compose.yml run --rm --build rename-migration
+
+services:
+  # MongoDB over a temporary copy inside the container: MongoDB always writes to its folder,
+  # even when only reading. A non-empty lock means the original is running or was not closed
+  # properly, so it is not copied: rename_migration checks it again and explains what to do.
+  old-mongo:
+    image: mongo:7
+    entrypoint: ["bash", "-ec"]
+    command:
+      - |
+        rm -rf /snapshot
+        mkdir /snapshot
+        if [ -e /old/WiredTiger ] && [ ! -s /old/mongod.lock ]; then
+          cp -r /old/. /snapshot/
+        fi
+        exec mongod --dbpath /snapshot --bind_ip_all --quiet
+    volumes: ["old_mongo_data:/old:ro"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 15m # the copy comes first
+    restart: "no"
+
+  rename-migration:
+    build: { context: ./microservices, args: { SERVICE: rename_migration } }
+    entrypoint: ["python", "main.py"]
+    command: ["${OLD_MONGO_VOLUME:-fuchibol_mongo_data}"]
+    volumes: ["old_mongo_data:/old:ro"]
+    network_mode: service:old-mongo # MongoDB only accepts a shutdown from localhost
+    depends_on:
+      mongo:
+        condition: service_healthy
+      old-mongo:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  old_mongo_data:
+    external: true
+    name: ${OLD_MONGO_VOLUME:-fuchibol_mongo_data}
