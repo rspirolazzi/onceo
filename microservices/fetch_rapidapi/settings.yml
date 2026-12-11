@@ -8,6 +8,7 @@ rabbitmq:
   exchange_name_teams: onceo.teams
   exchange_name_players: onceo.players
   exchange_name_fixtures: onceo.fixtures
+  queue_statistics: onceo.rules.fixtures_players_statistics
   routing_key: sync
   routing_key_fixtures_players_statistics: players_statistics
 mongodb:

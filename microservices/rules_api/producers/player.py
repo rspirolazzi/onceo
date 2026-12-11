@@ -23,7 +23,7 @@ async def publish_player_to_exchange(player:dict):
 
             # Publicar el mensaje
             await exchange.publish(
-                aio_pika.Message(body=json.dumps(message).encode()),
+                aio_pika.Message(body=json.dumps(message).encode(), delivery_mode=aio_pika.DeliveryMode.PERSISTENT),
                 routing_key="players_statistics"
             )
             logger.info(f"Message sent to exchange '{exchange_name}': {message}")
