@@ -221,7 +221,7 @@ El usuario decide quién juega. Onceo no informa lesiones y lo aclara en las reg
 - **FR-016**: Un usuario MUST NOT poder modificar datos de la liga.
 - **FR-017**: El sistema MUST NOT mostrar ni guardar si un jugador está lesionado.
 - **FR-018**: La página Reglas y los dos `README` MUST aclarar la responsabilidad del usuario sobre sus
-  titulares. El cálculo de puntajes MUST NOT cambiar.
+  titulares, y MUST dejar de anunciar premios. El cálculo de puntajes MUST NOT cambiar.
 
 **Calidad**
 

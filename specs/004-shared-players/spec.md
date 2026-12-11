@@ -18,10 +18,13 @@ con público abierto el primero que elige a un jugador se lo quita a los demás.
   equipo se queda sin nada.
 - **Los puntos llegarían a uno solo**: cuando se procesa un partido, se actualiza un único equipo por
   jugador.
-- **Los puntos dependen de cuándo se armó el equipo**: quien elige a un jugador después de un partido ve 0,
-  aunque las reglas dicen que suma todo lo acumulado en la temporada.
+- **Los puntos que se ven dependen de cuándo se armó el equipo**: quien elige a un jugador después de un
+  partido ve 0, y otro usuario ve los puntos reales del mismo jugador.
 - **El servidor confía en el navegador**: los límites del plantel solo se controlan en la pantalla, y los
   puntos se guardan como llegan.
+
+Esta especificación trata los puntos **del jugador**. Cuáles suma cada **equipo**, fecha por fecha, lo define
+la [005](../005-matchday-calendar/spec.md).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -80,8 +83,8 @@ comparar los puntos.
 
 1. **Given** un jugador en varios equipos, **When** se procesa un partido suyo, **Then** todos muestran los
    mismos puntos y la misma cantidad de partidos.
-2. **Given** un jugador con puntos acumulados, **When** lo agrego a mi plantel, **Then** veo sus puntos sin
-   que el administrador recalcule.
+2. **Given** un jugador con puntos acumulados, **When** lo agrego a mi plantel, **Then** veo los puntos que
+   lleva en la temporada sin que el administrador recalcule.
 3. **Given** un equipo con titulares, **When** cambian los puntos de un jugador, **Then** el total suma solo
    a los titulares.
 4. **Given** una carga de puntajes recalculada, **When** termina, **Then** todos los equipos muestran los
@@ -143,7 +146,7 @@ Nadie puede guardar un plantel que no cumple las reglas ni inventar puntos, aunq
   tienen, sin importar cuándo se agregó.
 - **FR-008**: Los puntos MUST venir solo del cálculo del sistema. MUST ignorarse cualquier valor enviado por
   el usuario.
-- **FR-009**: El total de un equipo MUST sumar solo a los titulares.
+- **FR-009**: El total de un equipo MUST sumar solo a los titulares, según la especificación 005.
 - **FR-010**: El cálculo de puntajes y los valores de las reglas MUST NOT cambiar.
 
 **Reglas**
@@ -160,7 +163,7 @@ Nadie puede guardar un plantel que no cumple las reglas ni inventar puntos, aunq
 - **FR-015**: Los endpoints afectados MUST mantener su autenticación y el control de dueño de la
   especificación 003.
 - **FR-016**: Los dos `README` y la documentación del backend en español e inglés MUST dejar de mencionar la
-  limitación, y MUST explicar que los puntos acumulados se ven al agregar un jugador.
+  limitación, y MUST explicar que los puntos acumulados del jugador se ven al agregarlo.
 - **FR-017**: Los tests MUST cubrir el mismo jugador en varios equipos, el error al guardar, los puntos
   iguales, los límites y los puntos enviados por el usuario.
 
@@ -180,27 +183,26 @@ Nadie puede guardar un plantel que no cumple las reglas ni inventar puntos, aunq
 - **SC-003**: Ningún error provocado durante el guardado deja un equipo sin su plantel anterior.
 - **SC-004**: Un jugador recién agregado muestra sus puntos acumulados en la primera carga de la pantalla.
 - **SC-005**: El 100 % de los planteles y titulares que no cumplen las reglas se rechaza.
-- **SC-006**: Los equipos existentes conservan el 100 % de sus jugadores y titulares. Su total es igual al de
-  antes, salvo que les faltaran puntos por haberse armado después de un partido.
+- **SC-006**: Los equipos existentes conservan el 100 % de sus jugadores y titulares.
 
 ## Assumptions
 
 - No hay límite de equipos por usuario ni de veces que se elige un jugador, como hoy.
-- Se mantiene la regla actual: al poner un titular suma todo lo acumulado en la temporada, también de
-  partidos en los que era suplente o no estaba en el equipo.
+- Los puntos acumulados de un jugador son información para elegirlo. No se suman al equipo por fechas en las
+  que no era titular.
 - Si se guarda desde dos pestañas, vale el último guardado.
-- Un total puede subir con este cambio en equipos armados después de un partido, porque hoy muestran menos
-  puntos de los que indican las reglas.
 
 ## Dependencies
 
 - Se implementa después de la [001](../001-local-config-setup/spec.md), la
   [002](../002-rename-to-onceo/spec.md) y la [003](../003-public-release/spec.md), que agrega el control de
   dueño sobre la misma parte del sistema.
+- Se publica junto con la 005. Sin ella, el total seguiría sumando toda la temporada.
 - Es un requisito para abrir Onceo al público.
 
 ## Out of Scope
 
-- Presupuesto, límite de jugadores por club, mercado de pases o fecha de cierre para cambios.
-- Cambiar los valores de los puntajes o sumar solo desde que se elige al jugador.
+- Presupuesto, límite de jugadores por club o mercado de pases.
+- Cambiar los valores de los puntajes.
+- El período de armado, el cierre de cambios y la suma por fecha: están en la 005.
 - Rankings entre usuarios.

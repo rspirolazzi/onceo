@@ -33,5 +33,4 @@
 
 - FR-015 menciona endpoints porque el principio II de la constitución exige mantener su protección.
 - FR-011 y FR-012 repiten los límites del principio VII, que hoy solo controla la pantalla.
-- SC-006 admite que suba el total de un equipo armado después de un partido: es la regla ya publicada, que
-  hoy no se cumple hasta recalcular.
+- La suma del equipo por fecha se define en la especificación 005, que se publica junto con esta.
