@@ -135,7 +135,9 @@ Ports are published on `127.0.0.1` only: other computers cannot reach them.
 
 ## Sample data and scores
 
-`seed` publishes the JSON files in `microservices/fetch_rapidapi/dummy/` to RabbitMQ without using the external API. If the data is already there, it does nothing.
+`seed` publishes the JSON files in `microservices/fetch_rapidapi/dummy/` to RabbitMQ without using the external API. When it finishes, it checks that every service saved them. If something is missing, it shows as `Exited (1)` and `docker compose logs seed` says which service to check.
+
+Running `docker compose up -d` again adds only what is missing, without duplicating scores or touching users or teams. If the data is complete, or if you imported real data, it loads nothing.
 
 Points go to players who are already in a team when the statistics are processed. To give a team created later its points:
 
@@ -166,7 +168,7 @@ Frontend logs include tokens and user data. Review them before sharing.
 | `error during connect` | Docker Desktop is not running |
 | `port is already allocated` | Another program is using the port; close it or change the left-hand port in `docker-compose.yml` |
 | Your users and teams are missing after updating | The data is still in the previous volume: [how to move it](rename-migration.md#if-something-goes-wrong) |
-| Empty lists | `docker compose logs seed`: the load may still be running |
+| Empty lists, including when picking players for a squad | `docker compose logs seed`: the load may still be running, or it says which service failed. Fix it and run `docker compose up -d` |
 | A service shows as `Restarting` | `docker compose logs api` (or whichever it is): if it says `Configuration error`, fill in the values it names in `.env` |
 | Error 500 on every call | The gateway and the website have different `X_TOKEN` values: run `docker compose up -d` after changing `.env` |
 | `Service ... not found` | The service did not register: `docker compose restart league_api` (or whichever is missing) |
