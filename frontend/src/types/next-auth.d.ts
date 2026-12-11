@@ -9,6 +9,8 @@ declare module "next-auth" {
             registered: boolean;
             /** It accepted the current version of the terms */
             accepted: boolean;
+            /** Uploaded their own photo (never Google's) */
+            hasPhoto: boolean;
             /** Token for the backend */
             jwt: string;
         };

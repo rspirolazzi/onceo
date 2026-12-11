@@ -71,10 +71,10 @@ describe("jwtCallback", () => {
 
 describe("sessionCallback", () => {
     it("exposes no Google photo and says whether the account exists and accepted", async () => {
-        account({ _id: "64b0", name: "Ana P.", accepted: false });
+        account({ _id: "64b0", name: "Ana P.", accepted: false, has_photo: true });
         const token = await signIn();
         const session = sessionCallback({ session: { expires: "" } as any, token });
-        expect(session.user).toEqual({ name: "Ana P.", email: "ana@example.com", registered: true, accepted: false, jwt: token.jwt });
+        expect(session.user).toEqual({ name: "Ana P.", email: "ana@example.com", registered: true, accepted: false, hasPhoto: true, jwt: token.jwt });
     });
 });
 

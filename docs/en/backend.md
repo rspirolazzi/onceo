@@ -57,12 +57,16 @@ Paths are relative to `http://localhost:8000/api/v1` and all of them require `X-
 | `POST /users/me` | Sign-in | Create the account, or complete an older one: `{name, age, accepted_version}` |
 | `PATCH /users/me` | Sign-in | Change `name` or `age` |
 | `POST /users/me/acceptance` | Sign-in | Accept a new version: `{version}` |
+| `PUT /users/me/photo` | Sign-in | Upload the photo: JPG, PNG or WebP up to 2 MB. 413 if larger, 415 for another format, 422 if damaged |
+| `GET`, `DELETE /users/me/photo` | Sign-in | View or remove the own photo |
 | `DELETE /users/me` | Sign-in | Delete the account and its photo. Teams must be deleted first |
 
 The website signs the JWT with `NEXTAUTH_SECRET`; it lasts 1 hour:
 
 - **Sign-in**: carries `provider`, `id` and `email` from the Google sign-in. Without them, 401.
-- **Account with acceptance**: also carries the account `_id` and `accepted: true`. Without `_id`, 401; without `accepted`, 403.
+- **Account with acceptance**: also carries the account `_id` and `accepted: true`. Without `_id`, 401; without `accepted`, 403, except `DELETE /my-team/teams`: whoever does not accept a new version can still delete their account.
+
+The photo is saved again as WebP of 512 px at most, which drops its metadata, such as the location. Only its owner sees it.
 
 Another user's team answers 404, as if it did not exist. League data arrives through RabbitMQ and cannot be changed through the API. The gateway returns each service's status, type and body, and only passes on the `Authorization`, `Content-Type` and `Accept` headers.
 
@@ -93,7 +97,7 @@ If your installation still uses the project's former name, [move the data](renam
 |---|---|
 | `onceo` | `teams`, `players`, `fixtures` (with `players_statistics`), `gateway` |
 | `my_onceo` | `teams` (users'), `players`, `my-players` (squads) |
-| `users_onceo` | `users` |
+| `users_onceo` | `users` (name, age, email, acceptances), `photos` (own photo as WebP) |
 | `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (running total) |
 | `fetch_onceo` | `fetch_rapidapi` cache |
 

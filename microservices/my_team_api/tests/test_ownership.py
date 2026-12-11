@@ -34,8 +34,8 @@ main.app.router.lifespan_context = without_consumers
 ANA, BRUNO = ObjectId(), ObjectId()
 
 
-def bearer(user):
-    payload = {"_id": str(user), "email": "x@example.com", "accepted": True, "exp": int(time.time()) + 60}
+def bearer(user, accepted=True):
+    payload = {"_id": str(user), "email": "x@example.com", "accepted": accepted, "exp": int(time.time()) + 60}
     return {"Authorization": f"Bearer {jwt.encode(payload, SECRET, 'HS256')}"}
 
 
@@ -128,6 +128,14 @@ class OwnershipTest(unittest.TestCase):
         teams, players = self.snapshot()
         self.assertEqual([t["user_id"] for t in teams], [BRUNO])
         self.assertEqual({p["my_team_id"] for p in players}, {self.bruno_team})
+
+    def test_whoever_rejects_new_terms_can_still_delete_all_their_teams(self):
+        old_terms = bearer(ANA, accepted=False)
+        self.assertEqual(self.client.delete(f"/teams/{self.ana_team}", headers=old_terms).status_code, 403)
+        self.assertEqual(self.client.get("/teams", headers=old_terms).status_code, 403)
+        self.assertEqual(self.client.delete("/teams", headers=old_terms).status_code, 204)
+        teams, _ = self.snapshot()
+        self.assertEqual([t["user_id"] for t in teams], [BRUNO])
 
     def test_deleting_all_teams_only_touches_the_users_own(self):
         self.create("Otro de Ana", ANA)

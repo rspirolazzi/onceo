@@ -321,3 +321,5 @@ header .nav-link.active { font-weight: 700; color: $onceo-negro; }
   section { margin-bottom: 3rem; }
   .table td:last-child, .table th:last-child { font-weight: 700; text-align: right; white-space: nowrap; }
 }
+
+.avatar-photo { object-fit: cover; padding: 0; }

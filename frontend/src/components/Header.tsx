@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Nav, NavDropdown } from "react-bootstrap";
 import { useSession, signOut } from "next-auth/react";
+import Avatar from "./Avatar";
 
 const ENLACES = [
     { href: "/", texto: "Inicio", activo: (ruta: string) => ruta === "/" },
@@ -37,7 +38,12 @@ export default function Header() {
                     // Menú desplegable para usuarios logueados
                     <NavDropdown
                         align="end"
-                        title="Tu cuenta"
+                        title={
+                            <span className="d-inline-flex align-items-center gap-2">
+                                <Avatar hasPhoto={session.user.hasPhoto} size="sm" />
+                                Tu cuenta
+                            </span>
+                        }
                         id="user-menu"
                     >
                         {session.user.accepted ? (

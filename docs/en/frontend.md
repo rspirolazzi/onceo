@@ -31,7 +31,7 @@ frontend/
 | `/auth/login` | Google login | — |
 | `/auth/registro` | Age and acceptance of the terms: creates the account | `/users/me` |
 | `/legal/terminos`, `/legal/privacidad` | Terms and privacy policy | — |
-| `/profile` | Account data | `/users/me` |
+| `/profile` | Account data, own photo and account deletion | `/users/me`, `/api/account` |
 | `/my-team`, `/my-team/new` | List and create teams | `/my-team/teams` |
 | `/my-team/[id]/view` | Build the squad | `/my-team/players`, `/my-team/my-players/my-team/{id}` |
 | `/my-team/[id]/manage` | Pick starters and see points | `/my-team/my-players/my-team/{id}` |
@@ -77,6 +77,8 @@ The first part of the path names the service: `/api/v1/league/teams` reaches `le
 5. `user_api` and `my_team_api` validate the JWT with the same `NEXTAUTH_SECRET`. `my_team_api` requires `_id` and `accepted`.
 
 `AcceptanceGate` sends to the form whoever opens `/my-team` without the current acceptance, or `/profile` without an account. The session has no Google photo.
+
+Two routes of the website use the server session: `/api/account/photo` uploads, shows or removes the photo, and `DELETE /api/account` deletes the teams and then the account. If a step fails it answers 502, the account is kept and it can be repeated.
 
 ## Running it in development
 

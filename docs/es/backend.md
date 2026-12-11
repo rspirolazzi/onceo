@@ -57,12 +57,16 @@ Las rutas son relativas a `http://localhost:8000/api/v1` y todas requieren `X-TO
 | `POST /users/me` | Ingreso | Crear la cuenta, o completar una anterior: `{name, age, accepted_version}` |
 | `PATCH /users/me` | Ingreso | Cambiar `name` o `age` |
 | `POST /users/me/acceptance` | Ingreso | Aceptar una versión nueva: `{version}` |
+| `PUT /users/me/photo` | Ingreso | Subir la foto: JPG, PNG o WebP de hasta 2 MB. 413 si pesa más, 415 si es otro formato, 422 si está dañada |
+| `GET`, `DELETE /users/me/photo` | Ingreso | Ver o quitar la foto propia |
 | `DELETE /users/me` | Ingreso | Borrar la cuenta y su foto. Antes hay que borrar los equipos |
 
 El JWT lo firma la web con `NEXTAUTH_SECRET` y dura 1 hora:
 
 - **Ingreso**: tiene `provider`, `id` y `email` del ingreso con Google. Sin ellos, 401.
-- **Cuenta con aceptación**: además tiene `_id` de la cuenta y `accepted: true`. Sin `_id`, 401; sin `accepted`, 403.
+- **Cuenta con aceptación**: además tiene `_id` de la cuenta y `accepted: true`. Sin `_id`, 401; sin `accepted`, 403, salvo `DELETE /my-team/teams`: quien no acepta una versión nueva igual puede borrar su cuenta.
+
+La foto se vuelve a guardar en WebP de 512 px como máximo: así pierde los metadatos, como la ubicación. Solo la ve su dueño.
 
 Un equipo de otro usuario responde 404, como si no existiera. Los datos de la liga llegan por RabbitMQ y no se pueden modificar por la API. El gateway devuelve el código, el tipo y el cuerpo que responde cada servicio, y solo les pasa las cabeceras `Authorization`, `Content-Type` y `Accept`.
 
@@ -93,7 +97,7 @@ Si tu instalación todavía usa el nombre anterior del proyecto, [pasá los dato
 |---|---|
 | `onceo` | `teams`, `players`, `fixtures` (con `players_statistics`), `gateway` |
 | `my_onceo` | `teams` (de usuarios), `players`, `my-players` (planteles) |
-| `users_onceo` | `users` |
+| `users_onceo` | `users` (nombre, edad, email, aceptaciones), `photos` (foto propia en WebP) |
 | `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (acumulado) |
 | `fetch_onceo` | Caché de `fetch_rapidapi` |
 

@@ -9,7 +9,7 @@ export const BACKEND_TOKEN_SECONDS = 60 * 60;
 export const CHECK_EVERY_MS = 10 * 60 * 1000;
 
 type Login = { provider: string; id: string; email: string };
-type Account_ = { _id: string; name: string; accepted: boolean };
+type Account_ = { _id: string; name: string; accepted: boolean; has_photo?: boolean };
 
 /** Token for the backend. _id and accepted only travel when the account exists and accepted the terms. */
 export function backendToken(login: Login, account?: Account_ | null): string {
@@ -32,8 +32,8 @@ export async function fetchAccount(login: Login): Promise<Account_ | null | unde
         });
         if (response.status === 404) return null;
         if (response.status !== 200) return undefined;
-        const { _id, name, accepted } = response.data as Account_;
-        return { _id, name, accepted: accepted === true };
+        const { _id, name, accepted, has_photo } = response.data as Account_;
+        return { _id, name, accepted: accepted === true, has_photo: has_photo === true };
     } catch {
         return undefined;
     }
@@ -62,6 +62,7 @@ export async function jwtCallback({ token, account, trigger }: JwtArgs, now = Da
             token.accountId = found?._id;
             token.accountName = found?.name;
             token.accepted = found?.accepted ?? false;
+            token.hasPhoto = found?.has_photo ?? false;
             token.checkedAt = now;
         }
         token.jwt = backendToken(login, token.accountId ? { _id: token.accountId as string, name: "", accepted: token.accepted === true } : null);
@@ -76,6 +77,7 @@ export function sessionCallback({ session, token }: { session: Session; token: J
         email: token.email,
         registered: Boolean(token.accountId),
         accepted: token.accepted === true,
+        hasPhoto: token.hasPhoto === true,
         jwt: token.jwt as string,
     };
     return session;

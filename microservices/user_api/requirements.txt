@@ -4,4 +4,5 @@ aio_pika
 pyyaml
 uvicorn
 PyJWT
+Pillow
 python-dotenv

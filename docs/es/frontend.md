@@ -31,7 +31,7 @@ frontend/
 | `/auth/login` | Login con Google | — |
 | `/auth/registro` | Edad y aceptación de los términos: crea la cuenta | `/users/me` |
 | `/legal/terminos`, `/legal/privacidad` | Términos y política de privacidad | — |
-| `/profile` | Datos de la cuenta | `/users/me` |
+| `/profile` | Datos, foto propia y borrado de la cuenta | `/users/me`, `/api/account` |
 | `/my-team`, `/my-team/new` | Listar y crear equipos | `/my-team/teams` |
 | `/my-team/[id]/view` | Armar el plantel | `/my-team/players`, `/my-team/my-players/my-team/{id}` |
 | `/my-team/[id]/manage` | Elegir titulares y ver puntos | `/my-team/my-players/my-team/{id}` |
@@ -77,6 +77,8 @@ La primera parte de la ruta indica el servicio: `/api/v1/league/teams` llega a `
 5. `user_api` y `my_team_api` validan el JWT con el mismo `NEXTAUTH_SECRET`. `my_team_api` exige `_id` y `accepted`.
 
 `AcceptanceGate` manda al formulario a quien entra a `/my-team` sin aceptación vigente, o a `/profile` sin cuenta. La sesión no tiene la foto de Google.
+
+Dos rutas propias de la web usan la sesión del servidor: `/api/account/photo` sube, muestra o quita la foto, y `DELETE /api/account` borra los equipos y después la cuenta. Si un paso falla responde 502, la cuenta sigue y se puede repetir.
 
 ## Levantarlo en desarrollo
 

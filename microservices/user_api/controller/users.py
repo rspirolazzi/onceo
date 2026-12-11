@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field, field_validator
 
 from config import get_config
+from services.photos_service import MAX_BYTES, PhotoError, PhotosService
 from services.users_service import UserService
 
 config = get_config()
@@ -10,6 +11,7 @@ LEGAL_VERSION = str(config["legal"]["version"])
 
 router = APIRouter()
 user_service = UserService()
+photos_service = PhotosService()
 
 Name = Field(min_length=1, max_length=60)
 Age = Field(ge=0, le=120, strict=True)
@@ -102,4 +104,34 @@ async def accept(data: Acceptance, request: Request):
 async def delete_me(request: Request):
     user = await account_of(request)
     await user_service.delete(ObjectId(user["_id"]))
+    return Response(status_code=204)
+
+
+@router.put("/me/photo", status_code=204)
+async def upload_photo(request: Request):
+    user = await account_of(request)
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_BYTES:
+        raise HTTPException(status_code=413, detail="La foto puede pesar hasta 2 MB")
+    try:
+        await photos_service.save(user["_id"], await request.body(), request.headers.get("content-type"))
+    except PhotoError as error:
+        raise HTTPException(status_code=error.status, detail=error.detail)
+    return Response(status_code=204)
+
+
+@router.get("/me/photo")
+async def get_photo(request: Request):
+    user = await account_of(request)
+    content = await photos_service.get(user["_id"])
+    if content is None:
+        raise HTTPException(status_code=404, detail="No subiste una foto")
+    # Only its owner sees it: never cached by shared caches
+    return Response(content=content, media_type="image/webp", headers={"Cache-Control": "private, no-store"})
+
+
+@router.delete("/me/photo", status_code=204)
+async def delete_photo(request: Request):
+    user = await account_of(request)
+    await photos_service.delete(user["_id"])
     return Response(status_code=204)

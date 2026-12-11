@@ -16,7 +16,7 @@ que se puede hacer en paralelo.
 ## Phase 1: Setup
 
 - [ ] T001 Confirmar que el PR de `fix-incomplete-seed` está integrado en `main` y actualizar `003-public-release` sobre `main`; si no lo está, detenerse y avisar, según «Dependencias» de `specs/003-public-release/plan.md`
-- [ ] T002 [P] Agregar `mongomock-motor` a `microservices/requirements-dev.txt` y `Pillow` a `microservices/user_api/requirements.txt`
+- [X] T002 [P] Agregar `mongomock-motor` a `microservices/requirements-dev.txt` y `Pillow` a `microservices/user_api/requirements.txt`
 - [X] T003 [P] Agregar `legal.version` (`"1"`) a `microservices/user_api/settings.yml`, y `LEGAL_OWNER`, `LEGAL_CONTACT_EMAIL` y `LEGAL_ADDRESS` comentadas en `.env.example` y en el servicio `frontend` de `docker-compose.yml` (R13)
 
 ## Phase 2: Foundational
@@ -151,22 +151,22 @@ que se puede hacer en paralelo.
 
 ### Tests
 
-- [ ] T053 [P] [US4] Escribir `microservices/user_api/tests/test_photo.py`: acepta JPG, PNG y WebP de hasta 2 MB; responde 413, 415 o 422 según contracts/api.md y conserva la anterior; guarda WebP de 512 px como máximo y sin metadatos (con una imagen de prueba con EXIF de ubicación); solo la ve su dueño; `DELETE /users/me` borra la cuenta y la foto
-- [ ] T054 [P] [US4] Escribir `frontend/tests/profile.test.tsx`: el perfil muestra nombre, edad, email, versión aceptada y fecha; permite cambiar nombre y edad; sin foto subida muestra el símbolo genérico, también en `Header`; borrar pide confirmar y explica qué se borra
-- [ ] T055 [P] [US4] Escribir `frontend/tests/account-routes.test.ts`: `DELETE /api/account` borra los equipos antes que la cuenta, responde 502 si falla un paso y se puede repetir; las rutas de la foto reenvían el archivo sin cambios
+- [X] T053 [P] [US4] Escribir `microservices/user_api/tests/test_photo.py`: acepta JPG, PNG y WebP de hasta 2 MB; responde 413, 415 o 422 según contracts/api.md y conserva la anterior; guarda WebP de 512 px como máximo y sin metadatos (con una imagen de prueba con EXIF de ubicación); solo la ve su dueño; `DELETE /users/me` borra la cuenta y la foto
+- [X] T054 [P] [US4] Escribir `frontend/tests/profile.test.tsx`: el perfil muestra nombre, edad, email, versión aceptada y fecha; permite cambiar nombre y edad; sin foto subida muestra el símbolo genérico, también en `Header`; borrar pide confirmar y explica qué se borra
+- [X] T055 [P] [US4] Escribir `frontend/tests/account-routes.test.ts`: `DELETE /api/account` borra los equipos antes que la cuenta, responde 502 si falla un paso y se puede repetir; las rutas de la foto reenvían el archivo sin cambios
 
 ### Implementation
 
-- [ ] T056 [US4] Crear `microservices/user_api/services/photos_service.py` según R4 y la Foto de data-model.md, y agregar `PUT`, `GET` y `DELETE /me/photo` en `microservices/user_api/controller/users.py`
-- [ ] T057 [US4] Crear `frontend/src/app/api/account/route.ts` y `frontend/src/app/api/account/photo/route.ts` según contracts/api.md (R9)
-- [ ] T058 [US4] Reescribir `frontend/src/components/Profile.tsx` con los datos, la edición, la foto y el borrado con confirmación; usar la foto propia o `PlayerSymbol` en `frontend/src/components/Header.tsx`
+- [X] T056 [US4] Crear `microservices/user_api/services/photos_service.py` según R4 y la Foto de data-model.md, y agregar `PUT`, `GET` y `DELETE /me/photo` en `microservices/user_api/controller/users.py`
+- [X] T057 [US4] Crear `frontend/src/app/api/account/route.ts` y `frontend/src/app/api/account/photo/route.ts` según contracts/api.md (R9)
+- [X] T058 [US4] Reescribir `frontend/src/components/Profile.tsx` con los datos, la edición, la foto y el borrado con confirmación; usar la foto propia o `PlayerSymbol` en `frontend/src/components/Header.tsx`
 
 **Checkpoint**: las seis historias funcionan juntas.
 
 ## Phase 9: Polish & Validation
 
 - [ ] T059 Quitar los `console.log` y `print` con datos de usuarios o sesiones en `frontend/src/` y `microservices/`, incluidos `frontend/src/app/my-team/new/page.tsx` y `microservices/user_api/controller/users.py` (R11)
-- [ ] T060 [P] Actualizar «Endpoints» en `docs/es/backend.md` y `docs/en/backend.md` según contracts/api.md, y las colecciones de `users_onceo`
+- [X] T060 [P] Actualizar «Endpoints» en `docs/es/backend.md` y `docs/en/backend.md` según contracts/api.md, y las colecciones de `users_onceo`
 - [ ] T061 [P] Escribir `docs/es/datos-personales.md` y `docs/en/personal-data.md`: qué se guarda, dónde y cómo verlo o borrarlo como administrador
 - [ ] T062 [P] Escribir `docs/es/publicar.md` y `docs/en/publishing.md`: datos del responsable, revisión legal, confirmación de API-Football, borrar `fuchibol_*` y las copias anteriores (FR-022), y borrar los registros anteriores (FR-010); enlazarlas desde `docs/*/docker.md` y los `README`
 - [ ] T063 Ejecutar todos los tests de backend en Python 3.13 y los de `frontend/`
