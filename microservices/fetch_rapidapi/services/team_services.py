@@ -1,6 +1,7 @@
 from mongo import get_database
 from fetch_teams import fetch_teams
 from logger import get_logger
+from data_policy import strip
 
 logger = get_logger(__name__)
 
@@ -24,7 +25,7 @@ def get_or_fetch_teams(team_ids=None):
         teams = list(teams_collection.find(query, {"_id": 0}))
     else:
         logger.info("No se encontraron registros en la colección 'teams'. Realizando fetch de equipos.")
-        teams = fetch_teams(team_ids)
+        teams = strip(fetch_teams(team_ids))
         if teams:
             teams_collection.insert_many(teams)
             logger.info("Equipos guardados exitosamente en la colección 'teams'.")

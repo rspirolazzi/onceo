@@ -26,8 +26,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -36,13 +34,11 @@
             "home": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": true
             },
             "away": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": false
             }
         },
@@ -96,8 +92,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -106,13 +100,11 @@
             "home": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": null
             },
             "away": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": null
             }
         },
@@ -166,8 +158,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -176,13 +166,11 @@
             "home": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": true
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": false
             }
         },
@@ -236,8 +224,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -246,13 +232,11 @@
             "home": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": false
             },
             "away": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": true
             }
         },
@@ -306,8 +290,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -316,13 +298,11 @@
             "home": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": false
             },
             "away": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": true
             }
         },
@@ -376,8 +356,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -386,13 +364,11 @@
             "home": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": true
             },
             "away": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": false
             }
         },
@@ -446,8 +422,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -456,13 +430,11 @@
             "home": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": false
             },
             "away": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": true
             }
         },
@@ -516,8 +488,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -526,13 +496,11 @@
             "home": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": true
             },
             "away": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": false
             }
         },
@@ -586,8 +554,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -596,13 +562,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": null
             },
             "away": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": null
             }
         },
@@ -656,8 +620,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -666,13 +628,11 @@
             "home": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": false
             },
             "away": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": true
             }
         },
@@ -726,8 +686,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -736,13 +694,11 @@
             "home": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": true
             },
             "away": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": false
             }
         },
@@ -796,8 +752,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -806,13 +760,11 @@
             "home": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": true
             },
             "away": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": false
             }
         },
@@ -866,8 +818,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -876,13 +826,11 @@
             "home": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": true
             },
             "away": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": false
             }
         },
@@ -936,8 +884,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -946,13 +892,11 @@
             "home": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": true
             },
             "away": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": false
             }
         },
@@ -1006,8 +950,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1016,13 +958,11 @@
             "home": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": true
             },
             "away": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": false
             }
         },
@@ -1076,8 +1016,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1086,13 +1024,11 @@
             "home": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             },
             "away": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": null
             }
         },
@@ -1146,8 +1082,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1156,13 +1090,11 @@
             "home": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": false
             },
             "away": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": true
             }
         },
@@ -1216,8 +1148,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1226,13 +1156,11 @@
             "home": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": true
             },
             "away": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": false
             }
         },
@@ -1286,8 +1214,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1296,13 +1222,11 @@
             "home": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": true
             },
             "away": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": false
             }
         },
@@ -1356,8 +1280,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1366,13 +1288,11 @@
             "home": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": false
             },
             "away": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": true
             }
         },
@@ -1426,8 +1346,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1436,13 +1354,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": true
             },
             "away": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": false
             }
         },
@@ -1496,8 +1412,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1506,13 +1420,11 @@
             "home": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": null
             },
             "away": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": null
             }
         },
@@ -1566,8 +1478,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1576,13 +1486,11 @@
             "home": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": true
             },
             "away": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": false
             }
         },
@@ -1636,8 +1544,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1646,13 +1552,11 @@
             "home": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": true
             },
             "away": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": false
             }
         },
@@ -1706,8 +1610,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1716,13 +1618,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": true
             },
             "away": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": false
             }
         },
@@ -1776,8 +1676,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1786,13 +1684,11 @@
             "home": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": true
             },
             "away": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": false
             }
         },
@@ -1846,8 +1742,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 2",
             "standings": true
@@ -1856,13 +1750,11 @@
             "home": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": null
             },
             "away": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": null
             }
         },
@@ -1916,8 +1808,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -1926,13 +1816,11 @@
             "home": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": true
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": false
             }
         },
@@ -1986,8 +1874,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -1996,13 +1882,11 @@
             "home": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": false
             },
             "away": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": true
             }
         },
@@ -2056,8 +1940,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2066,13 +1948,11 @@
             "home": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": null
             },
             "away": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": null
             }
         },
@@ -2126,8 +2006,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2136,13 +2014,11 @@
             "home": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": null
             },
             "away": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": null
             }
         },
@@ -2196,8 +2072,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2206,13 +2080,11 @@
             "home": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": true
             },
             "away": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": false
             }
         },
@@ -2266,8 +2138,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2276,13 +2146,11 @@
             "home": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": true
             },
             "away": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": false
             }
         },
@@ -2336,8 +2204,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2346,13 +2212,11 @@
             "home": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": null
             },
             "away": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": null
             }
         },
@@ -2406,8 +2270,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2416,13 +2278,11 @@
             "home": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": false
             },
             "away": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": true
             }
         },
@@ -2476,8 +2336,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2486,13 +2344,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             },
             "away": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": false
             }
         },
@@ -2546,8 +2402,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2556,13 +2410,11 @@
             "home": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": null
             },
             "away": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": null
             }
         },
@@ -2616,8 +2468,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2626,13 +2476,11 @@
             "home": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": false
             },
             "away": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": true
             }
         },
@@ -2686,8 +2534,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2696,13 +2542,11 @@
             "home": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": true
             },
             "away": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": false
             }
         },
@@ -2756,8 +2600,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2766,13 +2608,11 @@
             "home": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": true
             },
             "away": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": false
             }
         },
@@ -2826,8 +2666,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 3",
             "standings": true
@@ -2836,13 +2674,11 @@
             "home": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": null
             },
             "away": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             }
         },
@@ -2896,8 +2732,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 1",
             "standings": true
@@ -2906,13 +2740,11 @@
             "home": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": null
             },
             "away": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": null
             }
         },
@@ -2966,8 +2798,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -2976,13 +2806,11 @@
             "home": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": true
             },
             "away": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": false
             }
         },
@@ -3036,8 +2864,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3046,13 +2872,11 @@
             "home": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": false
             },
             "away": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": true
             }
         },
@@ -3106,8 +2930,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3116,13 +2938,11 @@
             "home": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": true
             },
             "away": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": false
             }
         },
@@ -3176,8 +2996,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3186,13 +3004,11 @@
             "home": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": true
             },
             "away": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": false
             }
         },
@@ -3246,8 +3062,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3256,13 +3070,11 @@
             "home": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": null
             },
             "away": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": null
             }
         },
@@ -3316,8 +3128,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3326,13 +3136,11 @@
             "home": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": true
             },
             "away": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": false
             }
         },
@@ -3386,8 +3194,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3396,13 +3202,11 @@
             "home": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": true
             },
             "away": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": false
             }
         },
@@ -3456,8 +3260,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3466,13 +3268,11 @@
             "home": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": false
             },
             "away": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": true
             }
         },
@@ -3526,8 +3326,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3536,13 +3334,11 @@
             "home": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": null
             },
             "away": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": null
             }
         },
@@ -3596,8 +3392,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3606,13 +3400,11 @@
             "home": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             },
             "away": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": null
             }
         },
@@ -3666,8 +3458,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3676,13 +3466,11 @@
             "home": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": true
             },
             "away": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": false
             }
         },
@@ -3736,8 +3524,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3746,13 +3532,11 @@
             "home": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": null
             },
             "away": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": null
             }
         },
@@ -3806,8 +3590,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3816,13 +3598,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": null
             },
             "away": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": null
             }
         },
@@ -3876,8 +3656,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Round - 4",
             "standings": true
@@ -3886,13 +3664,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": true
             },
             "away": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": false
             }
         },
@@ -3946,8 +3722,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -3956,13 +3730,11 @@
             "home": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": null
             },
             "away": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": null
             }
         },
@@ -4016,8 +3788,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4026,13 +3796,11 @@
             "home": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": false
             },
             "away": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": true
             }
         },
@@ -4086,8 +3854,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4096,13 +3862,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": null
             },
             "away": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": null
             }
         },
@@ -4156,8 +3920,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4166,13 +3928,11 @@
             "home": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": true
             },
             "away": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": false
             }
         },
@@ -4226,8 +3986,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4236,13 +3994,11 @@
             "home": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": true
             },
             "away": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": false
             }
         },
@@ -4296,8 +4052,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4306,13 +4060,11 @@
             "home": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": true
             },
             "away": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": false
             }
         },
@@ -4366,8 +4118,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4376,13 +4126,11 @@
             "home": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": true
             },
             "away": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": false
             }
         },
@@ -4436,8 +4184,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4446,13 +4192,11 @@
             "home": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": null
             },
             "away": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             }
         },
@@ -4506,8 +4250,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4516,13 +4258,11 @@
             "home": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": true
             },
             "away": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": false
             }
         },
@@ -4576,8 +4316,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4586,13 +4324,11 @@
             "home": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": true
             },
             "away": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": false
             }
         },
@@ -4646,8 +4382,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4656,13 +4390,11 @@
             "home": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": true
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": false
             }
         },
@@ -4716,8 +4448,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4726,13 +4456,11 @@
             "home": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": null
             },
             "away": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": null
             }
         },
@@ -4786,8 +4514,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4796,13 +4522,11 @@
             "home": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": true
             },
             "away": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": false
             }
         },
@@ -4856,8 +4580,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 5",
             "standings": true
@@ -4866,13 +4588,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": true
             },
             "away": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": false
             }
         },
@@ -4926,8 +4646,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -4936,13 +4654,11 @@
             "home": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": true
             },
             "away": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": false
             }
         },
@@ -4996,8 +4712,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5006,13 +4720,11 @@
             "home": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": null
             },
             "away": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": null
             }
         },
@@ -5066,8 +4778,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5076,13 +4786,11 @@
             "home": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": true
             },
             "away": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": false
             }
         },
@@ -5136,8 +4844,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5146,13 +4852,11 @@
             "home": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": true
             },
             "away": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": false
             }
         },
@@ -5206,8 +4910,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5216,13 +4918,11 @@
             "home": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": null
             },
             "away": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": null
             }
         },
@@ -5276,8 +4976,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5286,13 +4984,11 @@
             "home": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": false
             },
             "away": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": true
             }
         },
@@ -5346,8 +5042,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5356,13 +5050,11 @@
             "home": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": null
             },
             "away": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             }
         },
@@ -5416,8 +5108,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5426,13 +5116,11 @@
             "home": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": null
             },
             "away": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": null
             }
         },
@@ -5486,8 +5174,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5496,13 +5182,11 @@
             "home": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": null
             },
             "away": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": null
             }
         },
@@ -5556,8 +5240,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5566,13 +5248,11 @@
             "home": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": true
             },
             "away": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": false
             }
         },
@@ -5626,8 +5306,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5636,13 +5314,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": null
             },
             "away": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": null
             }
         },
@@ -5696,8 +5372,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5706,13 +5380,11 @@
             "home": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": true
             },
             "away": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": false
             }
         },
@@ -5766,8 +5438,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5776,13 +5446,11 @@
             "home": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": true
             },
             "away": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": false
             }
         },
@@ -5836,8 +5504,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 6",
             "standings": true
@@ -5846,13 +5512,11 @@
             "home": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": true
             },
             "away": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": false
             }
         },
@@ -5906,8 +5570,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -5916,13 +5578,11 @@
             "home": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": null
             },
             "away": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": null
             }
         },
@@ -5976,8 +5636,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -5986,13 +5644,11 @@
             "home": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": true
             },
             "away": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": false
             }
         },
@@ -6046,8 +5702,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6056,13 +5710,11 @@
             "home": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             },
             "away": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": null
             }
         },
@@ -6116,8 +5768,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6126,13 +5776,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             },
             "away": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": false
             }
         },
@@ -6186,8 +5834,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6196,13 +5842,11 @@
             "home": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": false
             },
             "away": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": true
             }
         },
@@ -6256,8 +5900,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6266,13 +5908,11 @@
             "home": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": true
             },
             "away": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": false
             }
         },
@@ -6326,8 +5966,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6336,13 +5974,11 @@
             "home": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": false
             },
             "away": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": true
             }
         },
@@ -6396,8 +6032,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6406,13 +6040,11 @@
             "home": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": null
             },
             "away": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": null
             }
         },
@@ -6466,8 +6098,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6476,13 +6106,11 @@
             "home": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": null
             },
             "away": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": null
             }
         },
@@ -6536,8 +6164,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6546,13 +6172,11 @@
             "home": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": null
             },
             "away": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": null
             }
         },
@@ -6606,8 +6230,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6616,13 +6238,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": null
             },
             "away": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": null
             }
         },
@@ -6676,8 +6296,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6686,13 +6304,11 @@
             "home": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": null
             },
             "away": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": null
             }
         },
@@ -6746,8 +6362,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6756,13 +6370,11 @@
             "home": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": null
             },
             "away": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": null
             }
         },
@@ -6816,8 +6428,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 7",
             "standings": true
@@ -6826,13 +6436,11 @@
             "home": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": null
             },
             "away": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": null
             }
         },
@@ -6886,8 +6494,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -6896,13 +6502,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             },
             "away": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": false
             }
         },
@@ -6956,8 +6560,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -6966,13 +6568,11 @@
             "home": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": false
             },
             "away": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": true
             }
         },
@@ -7026,8 +6626,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7036,13 +6634,11 @@
             "home": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": false
             },
             "away": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": true
             }
         },
@@ -7096,8 +6692,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7106,13 +6700,11 @@
             "home": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": false
             },
             "away": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": true
             }
         },
@@ -7166,8 +6758,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7176,13 +6766,11 @@
             "home": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": null
             },
             "away": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": null
             }
         },
@@ -7236,8 +6824,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7246,13 +6832,11 @@
             "home": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": true
             },
             "away": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": false
             }
         },
@@ -7306,8 +6890,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7316,13 +6898,11 @@
             "home": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": true
             },
             "away": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": false
             }
         },
@@ -7376,8 +6956,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7386,13 +6964,11 @@
             "home": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": null
             },
             "away": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": null
             }
         },
@@ -7446,8 +7022,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7456,13 +7030,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": true
             },
             "away": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": false
             }
         },
@@ -7516,8 +7088,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7526,13 +7096,11 @@
             "home": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": false
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": true
             }
         },
@@ -7586,8 +7154,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7596,13 +7162,11 @@
             "home": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": null
             },
             "away": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": null
             }
         },
@@ -7656,8 +7220,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7666,13 +7228,11 @@
             "home": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": true
             },
             "away": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": false
             }
         },
@@ -7726,8 +7286,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7736,13 +7294,11 @@
             "home": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": true
             },
             "away": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": false
             }
         },
@@ -7796,8 +7352,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 8",
             "standings": true
@@ -7806,13 +7360,11 @@
             "home": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": true
             },
             "away": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": false
             }
         },
@@ -7866,8 +7418,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -7876,13 +7426,11 @@
             "home": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": null
             },
             "away": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": null
             }
         },
@@ -7936,8 +7484,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -7946,13 +7492,11 @@
             "home": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": null
             },
             "away": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": null
             }
         },
@@ -8006,8 +7550,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8016,13 +7558,11 @@
             "home": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": false
             },
             "away": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": true
             }
         },
@@ -8076,8 +7616,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8086,13 +7624,11 @@
             "home": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": true
             },
             "away": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": false
             }
         },
@@ -8146,8 +7682,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8156,13 +7690,11 @@
             "home": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": true
             },
             "away": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": false
             }
         },
@@ -8216,8 +7748,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8226,13 +7756,11 @@
             "home": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": true
             },
             "away": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": false
             }
         },
@@ -8286,8 +7814,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8296,13 +7822,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": true
             },
             "away": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": false
             }
         },
@@ -8356,8 +7880,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8366,13 +7888,11 @@
             "home": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": null
             },
             "away": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": null
             }
         },
@@ -8426,8 +7946,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8436,13 +7954,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": null
             },
             "away": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": null
             }
         },
@@ -8496,8 +8012,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8506,13 +8020,11 @@
             "home": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": null
             },
             "away": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": null
             }
         },
@@ -8566,8 +8078,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8576,13 +8086,11 @@
             "home": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": false
             },
             "away": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": true
             }
         },
@@ -8636,8 +8144,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8646,13 +8152,11 @@
             "home": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": false
             },
             "away": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": true
             }
         },
@@ -8706,8 +8210,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8716,13 +8218,11 @@
             "home": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": null
             },
             "away": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": null
             }
         },
@@ -8776,8 +8276,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 9",
             "standings": true
@@ -8786,13 +8284,11 @@
             "home": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": true
             },
             "away": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": false
             }
         },
@@ -8846,8 +8342,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -8856,13 +8350,11 @@
             "home": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": true
             },
             "away": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": false
             }
         },
@@ -8916,8 +8408,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -8926,13 +8416,11 @@
             "home": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": false
             },
             "away": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": true
             }
         },
@@ -8986,8 +8474,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -8996,13 +8482,11 @@
             "home": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": false
             },
             "away": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": true
             }
         },
@@ -9056,8 +8540,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9066,13 +8548,11 @@
             "home": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": null
             },
             "away": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": null
             }
         },
@@ -9126,8 +8606,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9136,13 +8614,11 @@
             "home": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": true
             },
             "away": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": false
             }
         },
@@ -9196,8 +8672,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9206,13 +8680,11 @@
             "home": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": false
             },
             "away": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": true
             }
         },
@@ -9266,8 +8738,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9276,13 +8746,11 @@
             "home": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": null
             },
             "away": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": null
             }
         },
@@ -9336,8 +8804,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9346,13 +8812,11 @@
             "home": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": true
             },
             "away": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": false
             }
         },
@@ -9406,8 +8870,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9416,13 +8878,11 @@
             "home": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": null
             },
             "away": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": null
             }
         },
@@ -9476,8 +8936,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9486,13 +8944,11 @@
             "home": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": true
             },
             "away": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": false
             }
         },
@@ -9546,8 +9002,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9556,13 +9010,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": true
             },
             "away": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": false
             }
         },
@@ -9616,8 +9068,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9626,13 +9076,11 @@
             "home": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": null
             }
         },
@@ -9686,8 +9134,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9696,13 +9142,11 @@
             "home": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": true
             },
             "away": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": false
             }
         },
@@ -9756,8 +9200,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 10",
             "standings": true
@@ -9766,13 +9208,11 @@
             "home": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": false
             },
             "away": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": true
             }
         },
@@ -9826,8 +9266,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -9836,13 +9274,11 @@
             "home": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": null
             },
             "away": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": null
             }
         },
@@ -9896,8 +9332,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -9906,13 +9340,11 @@
             "home": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": false
             },
             "away": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": true
             }
         },
@@ -9966,8 +9398,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -9976,13 +9406,11 @@
             "home": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": true
             },
             "away": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": false
             }
         },
@@ -10036,8 +9464,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10046,13 +9472,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             },
             "away": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": false
             }
         },
@@ -10106,8 +9530,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10116,13 +9538,11 @@
             "home": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": false
             },
             "away": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": true
             }
         },
@@ -10176,8 +9596,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10186,13 +9604,11 @@
             "home": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": null
             },
             "away": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": null
             }
         },
@@ -10246,8 +9662,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10256,13 +9670,11 @@
             "home": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": null
             },
             "away": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": null
             }
         },
@@ -10316,8 +9728,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10326,13 +9736,11 @@
             "home": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": true
             },
             "away": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": false
             }
         },
@@ -10386,8 +9794,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10396,13 +9802,11 @@
             "home": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": null
             },
             "away": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             }
         },
@@ -10456,8 +9860,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10466,13 +9868,11 @@
             "home": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": null
             },
             "away": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": null
             }
         },
@@ -10526,8 +9926,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10536,13 +9934,11 @@
             "home": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": null
             },
             "away": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": null
             }
         },
@@ -10596,8 +9992,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10606,13 +10000,11 @@
             "home": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": true
             },
             "away": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": false
             }
         },
@@ -10666,8 +10058,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10676,13 +10066,11 @@
             "home": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": true
             },
             "away": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": false
             }
         },
@@ -10736,8 +10124,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 11",
             "standings": true
@@ -10746,13 +10132,11 @@
             "home": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": null
             },
             "away": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": null
             }
         },
@@ -10806,8 +10190,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -10816,13 +10198,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": false
             },
             "away": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": true
             }
         },
@@ -10876,8 +10256,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -10886,13 +10264,11 @@
             "home": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": false
             },
             "away": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": true
             }
         },
@@ -10946,8 +10322,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -10956,13 +10330,11 @@
             "home": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": null
             },
             "away": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": null
             }
         },
@@ -11016,8 +10388,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11026,13 +10396,11 @@
             "home": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": false
             },
             "away": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": true
             }
         },
@@ -11086,8 +10454,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11096,13 +10462,11 @@
             "home": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": null
             },
             "away": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": null
             }
         },
@@ -11156,8 +10520,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11166,13 +10528,11 @@
             "home": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": null
             },
             "away": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": null
             }
         },
@@ -11226,8 +10586,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11236,13 +10594,11 @@
             "home": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": null
             },
             "away": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": null
             }
         },
@@ -11296,8 +10652,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11306,13 +10660,11 @@
             "home": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": true
             },
             "away": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": false
             }
         },
@@ -11366,8 +10718,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11376,13 +10726,11 @@
             "home": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": false
             },
             "away": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": true
             }
         },
@@ -11436,8 +10784,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11446,13 +10792,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": true
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": false
             }
         },
@@ -11506,8 +10850,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11516,13 +10858,11 @@
             "home": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": null
             },
             "away": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": null
             }
         },
@@ -11576,8 +10916,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11586,13 +10924,11 @@
             "home": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": false
             },
             "away": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": true
             }
         },
@@ -11646,8 +10982,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11656,13 +10990,11 @@
             "home": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": true
             },
             "away": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": false
             }
         },
@@ -11716,8 +11048,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 12",
             "standings": true
@@ -11726,13 +11056,11 @@
             "home": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": null
             },
             "away": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": null
             }
         },
@@ -11786,8 +11114,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -11796,13 +11122,11 @@
             "home": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": false
             },
             "away": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": true
             }
         },
@@ -11856,8 +11180,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -11866,13 +11188,11 @@
             "home": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": false
             },
             "away": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": true
             }
         },
@@ -11926,8 +11246,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -11936,13 +11254,11 @@
             "home": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": null
             },
             "away": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": null
             }
         },
@@ -11996,8 +11312,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12006,13 +11320,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             },
             "away": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": false
             }
         },
@@ -12066,8 +11378,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12076,13 +11386,11 @@
             "home": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": false
             },
             "away": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": true
             }
         },
@@ -12136,8 +11444,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12146,13 +11452,11 @@
             "home": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": true
             },
             "away": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": false
             }
         },
@@ -12206,8 +11510,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12216,13 +11518,11 @@
             "home": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": false
             },
             "away": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": true
             }
         },
@@ -12276,8 +11576,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12286,13 +11584,11 @@
             "home": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": true
             },
             "away": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": false
             }
         },
@@ -12346,8 +11642,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12356,13 +11650,11 @@
             "home": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": true
             },
             "away": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": false
             }
         },
@@ -12416,8 +11708,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12426,13 +11716,11 @@
             "home": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": null
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": null
             }
         },
@@ -12486,8 +11774,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12496,13 +11782,11 @@
             "home": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": true
             },
             "away": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": false
             }
         },
@@ -12556,8 +11840,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12566,13 +11848,11 @@
             "home": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": null
             },
             "away": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": null
             }
         },
@@ -12626,8 +11906,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12636,13 +11914,11 @@
             "home": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": null
             },
             "away": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": null
             }
         },
@@ -12696,8 +11972,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 13",
             "standings": true
@@ -12706,13 +11980,11 @@
             "home": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": null
             },
             "away": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": null
             }
         },
@@ -12766,8 +12038,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -12776,13 +12046,11 @@
             "home": {
                 "id": 438,
                 "name": "Velez Sarsfield",
-                "logo": "https://media.api-sports.io/football/teams/438.png",
                 "winner": true
             },
             "away": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": false
             }
         },
@@ -12836,8 +12104,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -12846,13 +12112,11 @@
             "home": {
                 "id": 441,
                 "name": "Union Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/441.png",
                 "winner": true
             },
             "away": {
                 "id": 452,
                 "name": "Tigre",
-                "logo": "https://media.api-sports.io/football/teams/452.png",
                 "winner": false
             }
         },
@@ -12906,8 +12170,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -12916,13 +12178,11 @@
             "home": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": true
             },
             "away": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": false
             }
         },
@@ -12976,8 +12236,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -12986,13 +12244,11 @@
             "home": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": true
             },
             "away": {
                 "id": 474,
                 "name": "Sarmiento Junin",
-                "logo": "https://media.api-sports.io/football/teams/474.png",
                 "winner": false
             }
         },
@@ -13046,8 +12302,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13056,13 +12310,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": null
             },
             "away": {
                 "id": 478,
                 "name": "Instituto Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/478.png",
                 "winner": null
             }
         },
@@ -13116,8 +12368,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13126,13 +12376,11 @@
             "home": {
                 "id": 455,
                 "name": "Atletico Tucuman",
-                "logo": "https://media.api-sports.io/football/teams/455.png",
                 "winner": false
             },
             "away": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": true
             }
         },
@@ -13186,8 +12434,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13196,13 +12442,11 @@
             "home": {
                 "id": 456,
                 "name": "Talleres Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/456.png",
                 "winner": true
             },
             "away": {
                 "id": 453,
                 "name": "Independiente",
-                "logo": "https://media.api-sports.io/football/teams/453.png",
                 "winner": false
             }
         },
@@ -13256,8 +12500,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13266,13 +12508,11 @@
             "home": {
                 "id": 459,
                 "name": "Arsenal Sarandi",
-                "logo": "https://media.api-sports.io/football/teams/459.png",
                 "winner": false
             },
             "away": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             }
         },
@@ -13326,8 +12566,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13336,13 +12574,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": false
             },
             "away": {
                 "id": 451,
                 "name": "Boca Juniors",
-                "logo": "https://media.api-sports.io/football/teams/451.png",
                 "winner": true
             }
         },
@@ -13396,8 +12632,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13406,13 +12640,11 @@
             "home": {
                 "id": 450,
                 "name": "Estudiantes L.P.",
-                "logo": "https://media.api-sports.io/football/teams/450.png",
                 "winner": null
             },
             "away": {
                 "id": 446,
                 "name": "Lanus",
-                "logo": "https://media.api-sports.io/football/teams/446.png",
                 "winner": null
             }
         },
@@ -13466,8 +12698,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13476,13 +12706,11 @@
             "home": {
                 "id": 460,
                 "name": "San Lorenzo",
-                "logo": "https://media.api-sports.io/football/teams/460.png",
                 "winner": true
             },
             "away": {
                 "id": 1065,
                 "name": "Central Cordoba de Santiago",
-                "logo": "https://media.api-sports.io/football/teams/1065.png",
                 "winner": false
             }
         },
@@ -13536,8 +12764,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13546,13 +12772,11 @@
             "home": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": true
             },
             "away": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": false
             }
         },
@@ -13606,8 +12830,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13616,13 +12838,11 @@
             "home": {
                 "id": 457,
                 "name": "Newells Old Boys",
-                "logo": "https://media.api-sports.io/football/teams/457.png",
                 "winner": true
             },
             "away": {
                 "id": 442,
                 "name": "Defensa Y Justicia",
-                "logo": "https://media.api-sports.io/football/teams/442.png",
                 "winner": false
             }
         },
@@ -13676,8 +12896,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - 14",
             "standings": true
@@ -13686,13 +12904,11 @@
             "home": {
                 "id": 2432,
                 "name": "Barracas Central",
-                "logo": "https://media.api-sports.io/football/teams/2432.png",
                 "winner": null
             },
             "away": {
                 "id": 458,
                 "name": "Argentinos JRS",
-                "logo": "https://media.api-sports.io/football/teams/458.png",
                 "winner": null
             }
         },
@@ -13746,8 +12962,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "Relegation Decider",
             "standings": true
@@ -13756,13 +12970,11 @@
             "home": {
                 "id": 434,
                 "name": "Gimnasia L.P.",
-                "logo": "https://media.api-sports.io/football/teams/434.png",
                 "winner": true
             },
             "away": {
                 "id": 448,
                 "name": "Colon Santa Fe",
-                "logo": "https://media.api-sports.io/football/teams/448.png",
                 "winner": false
             }
         },
@@ -13816,8 +13028,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - Quarter-finals",
             "standings": true
@@ -13826,13 +13036,11 @@
             "home": {
                 "id": 445,
                 "name": "Huracan",
-                "logo": "https://media.api-sports.io/football/teams/445.png",
                 "winner": false
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": true
             }
         },
@@ -13886,8 +13094,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - Quarter-finals",
             "standings": true
@@ -13896,13 +13102,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": true
             },
             "away": {
                 "id": 449,
                 "name": "Banfield",
-                "logo": "https://media.api-sports.io/football/teams/449.png",
                 "winner": false
             }
         },
@@ -13956,8 +13160,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - Quarter-finals",
             "standings": true
@@ -13966,13 +13168,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": true
             },
             "away": {
                 "id": 440,
                 "name": "Belgrano Cordoba",
-                "logo": "https://media.api-sports.io/football/teams/440.png",
                 "winner": false
             }
         },
@@ -14026,8 +13226,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - Quarter-finals",
             "standings": true
@@ -14036,13 +13234,11 @@
             "home": {
                 "id": 436,
                 "name": "Racing Club",
-                "logo": "https://media.api-sports.io/football/teams/436.png",
                 "winner": false
             },
             "away": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             }
         },
@@ -14096,8 +13292,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - Semi-finals",
             "standings": true
@@ -14106,13 +13300,11 @@
             "home": {
                 "id": 439,
                 "name": "Godoy Cruz",
-                "logo": "https://media.api-sports.io/football/teams/439.png",
                 "winner": false
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": true
             }
         },
@@ -14166,8 +13358,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - Semi-finals",
             "standings": true
@@ -14176,13 +13366,11 @@
             "home": {
                 "id": 435,
                 "name": "River Plate",
-                "logo": "https://media.api-sports.io/football/teams/435.png",
                 "winner": false
             },
             "away": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             }
         },
@@ -14236,8 +13424,6 @@
             "id": 1032,
             "name": "Copa de la Liga Profesional",
             "country": "Argentina",
-            "logo": "https://media.api-sports.io/football/leagues/1032.png",
-            "flag": "https://media.api-sports.io/flags/ar.svg",
             "season": 2023,
             "round": "2nd Phase - Final",
             "standings": true
@@ -14246,13 +13432,11 @@
             "home": {
                 "id": 437,
                 "name": "Rosario Central",
-                "logo": "https://media.api-sports.io/football/teams/437.png",
                 "winner": true
             },
             "away": {
                 "id": 1064,
                 "name": "Platense",
-                "logo": "https://media.api-sports.io/football/teams/1064.png",
                 "winner": false
             }
         },

@@ -14,3 +14,7 @@ api:
   port: 8003
   name: Users
   code: users
+
+# Version of the terms and privacy policy users must accept. Same as frontend/src/legal/version.ts
+legal:
+  version: "1"

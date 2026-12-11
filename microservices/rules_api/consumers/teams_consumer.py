@@ -1,4 +1,5 @@
 from rabbit import RabbitMQ
+from data_policy import strip
 from services.teams_service import TeamsService
 from logger import get_logger
 import json  # Importar el módulo JSON
@@ -14,7 +15,7 @@ async def consume_teams():
     async for message in queue:
         async with message.process():
             try:
-                team = json.loads(message.body.decode())  # Convertir JSON a diccionario
+                team = strip(json.loads(message.body.decode()))  # Convertir JSON a diccionario
             except json.JSONDecodeError:
                 logger.error("Invalid JSON format in message body.")
                 continue  # Saltar al siguiente mensaje si el JSON no es válido

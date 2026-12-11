@@ -35,8 +35,6 @@ export interface FixtureLeague {
     id: number;
     name: string;
     country: string;
-    logo: string;
-    flag: string;
     season: number;
     round: string;
     standings: boolean;
@@ -46,13 +44,11 @@ export interface FixtureTeams {
     home: {
         id: number;
         name: string;
-        logo: string;
         winner: boolean;
     };
     away: {
         id: number;
         name: string;
-        logo: string;
         winner: boolean;
     };
 }
@@ -85,14 +81,12 @@ export interface FixturePlayerStatistics {
     team: {
         id: number;
         name: string;
-        logo: string;
         update: string;
     };
     players: Array<{
         player: {
             id: number;
             name: string;
-            photo: string;
         };
         statistics: Array<{
             games: {

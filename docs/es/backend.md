@@ -46,16 +46,29 @@ Las rutas son relativas a `http://localhost:8000/api/v1` y todas requieren `X-TO
 | `GET /league/teams/{id}/players` | No | Jugadores de un equipo |
 | `GET /league/players/{id}` | No | Jugador con estadísticas |
 | `GET /league/fixtures/{season}` | No | Partidos de una temporada |
-| `POST`, `PUT`, `DELETE /league/...` | No | Edición de equipos, jugadores y partidos |
 | `GET /my-team/players?position=` | No | Jugadores elegibles: `Goalkeeper`, `Defender`, `Midfielder`, `Attacker` |
-| `GET`, `POST /my-team/teams` | Sí | Listar y crear equipos propios |
-| `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Sí | Ver, editar y borrar un equipo |
-| `GET`, `PUT /my-team/my-players/my-team/{id}` | Sí | Ver y reemplazar el plantel |
-| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Sí | Marcar o quitar un titular |
-| `POST`, `DELETE /users/oauth` | Sí | Sincronizar o desconectar al usuario |
-| `POST /users/register`, `/users/login` | No | Email y contraseña (la web no los usa) |
+| `GET`, `POST /my-team/teams` | Cuenta con aceptación | Listar y crear equipos propios |
+| `DELETE /my-team/teams` | Cuenta con aceptación | Borrar todos los equipos propios y sus planteles |
+| `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Cuenta con aceptación | Ver, renombrar y borrar un equipo propio |
+| `GET`, `PUT /my-team/my-players/my-team/{id}` | Cuenta con aceptación | Ver y reemplazar el plantel de un equipo propio |
+| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Cuenta con aceptación | Marcar o quitar un titular |
+| `GET /users/legal` | No | Versión vigente de los términos |
+| `GET /users/me` | Ingreso | La cuenta propia; 404 si todavía no existe |
+| `POST /users/me` | Ingreso | Crear la cuenta, o completar una anterior: `{name, age, accepted_version}` |
+| `PATCH /users/me` | Ingreso | Cambiar `name` o `age` |
+| `POST /users/me/acceptance` | Ingreso | Aceptar una versión nueva: `{version}` |
+| `PUT /users/me/photo` | Ingreso | Subir la foto: JPG, PNG o WebP de hasta 2 MB. 413 si pesa más, 415 si es otro formato, 422 si está dañada |
+| `GET`, `DELETE /users/me/photo` | Ingreso | Ver o quitar la foto propia |
+| `DELETE /users/me` | Ingreso | Borrar la cuenta y su foto. Antes hay que borrar los equipos |
 
-`POST /users/recover-password` y `DELETE /users/oauth` están declarados, pero les falta la función del servicio y fallan.
+El JWT lo firma la web con `NEXTAUTH_SECRET` y dura 1 hora:
+
+- **Ingreso**: tiene `provider`, `id` y `email` del ingreso con Google. Sin ellos, 401.
+- **Cuenta con aceptación**: además tiene `_id` de la cuenta y `accepted: true`. Sin `_id`, 401; sin `accepted`, 403, salvo `DELETE /my-team/teams`: quien no acepta una versión nueva igual puede borrar su cuenta.
+
+La foto se vuelve a guardar en WebP de 512 px como máximo: así pierde los metadatos, como la ubicación. Solo la ve su dueño.
+
+Un equipo de otro usuario responde 404, como si no existiera. Los datos de la liga llegan por RabbitMQ y no se pueden modificar por la API. El gateway devuelve el código, el tipo y el cuerpo que responde cada servicio, y solo les pasa las cabeceras `Authorization`, `Content-Type` y `Accept`.
 
 Cada API publica su documentación interactiva en `/docs`; por ejemplo, <http://localhost:8001/docs>.
 
@@ -84,9 +97,17 @@ Si tu instalación todavía usa el nombre anterior del proyecto, [pasá los dato
 |---|---|
 | `onceo` | `teams`, `players`, `fixtures` (con `players_statistics`), `gateway` |
 | `my_onceo` | `teams` (de usuarios), `players`, `my-players` (planteles) |
-| `users_onceo` | `users` |
+| `users_onceo` | `users` (nombre, edad, email, aceptaciones), `photos` (foto propia en WebP) |
 | `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (acumulado) |
 | `fetch_onceo` | Caché de `fetch_rapidapi` |
+
+Ninguna base guarda imágenes del proveedor ni si un jugador está lesionado. `microservices/data_policy.py` quita las claves `photo`, `logo`, `flag`, `image` e `injured` en cualquier nivel:
+
+- al importar, antes de guardar en `fetch_onceo` y antes de publicar;
+- en cada consumidor, por si llega un mensaje anterior;
+- al arrancar `league_api`, `my_team_api` y `rules_api` (y el importador), sobre lo que ya estaba guardado.
+
+Los archivos de `fetch_rapidapi/dummy/` ya están limpios. Docker copia `data_policy.py` en cada imagen, igual que `service_config.py`.
 
 ## Cálculo de puntajes
 
@@ -189,6 +210,8 @@ Esta última falla si:
 - Un `settings.yml` tiene una clave de secreto.
 - Un servicio usa una cola o un exchange que no está en `definitions.json`.
 - El nombre anterior del proyecto aparece donde no corresponde.
+- Un consumidor guarda un mensaje sin pasarlo por `data_policy.strip`.
+- La versión de los textos legales de la web no coincide con la de `user_api`.
 
 ### Cargar datos
 
@@ -204,11 +227,8 @@ Esta última falla si:
 
 **Seguridad**
 - Los `config.yml`, los `request.http` y `frontend/.env` de instalaciones anteriores tienen credenciales reales. Ya no se usan y git los ignora: [migralos y borralos](docker.md#pasar-desde-la-configuración-anterior).
-- Las rutas de edición de `league_api` no piden usuario. Como el proxy del frontend agrega `X-TOKEN`, cualquiera con acceso a la web puede modificar o borrar datos.
-- Las rutas de `my-players` no comprueban que el equipo pertenezca al usuario.
 
 **Comportamiento**
-- El gateway responde 200 aunque el servicio devuelva un error; hay que mirar el campo `detail`. Con `X-TOKEN` inválido responde 500 en lugar de 401.
 - Un mismo jugador no puede estar en dos equipos: se guarda con el mismo `_id` y la segunda inserción falla, después de haber borrado el plantel anterior.
 - Los goles en contra no restan puntos: la API no informa quién los hizo en las estadísticas por jugador.
 - `goals.conceded` solo trae datos en los arqueros. En los demás jugadores siempre es 0, aunque el equipo haya recibido goles.

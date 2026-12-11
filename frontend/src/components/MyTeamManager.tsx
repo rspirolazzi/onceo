@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useState } from "react";
+import PlayerSymbol from "./PlayerSymbol";
 import { apiFrontend } from "@/lib/frontend";
 import Link from "next/link";
 import { Table, Form, Row, Col } from "react-bootstrap";
@@ -34,7 +35,7 @@ export default function MyTeamManager({ teamId }: MyTeamManagerProps) {
                 const playersResponse = await apiFrontend.get<Player[]>(`/my-team/my-players/my-team/${teamId}`);
                 setPlayers(Array.isArray(playersResponse.data) ? playersResponse.data : []);
             } catch (error) {
-                console.error("Error fetching data:", error);
+                console.error("Error fetching data");
             } finally {
                 setLoading(false);
             }
@@ -91,7 +92,7 @@ export default function MyTeamManager({ teamId }: MyTeamManagerProps) {
                 await apiFrontend.delete(`/my-team/my-players/my-team/${teamId}/starter/${playerId}`);
             }
         } catch (error) {
-            console.error("Error updating player status:", error);
+            console.error("Error updating player status");
         }
     };
 
@@ -144,7 +145,7 @@ export default function MyTeamManager({ teamId }: MyTeamManagerProps) {
                                         >
                                             <td>
                                                 <div className="d-flex align-items-center gap-3">
-                                                    <img className="foto-jugador" src={player.photo} alt="" />
+                                                    <PlayerSymbol position={player.statistics[0].games.position} />
                                                     <div>
                                                         <strong>{player.name}</strong>
                                                         <div className="text-secondary">
@@ -192,7 +193,7 @@ export default function MyTeamManager({ teamId }: MyTeamManagerProps) {
                                             onMouseEnter={() => handleMouseEnter(player?._id!)}
                                             onMouseLeave={handleMouseLeave}
                                         >
-                                            <img src={player?.photo} alt="" />
+                                            <PlayerSymbol position={player?.statistics[0].games.position} size="sm" />
                                             <span>{player?.name}</span>
                                         </div>
                                     ))}

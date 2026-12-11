@@ -36,7 +36,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 # Add the AuthMiddleware and specify the URIs to protect
-protected_uris = ["/oauth", "/login/google", "/login/facebook"]
+protected_uris = ["/me"]
 app.add_middleware(AuthMiddleware, protected_uris=protected_uris)
 
 @app.exception_handler(ValidationError)

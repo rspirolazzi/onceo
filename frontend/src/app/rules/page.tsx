@@ -98,7 +98,14 @@ export default function RulesPage() {
                 </p>
             </section>
             <section>
-                <h2>3. Próximamente</h2>
+                <h2>3. Vos elegís a tus titulares</h2>
+                <p>
+                    Onceo no informa lesiones, suspensiones ni convocatorias. Antes de cada fecha, revisá quién juega:
+                    los titulares que elegís son tu responsabilidad, y solo ellos suman.
+                </p>
+            </section>
+            <section>
+                <h2>4. Próximamente</h2>
                 <p>Estas funciones todavía no están disponibles:</p>
                 <ul>
                     <li><strong>Ligas:</strong> públicas o privadas, para competir con amigos.</li>
@@ -106,7 +113,6 @@ export default function RulesPage() {
                     <li><strong>Transferencias:</strong> una cantidad limitada por semana.</li>
                     <li><strong>Goles en contra:</strong> van a restar 2 puntos.</li>
                     <li><strong>Presupuesto:</strong> un límite para armar el plantel.</li>
-                    <li><strong>Premios:</strong> para los mejores equipos de la temporada.</li>
                 </ul>
             </section>
         </div>

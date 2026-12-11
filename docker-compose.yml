@@ -102,6 +102,9 @@ services:
       NEXTAUTH_SECRET: "${NEXTAUTH_SECRET:-}"
       GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
       GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
+      LEGAL_OWNER: "${LEGAL_OWNER:-}"
+      LEGAL_CONTACT_EMAIL: "${LEGAL_CONTACT_EMAIL:-}"
+      LEGAL_ADDRESS: "${LEGAL_ADDRESS:-}"
     ports: ["127.0.0.1:3000:3000"]
     depends_on: [api]
     restart: unless-stopped

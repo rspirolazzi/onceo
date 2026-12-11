@@ -24,6 +24,7 @@ Copy-Item .env.example .env
 | `NEXTAUTH_SECRET` | Otro secreto generado, distinto | Sí |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Credencial OAuth de Google Cloud | Solo para ingresar con cuenta |
 | `RAPIDAPI_KEY` | Clave de [API-Football](https://www.api-football.com/) | Solo para importar datos reales |
+| `LEGAL_OWNER`, `LEGAL_CONTACT_EMAIL`, `LEGAL_ADDRESS` | Nombre, email y domicilio del responsable, para los términos y la privacidad | Para publicar. Sin las tres, esas páginas avisan que el texto está incompleto |
 
 Para generar cada secreto:
 
@@ -159,7 +160,7 @@ Salvo el gateway, los servicios Python escriben sus mensajes en un archivo inter
 docker compose exec league_api tail -n 50 logs/app.log
 ```
 
-Los logs del frontend incluyen tokens y datos del usuario. No los compartas sin revisarlos.
+Los logs no incluyen datos personales ni tokens. Los de versiones anteriores sí: [cómo borrarlos](publicar.md#3-borrar-los-registros-anteriores).
 
 ## Problemas frecuentes
 
@@ -178,4 +179,4 @@ Los logs del frontend incluyen tokens y datos del usuario. No los compartas sin 
 
 ## Antes de publicarlo
 
-Esta configuración es para desarrollo local. Las imágenes creadas antes de usar el `.env` de la raíz tienen secretos adentro: no las subas a un registro público. Para producción hacen falta secretos externos, credenciales en MongoDB y RabbitMQ, y HTTPS.
+Esta configuración es para desarrollo local. Los pasos para abrir el juego al público están en [Publicar Onceo](publicar.md), y los datos que se guardan de cada persona, en [Datos personales](datos-personales.md).

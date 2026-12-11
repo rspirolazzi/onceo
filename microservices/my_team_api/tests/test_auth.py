@@ -19,8 +19,12 @@ import main
 from middleware.auth_middleware import AuthMiddleware
 
 
-def bearer(secret=SECRET, expires_in=60):
-    token = jwt.encode({"_id": "1", "email": "player@example.com", "exp": int(time.time()) + expires_in}, secret, "HS256")
+USER_ID = "64b000000000000000000001"
+
+
+def bearer(secret=SECRET, expires_in=60, **claims):
+    payload = {"_id": USER_ID, "email": "player@example.com", "accepted": True, "exp": int(time.time()) + expires_in}
+    token = jwt.encode({**payload, **claims}, secret, "HS256")
     return {"Authorization": f"Bearer {token}"}
 
 
@@ -36,6 +40,19 @@ class AuthTest(unittest.TestCase):
         for name, headers in cases.items():
             with self.subTest(name):
                 self.assertEqual(client.get("/teams", headers=headers).status_code, 401)
+
+    def test_teams_need_an_account_with_the_current_terms_accepted(self):
+        client = TestClient(main.app)
+        cases = {
+            "no account yet": (bearer(_id=None), 401),
+            "invalid account id": (bearer(_id="1"), 401),
+            "terms not accepted": (bearer(accepted=False), 403),
+            "acceptance missing": (bearer(accepted=None), 403),
+        }
+        for name, (headers, status) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(client.get("/teams", headers=headers).status_code, status)
+                self.assertEqual(client.post("/teams", json={"name": "x"}, headers=headers).status_code, status)
 
     def test_middleware_accepts_a_token_signed_with_the_shared_secret(self):
         app = FastAPI()

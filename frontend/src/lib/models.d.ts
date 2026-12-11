@@ -6,5 +6,4 @@ export interface Team {
   country: string;
   founded: number;
   national: boolean;
-  logo: string;
 }

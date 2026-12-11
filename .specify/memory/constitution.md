@@ -81,8 +81,47 @@ comunicación entre servicios.
   delanteros.
 - Los titulares MUST ser como máximo 11: 1 arquero, 4 defensores, 4 mediocampistas y 4 delanteros.
 - El total del equipo MUST sumar solo a los titulares.
+- Los equipos MUST armarse solo dentro del período de armado de su liga, que tiene fecha de inicio y
+  de fin. Ese período MUST estar en la configuración de cada liga y MUST caer en fechas en que esa
+  liga no se juega.
+- Como excepción, quien todavía no tiene un equipo en una liga ya empezada MUST poder armar el primero
+  entre fechas. Ese equipo suma desde la fecha siguiente, sin puntos de las anteriores.
+- Los cambios en un equipo MUST permitirse solo hasta el comienzo de cada fecha. Una fecha es la ronda
+  de partidos en la que los equipos suman puntos, y comienza con su primer partido.
+- Cada fecha MUST sumar solo los puntos de quienes eran titulares cuando comenzó. Un cambio posterior
+  MUST NOT modificar los puntos de las fechas ya comenzadas.
 
-**Razón**: los usuarios tienen que poder verificar sus puntos con las reglas publicadas.
+**Razón**: los usuarios tienen que poder verificar sus puntos con las reglas publicadas, y nadie debe
+poder armar o cambiar su equipo cuando ya conoce los resultados.
+
+### VIII. Sin imágenes de jugadores ni de clubes
+
+- La interfaz MUST NOT mostrar fotos de jugadores, ni fotos, escudos o logos de clubes, ligas o
+  torneos. El sistema MUST NOT guardar esas imágenes ni sus direcciones.
+- Los jugadores y los clubes MUST identificarse con texto y con recursos gráficos propios de Onceo,
+  que MUST NOT imitar escudos ni camisetas oficiales.
+- Usar una de esas imágenes MUST requerir una autorización por escrito de quien tenga los derechos y
+  una enmienda de este principio. Que un proveedor de datos las entregue no es una autorización.
+
+**Razón**: esas imágenes tienen dueños, y publicarlas sin permiso expone al proyecto a reclamos.
+
+### IX. Datos personales de los usuarios
+
+- Los únicos datos personales que se piden y se guardan son nombre, edad, email y, solo si el usuario
+  la subió, foto de perfil. También se guardan los datos técnicos indispensables para la cuenta: el
+  identificador de ingreso y la constancia de aceptación de los términos. Sumar otro dato MUST
+  requerir una enmienda de este principio y actualizar la política de privacidad.
+- El usuario MUST aceptar los términos y condiciones antes de usar su cuenta. MUST guardarse qué
+  versión aceptó y cuándo.
+- Los términos y la política de privacidad MUST ser públicos, MUST poder leerse sin cuenta y MUST
+  coincidir con lo que el sistema hace.
+- Los datos se guardan en la base de datos del proyecto. MUST NOT aparecer en los logs ni mostrarse a
+  otros usuarios.
+- El usuario MUST poder ver, corregir y borrar sus datos.
+- Los menores de edad pueden registrarse por ahora. Cambiar este criterio MUST hacerse con una
+  enmienda.
+
+**Razón**: son datos de otras personas, y solo se cuidan bien los que son necesarios.
 
 ## Stack y límites técnicos
 
@@ -105,7 +144,8 @@ comunicación entre servicios.
   3. los tests de backend y frontend pasan;
   4. la documentación en español e inglés está actualizada;
   5. no hay referencias nuevas a `fuchibol` y el código está en inglés;
-  6. la interfaz respeta el manual de marca.
+  6. la interfaz respeta el manual de marca y no muestra imágenes de jugadores ni de clubes;
+  7. los datos personales que se guardan coinciden con la política de privacidad.
 
 ## Governance
 
@@ -120,4 +160,4 @@ comunicación entre servicios.
 - **Código anterior**: los incumplimientos previos a la ratificación MUST corregirse con trabajo
   planificado, y los cambios nuevos MUST NOT agravarlos.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-10
+**Version**: 1.4.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11

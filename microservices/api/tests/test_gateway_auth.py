@@ -10,6 +10,7 @@ SERVICE_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SERVICE_DIR))
 os.environ["X_TOKEN"] = "test-token"
 
+import httpx
 from fastapi.testclient import TestClient
 
 import main
@@ -29,16 +30,50 @@ class GatewayAuthTest(unittest.TestCase):
         for headers in ({}, {"X-TOKEN": ""}, {"X-TOKEN": "wrong"}, {"X-TOKEN": "change-me"}):
             with self.subTest(headers=headers):
                 response = self.client.get("/api/v1/league/teams", headers=headers)
-                # Known problem: the gateway answers 500 instead of 401
-                self.assertGreaterEqual(response.status_code, 400)
+                self.assertEqual(response.status_code, 401)
                 self.db.find_one.assert_not_called()
 
+    def forward(self, upstream, method="get", **kwargs):
+        request = AsyncMock(return_value=upstream)
+        with patch.object(main.httpx.AsyncClient, "request", request):
+            response = getattr(self.client, method)("/api/v1/league/teams", **kwargs)
+        return response, request
+
     def test_forwards_requests_with_the_token(self):
-        upstream = Mock()
-        upstream.json.return_value = [{"id": 1}]
-        with patch.object(main.httpx.AsyncClient, "request", AsyncMock(return_value=upstream)):
-            response = self.client.get("/api/v1/league/teams", headers={"X-TOKEN": "test-token"})
+        response, _ = self.forward(httpx.Response(200, json=[{"id": 1}]), headers={"X-TOKEN": "test-token"})
         self.assertEqual((response.status_code, response.json()), (200, [{"id": 1}]))
+
+    def test_keeps_the_status_type_and_body_of_the_service(self):
+        cases = [
+            httpx.Response(404, json={"detail": "Team not found"}),
+            httpx.Response(403, json={"detail": "Forbidden"}),
+            httpx.Response(204),
+            httpx.Response(200, content=b"RIFF....WEBP", headers={"content-type": "image/webp"}),
+        ]
+        for upstream in cases:
+            with self.subTest(status=upstream.status_code):
+                response, _ = self.forward(upstream, headers={"X-TOKEN": "test-token"})
+                self.assertEqual(response.status_code, upstream.status_code)
+                self.assertEqual(response.content, upstream.content)
+                if upstream.content:
+                    self.assertEqual(response.headers["content-type"], upstream.headers["content-type"])
+
+    def test_forwards_only_the_needed_headers(self):
+        headers = {"X-TOKEN": "test-token", "Authorization": "Bearer abc", "Cookie": "next-auth.session-token=secret",
+                   "Content-Type": "application/json"}
+        _, request = self.forward(httpx.Response(200, json={}), method="post", headers=headers, content=b"{}")
+        sent = {name.lower() for name in request.call_args.kwargs["headers"]}
+        # The test client adds Accept on its own
+        self.assertEqual(sent - {"accept"}, {"authorization", "content-type"})
+
+    def test_answers_502_when_the_service_is_down(self):
+        failing = AsyncMock(side_effect=httpx.ConnectError("refused"))
+        with patch.object(main.httpx.AsyncClient, "request", failing):
+            response = self.client.get("/api/v1/league/teams", headers={"X-TOKEN": "test-token"})
+        self.assertEqual(response.status_code, 502)
+
+    def test_does_not_print_request_bodies(self):
+        self.assertNotIn("print(", (SERVICE_DIR / "main.py").read_text(encoding="utf-8"))
 
     def test_does_not_start_without_a_token(self):
         result = subprocess.run(

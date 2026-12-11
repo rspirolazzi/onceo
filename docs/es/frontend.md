@@ -29,8 +29,9 @@ frontend/
 | `/fixtures/[season]` | Partidos | `/league/fixtures/{season}` |
 | `/rules` | Reglas (texto fijo) | — |
 | `/auth/login` | Login con Google | — |
-| `/auth/register` | Formulario sin funcionar: usa un proveedor de email no configurado | — |
-| `/profile` | Datos de la sesión | — |
+| `/auth/registro` | Edad y aceptación de los términos: crea la cuenta | `/users/me` |
+| `/legal/terminos`, `/legal/privacidad` | Términos y política de privacidad | — |
+| `/profile` | Datos, foto propia y borrado de la cuenta | `/users/me`, `/api/account` |
 | `/my-team`, `/my-team/new` | Listar y crear equipos | `/my-team/teams` |
 | `/my-team/[id]/view` | Armar el plantel | `/my-team/players`, `/my-team/my-players/my-team/{id}` |
 | `/my-team/[id]/manage` | Elegir titulares y ver puntos | `/my-team/my-players/my-team/{id}` |
@@ -38,6 +39,19 @@ frontend/
 ## Marca
 
 Los logos, colores, tipografía y reglas de uso están en el [manual de marca](marca.md). En el código, los colores y la tipografía se definen en `src/app/global.scss`, y los logos están en `public/brand/`.
+
+### Sin imágenes de terceros
+
+Onceo no muestra fotos de jugadores, escudos, estadios, logos de ligas ni banderas (principio VIII de la constitución). Para reconocerlos:
+
+- `ClubCode`: la abreviatura del club (`GIM`, `RIV`) con los colores de la marca. Si el club no tiene abreviatura, usa las tres primeras letras del nombre.
+- `PlayerSymbol`: un círculo con el puesto (`ARQ`, `DEF`, `MED`, `DEL`).
+
+No agregues `<img>` con direcciones que no sean de Onceo. El test `tests/no-third-party-images.test.tsx` falla si una pantalla lo hace.
+
+## Textos legales
+
+Los términos y la política de privacidad están en `src/legal/` y se ven en `/legal/terminos` y `/legal/privacidad`, con enlaces en el pie. Si cambiás su contenido, subí la versión y la fecha en `src/legal/version.ts`, y la misma versión en `legal.version` de `microservices/user_api/settings.yml`. Un test compara las dos. Lo que dicen los textos tiene que coincidir con lo que hace el sistema.
 
 ## Conexión con el backend
 
@@ -56,12 +70,15 @@ La primera parte de la ruta indica el servicio: `/api/v1/league/teams` llega a `
 
 ### Autenticación
 
-1. El usuario entra con Google mediante NextAuth.
-2. El callback `signIn` firma un JWT (HS256, 24 horas) con `NEXTAUTH_SECRET` y llama a `POST /users/oauth`, que crea o actualiza el usuario.
-3. El `_id` de MongoDB se incluye en un segundo JWT, guardado en `session.user.jwt`.
-4. `user_api` y `my_team_api` validan ese JWT con el mismo `NEXTAUTH_SECRET`.
+1. El usuario entra con Google mediante NextAuth. Ingresar no guarda nada en el backend.
+2. El callback `jwt` (`src/lib/session.ts`) consulta `GET /users/me` y firma con `NEXTAUTH_SECRET` un JWT para el backend, de 1 hora, que se guarda en `session.user.jwt`. Lleva `provider`, `id` y `email`, y además `_id` y `accepted: true` si la cuenta existe y aceptó la versión vigente.
+3. Sin cuenta o sin aceptación vigente, la persona va a `/auth/registro`. Al enviar el formulario se crea o completa la cuenta y la sesión se actualiza con `update()`.
+4. La cuenta se vuelve a consultar cada 10 minutos: una versión nueva de los términos se nota en ese plazo.
+5. `user_api` y `my_team_api` validan el JWT con el mismo `NEXTAUTH_SECRET`. `my_team_api` exige `_id` y `accepted`.
 
-Si la sincronización con `user_api` falla, el login se rechaza.
+`AcceptanceGate` manda al formulario a quien entra a `/my-team` sin aceptación vigente, o a `/profile` sin cuenta. La sesión no tiene la foto de Google.
+
+Dos rutas propias de la web usan la sesión del servidor: `/api/account/photo` sube, muestra o quita la foto, y `DELETE /api/account` borra los equipos y después la cuenta. Si un paso falla responde 502, la cuenta sigue y se puede repetir.
 
 ## Levantarlo en desarrollo
 
@@ -84,6 +101,7 @@ Necesita el `.env` de la raíz del proyecto ([cómo prepararlo](docker.md#config
 | `NEXTAUTH_SECRET` | Firma las sesiones |
 | `NEXTAUTH_URL` | URL pública de la web: `http://localhost:3000` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Opcionales. Sin las dos, la pantalla de ingreso avisa que Google no está configurado y el resto funciona |
+| `LEGAL_OWNER`, `LEGAL_CONTACT_EMAIL`, `LEGAL_ADDRESS` | Responsable de Onceo. Las páginas legales los leen en cada pedido; si falta alguno, avisan que el texto está incompleto |
 
 Next.js solo busca `.env` en su propia carpeta. Por eso `npm run dev` y `npm run start` usan `scripts/run-next.mjs`, que carga el de la raíz y comprueba los valores obligatorios. Si falta alguno, lo nombra y no arranca.
 

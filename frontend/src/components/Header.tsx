@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Nav, NavDropdown } from "react-bootstrap";
 import { useSession, signOut } from "next-auth/react";
+import Avatar from "./Avatar";
 
 const ENLACES = [
     { href: "/", texto: "Inicio", activo: (ruta: string) => ruta === "/" },
@@ -38,20 +39,21 @@ export default function Header() {
                     <NavDropdown
                         align="end"
                         title={
-                            session.user?.image ? (
-                                <img
-                                    src={session.user.image}
-                                    alt="Tu cuenta"
-                                    style={{ width: "30px", height: "30px", borderRadius: "50%" }}
-                                />
-                            ) : "Tu cuenta"
+                            <span className="d-inline-flex align-items-center gap-2">
+                                <Avatar hasPhoto={session.user.hasPhoto} size="sm" />
+                                Tu cuenta
+                            </span>
                         }
                         id="user-menu"
                     >
-                        <NavDropdown.Item as={Link} href="/my-team">Mis equipos</NavDropdown.Item>
-                        <NavDropdown.Item as={Link} href="/profile">Perfil</NavDropdown.Item>
+                        {session.user.accepted ? (
+                            <NavDropdown.Item as={Link} href="/my-team">Mis equipos</NavDropdown.Item>
+                        ) : (
+                            <NavDropdown.Item as={Link} href="/auth/registro">Completá tu registro</NavDropdown.Item>
+                        )}
+                        {session.user.registered && <NavDropdown.Item as={Link} href="/profile">Perfil</NavDropdown.Item>}
                         <NavDropdown.Divider />
-                        <NavDropdown.Item onClick={() => signOut()}>Salir</NavDropdown.Item>
+                        <NavDropdown.Item onClick={() => signOut({ callbackUrl: "/" })}>Salir</NavDropdown.Item>
                     </NavDropdown>
                 ) : (
                     // Opción de login para usuarios no logueados

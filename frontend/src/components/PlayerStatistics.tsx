@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { apiFrontend } from "@/lib/frontend";
 import { Player } from "@/models/players";
 import { estadistica, puesto } from "@/lib/etiquetas";
-import { Tabs, Tab, Image, Card, CardBody, CardTitle } from "react-bootstrap";
+import { Tabs, Tab, Card, CardBody, CardTitle } from "react-bootstrap";
+import PlayerSymbol from "./PlayerSymbol";
 
 const CATEGORIAS: Record<string, string> = {
     games: "Partidos",
@@ -70,7 +71,7 @@ export default function PlayerStatistics({ playerId }: { playerId: string }) {
                 const res = await apiFrontend.get<Player>(`/league/players/${playerId}`);
                 if (isMounted) setPlayer(res.data);
             } catch (error) {
-                console.error("Failed to fetch player data:", error);
+                console.error("Failed to fetch player data");
             } finally {
                 if (isMounted) setLoading(false);
             }
@@ -88,7 +89,7 @@ export default function PlayerStatistics({ playerId }: { playerId: string }) {
     return (
         <div>
             <h1 className="d-flex align-items-center gap-3">
-                <img className="foto-jugador" src={player.photo} alt="" />
+                <PlayerSymbol position={player.statistics?.[0]?.games?.position} />
                 {player.firstname} {player.lastname}
             </h1>
             <Tabs defaultActiveKey={0} id="player-statistics-tabs">
@@ -100,7 +101,6 @@ export default function PlayerStatistics({ playerId }: { playerId: string }) {
                             <div>
                                 <div>
                                     <span className="fw-light fs-6">{`${stat.team.name} - ${stat.league.name}`}</span>
-                                    {stat.league.logo && <Image fluid src={stat.league.logo} alt="" className="ms-2" style={{ height: "20px" }} />}
                                 </div>
                                 <div>
                                     <small>({stat.league.season})</small>

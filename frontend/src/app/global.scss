@@ -127,13 +127,38 @@ header .nav-link.active { font-weight: 700; color: $onceo-negro; }
   border: 0;
 }
 
-.foto-jugador {
+.player-symbol {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
   width: 3.25rem;
   height: 3.25rem;
-  object-fit: cover;
-  background: $onceo-niebla;
+  color: $onceo-negro;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: $onceo-cielo;
   border-radius: 50%;
 }
+
+.player-symbol-sm { width: 2.5rem; height: 2.5rem; font-size: 0.7rem; }
+
+.club-code {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-stretch: 115%;
+  letter-spacing: 0.06em;
+  background: $onceo-negro;
+  border-radius: 0.4rem;
+}
+
+.club-code-md { min-width: 2.75rem; padding: 0.2rem 0.45rem; font-size: 0.8rem; }
+.club-code-lg { min-width: 4.5rem; padding: 0.55rem 0.7rem; font-size: 1.25rem; }
 
 .tarjeta-amarilla,
 .tarjeta-roja {
@@ -199,7 +224,6 @@ header .nav-link.active { font-weight: 700; color: $onceo-negro; }
     &:hover { border-color: $onceo-negro; }
   }
 
-  img { width: 5rem; height: 5rem; object-fit: contain; }
 }
 
 .estadisticas {
@@ -230,6 +254,19 @@ header .nav-link.active { font-weight: 700; color: $onceo-negro; }
   nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
   a { padding-block: 0.6rem; color: #fff; }
   p { margin: 0; color: #D9D4CF; }
+  .pie-aviso { flex-basis: 100%; order: 3; }
+}
+
+// Términos y privacidad
+.legal {
+  max-width: 46rem;
+
+  .legal-version { color: $secondary; }
+  .legal-indice { margin-bottom: 2.5rem; }
+  .legal-indice ol { columns: 2 16rem; padding-left: 1.25rem; }
+  section { margin-bottom: 2rem; scroll-margin-top: 1rem; }
+  h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+  p, li { line-height: 1.6; }
 }
 
 // Mis equipos
@@ -284,3 +321,5 @@ header .nav-link.active { font-weight: 700; color: $onceo-negro; }
   section { margin-bottom: 3rem; }
   .table td:last-child, .table th:last-child { font-weight: 700; text-align: right; white-space: nowrap; }
 }
+
+.avatar-photo { object-fit: cover; padding: 0; }

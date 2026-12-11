@@ -57,6 +57,7 @@ These are the rules the system applies today.
 - Within those limits you can play, for example, 4-4-2, 4-3-3 or 3-4-3.
 - **Only starters count** towards the team total. Substitutes' points are shown but not added.
 - You can change starters at any time, as often as you like.
+- **You are responsible for your starters.** Onceo does not report injuries, suspensions or call-ups: check who plays before each matchday.
 - When you add a starter, all the points they have earned during the season count, including those from matches when they were a substitute.
 
 ### Points per match
@@ -118,7 +119,6 @@ The **Reglas** page lists the first six features as "Próximamente" (coming soon
 - **Transfers:** a limited number per week.
 - **Own goals:** they will cost 2 points.
 - **Budget:** a limit for building the squad.
-- **Prizes:** for the best teams of the season.
 - **Email sign-up:** for now, Google is the only way in.
 
 ## Try it on your computer
@@ -140,3 +140,5 @@ If you already had it installed under the project's former name, [move your data
 - [Move the data from the former name](docs/en/rename-migration.md)
 - [Frontend](docs/en/frontend.md)
 - [Backend](docs/en/backend.md)
+- [Personal data](docs/en/personal-data.md)
+- [Publishing Onceo](docs/en/publishing.md)

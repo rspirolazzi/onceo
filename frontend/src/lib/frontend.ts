@@ -19,6 +19,6 @@ export const apiFrontend = {
     get: <T>(url: string, config = {}) => apiClient.get<T>(url, config),
     post: (url: string, data: any, config = {}) => apiClient.post(url, data, config),
     put: (url: string, data: any, config = {}) => apiClient.put(url, data, config),
-    patch: (url: string, data: any, config = {}) => apiClient.patch(url, data, config),
+    patch: <T>(url: string, data: any, config = {}) => apiClient.patch<T>(url, data, config),
     delete: (url: string, config = {}) => apiClient.delete(url, config),
 };

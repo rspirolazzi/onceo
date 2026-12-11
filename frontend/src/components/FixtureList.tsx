@@ -4,7 +4,8 @@ import moment from 'moment';
 import { apiFrontend } from '@/lib/frontend';
 import { Fixture, FixturePlayerStatistics } from '@/models/fixture';
 import { estadoPartido, puesto } from '@/lib/etiquetas';
-import { Card, CardBody, CardFooter, CardTitle, Image, Button, Collapse, Table } from 'react-bootstrap';
+import { Card, CardBody, CardFooter, CardTitle, Button, Collapse, Table } from 'react-bootstrap';
+import ClubCode from './ClubCode';
 
 interface FixtureListProps {
     season: string;
@@ -32,7 +33,7 @@ export default function FixtureList({ season }: FixtureListProps) {
                 const response = await apiFrontend.get<Fixture[]>(`/league/fixtures/${season}`);
                 setFixtures(response.data);
             } catch (error) {
-                console.error('Error fetching fixtures:', error);
+                console.error('Error fetching fixtures');
             } finally {
                 setLoading(false);
             }
@@ -51,7 +52,7 @@ export default function FixtureList({ season }: FixtureListProps) {
         return acc;
     }, {} as Record<string, Record<string, Fixture[]>>);
 
-    const renderTeamLogo = (team: { logo: string; name: string }, stats: any, isHome: boolean) => {
+    const renderTeam = (team: { name: string }, stats: any, isHome: boolean) => {
         const renderCards = () => (
             stats && (
                 <div className={isHome ? 'ms-2' : 'me-2'}>
@@ -63,15 +64,7 @@ export default function FixtureList({ season }: FixtureListProps) {
 
         return (
             <div className={`d-flex flex-row align-items-center ${isHome ? '' : 'flex-row-reverse'}`}>
-                <Image
-                    className="me-2"
-                    rounded
-                    fluid
-                    style={{ height: '50px' }}
-                    src={team.logo}
-                    alt={team.name}
-                    title={team.name}
-                />
+                <ClubCode name={team.name} size="lg" />
                 {renderCards()}
             </div>
         );
@@ -125,7 +118,7 @@ export default function FixtureList({ season }: FixtureListProps) {
                                     <Card key={fixture._id} className="mb-2">
                                         <CardBody>
                                             <div className="d-flex justify-content-between align-items-center">
-                                                {renderTeamLogo(fixture.teams.home, fixture.players_statistics?.[0], true)}
+                                                {renderTeam(fixture.teams.home, fixture.players_statistics?.[0], true)}
                                                 <div className="d-flex flex-column">
                                                     <div className="d-flex flex-row justify-content-center align-items-center">
                                                         <div className="fs-1 fw-bold">{fixture.goals.home}</div>
@@ -134,7 +127,7 @@ export default function FixtureList({ season }: FixtureListProps) {
                                                     </div>
                                                     <div className="text-info fw-bold">{moment(fixture.fixture.date).format('HH:mm')} h</div>
                                                 </div>
-                                                {renderTeamLogo(fixture.teams.away, fixture.players_statistics?.[1], false)}
+                                                {renderTeam(fixture.teams.away, fixture.players_statistics?.[1], false)}
                                             </div>
                                             <Button
                                                 id={`btn_${fixture.fixture.id}`}

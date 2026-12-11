@@ -6,6 +6,8 @@ import { apiFrontend } from "@/lib/frontend";
 import { ColumnDef } from "@tanstack/react-table";
 import TableItems from "./TableItems";
 import Link from "next/link";
+import ClubCode from "./ClubCode";
+import PlayerSymbol from "./PlayerSymbol";
 
 type PlayersListProps = {
     teamId: string;
@@ -13,29 +15,20 @@ type PlayersListProps = {
 
 const columns: ColumnDef<Player>[] = [
     {
-        accessorKey: "photo",
-        header: "Foto",
-        enableColumnFilter: false,
-        enableSorting: false,
-        cell: ({ row }) => <img className="foto-jugador" src={row.original.photo} alt="" loading="lazy" />,
-    },
-    {
         id: "nombre",
         header: "Jugador",
         accessorFn: (player) => `${player.firstname} ${player.lastname}`,
         cell: ({ row, getValue }) => (
-            <Link href={`/teams/${row.original.team_id}/players/${row.original.id}/statistics`}>
-                {getValue() as string}
-            </Link>
+            <div className="d-flex align-items-center gap-3">
+                <PlayerSymbol position={row.original.statistics?.[0]?.games?.position} />
+                <Link href={`/teams/${row.original.team_id}/players/${row.original.id}/statistics`}>
+                    {getValue() as string}
+                </Link>
+            </div>
         ),
     },
     { accessorKey: "age", header: "Edad", filterFn: "includesString" },
     { accessorKey: "nationality", header: "Nacionalidad" },
-    {
-        id: "estado",
-        header: "Estado",
-        accessorFn: (player) => (player.injured ? "Lesionado" : "Disponible"),
-    },
 ];
 
 export default function PlayersList({ teamId }: PlayersListProps) {
@@ -53,7 +46,7 @@ export default function PlayersList({ teamId }: PlayersListProps) {
                 setPlayers(playersResponse.data);
                 setTeam(teamsResponse.data.find(({ id }) => String(id) === teamId));
             } catch (error) {
-                console.error("Error fetching players:", error);
+                console.error("Error fetching players");
             } finally {
                 setLoading(false);
             }
@@ -64,7 +57,7 @@ export default function PlayersList({ teamId }: PlayersListProps) {
     return (
         <>
             <h1 className="d-flex align-items-center gap-3">
-                {team && <img src={team.logo} alt="" style={{ height: "1.4em" }} />}
+                {team && <ClubCode name={team.name} code={team.code} decorative />}
                 {team?.name ?? "Plantel"}
             </h1>
             {loading ? <p>Cargando jugadores…</p> : <TableItems cols={columns} data={players} />}

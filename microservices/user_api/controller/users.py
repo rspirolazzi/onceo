@@ -1,106 +1,137 @@
-from fastapi import APIRouter, HTTPException, Depends, Request
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-import jwt
-from services.users_service import UserService
-from pydantic import BaseModel
+from bson import ObjectId
+from fastapi import APIRouter, HTTPException, Request, Response
+from pydantic import BaseModel, Field, field_validator
+
 from config import get_config
-from models.oauth import OAuthSyncRequest  # Updated import
+from services.photos_service import MAX_BYTES, PhotoError, PhotosService
+from services.users_service import UserService
 
 config = get_config()
+LEGAL_VERSION = str(config["legal"]["version"])
 
 router = APIRouter()
 user_service = UserService()
-security = HTTPBearer()
+photos_service = PhotosService()
 
-class LoginRequest(BaseModel):
-    email: str
-    password: str
+Name = Field(min_length=1, max_length=60)
+Age = Field(ge=0, le=120, strict=True)
 
-class RegisterRequest(BaseModel):
-    email: str
-    password: str
-    name: str
 
-class PasswordRecoveryRequest(BaseModel):
-    email: str
+def clean_name(value):
+    return value.strip() if isinstance(value, str) else value
 
-class OAuthLoginRequest(BaseModel):
-    token: str
 
-@router.post("/login")
-async def login(request: LoginRequest):
-    user = await user_service.login(request.email, request.password)
-    if not user:
-        raise HTTPException(status_code=401, detail="Invalid credentials")
-    return {"message": "Login successful", "user": user}
+class Registration(BaseModel):
+    name: str = Name
+    age: int = Age
+    accepted_version: str
 
-@router.post("/login/google")
-async def login_with_google(request: OAuthLoginRequest):
-    user = await user_service.login_with_google(request.token)
-    if not user:
-        raise HTTPException(status_code=401, detail="Invalid Google token")
-    return {"message": "Login successful", "user": user}
+    _name = field_validator("name", mode="before")(clean_name)
 
-@router.post("/login/facebook")
-async def login_with_facebook(request: OAuthLoginRequest):
-    user = await user_service.login_with_facebook(request.token)
-    if not user:
-        raise HTTPException(status_code=401, detail="Invalid Facebook token")
-    return {"message": "Login successful", "user": user}
 
-@router.post("/register")
-async def register(request: RegisterRequest):
-    user = await user_service.register(request.email, request.password, request.name)
-    if not user:
-        raise HTTPException(status_code=400, detail="Registration failed")
-    return {"message": "Registration successful", "user": user}
+class ProfileChange(BaseModel):
+    name: str | None = Name
+    age: int | None = Age
 
-@router.post("/recover-password")
-async def recover_password(request: PasswordRecoveryRequest):
-    success = await user_service.recover_password(request.email)
-    if not success:
-        raise HTTPException(status_code=400, detail="Password recovery failed")
-    return {"message": "Password recovery email sent"}
+    _name = field_validator("name", mode="before")(clean_name)
 
-@router.post("/oauth")
-async def sync_oauth_user(
-    data: OAuthSyncRequest,  # Request body
-    request: Request,  # Include the Request object
-):
-    try:
-        # Decode and validate the token
-        payload = request.state.user
-        if payload["email"] != data.email and payload['id']!= data.id:
-            raise HTTPException(status_code=403, detail="Invalid token payload")
-        
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token expired")
-    except jwt.InvalidTokenError:
+
+class Acceptance(BaseModel):
+    version: str
+
+
+def login_of(request: Request) -> dict:
+    """Who is asking, from the token the web signs after Google sign-in."""
+    claims = request.state.user
+    if not all(isinstance(claims.get(key), str) and claims[key] for key in ("provider", "id", "email")):
         raise HTTPException(status_code=401, detail="Invalid token")
+    return claims
 
-    # Access request.state.user
-    user = request.state.user
-    print("Decoded user:", data)
 
-    # Call the service to sync the OAuth user
-    synced_user = await user_service.sync_oauth_user(data)
-    if not synced_user:
-        raise HTTPException(status_code=400, detail="Failed to sync OAuth user")
-    return {"message": "User synced successfully", "user": synced_user}
+async def account_of(request: Request) -> dict:
+    login = login_of(request)
+    user = await user_service.find_by_login(login["provider"], login["id"])
+    if not user:
+        raise HTTPException(status_code=404, detail="Account not found")
+    return user
 
-@router.delete("/oauth")
-async def disconnect_oauth_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
+
+def require_current(version: str):
+    if version != LEGAL_VERSION:
+        raise HTTPException(status_code=422, detail="Esa no es la versión vigente de los términos")
+
+
+async def view(user: dict):
+    return user_service.public(user, LEGAL_VERSION, await user_service.has_photo(user["_id"]))
+
+
+@router.get("/legal")
+async def legal():
+    return {"version": LEGAL_VERSION}
+
+
+@router.get("/me")
+async def get_me(request: Request):
+    return await view(await account_of(request))
+
+
+@router.post("/me")
+async def register(data: Registration, request: Request, response: Response):
+    """Creates the account only now, with age and acceptance (FR-004). Nothing is saved before."""
+    require_current(data.accepted_version)
+    user, created = await user_service.create_or_complete(login_of(request), data.name, data.age, LEGAL_VERSION)
+    response.status_code = 201 if created else 200
+    return await view(user)
+
+
+@router.patch("/me")
+async def update_me(data: ProfileChange, request: Request):
+    user = await account_of(request)
+    changes = data.model_dump(exclude_none=True)
+    if changes:
+        user = await user_service.update_profile(user["_id"], changes)
+    return await view(user)
+
+
+@router.post("/me/acceptance")
+async def accept(data: Acceptance, request: Request):
+    require_current(data.version)
+    user = await account_of(request)
+    return await view(await user_service.accept(user["_id"], LEGAL_VERSION))
+
+
+@router.delete("/me", status_code=204)
+async def delete_me(request: Request):
+    user = await account_of(request)
+    await user_service.delete(ObjectId(user["_id"]))
+    return Response(status_code=204)
+
+
+@router.put("/me/photo", status_code=204)
+async def upload_photo(request: Request):
+    user = await account_of(request)
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_BYTES:
+        raise HTTPException(status_code=413, detail="La foto puede pesar hasta 2 MB")
     try:
-        # Decode and validate the token
-        payload = jwt.decode(
-            credentials.credentials,
-            config["secrets"]["NEXTAUTH_SECRET"],  # Use the same secret key as NextAuth
-            algorithms=["HS256"]
-        )
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token expired")
-    except jwt.InvalidTokenError:
-        raise HTTPException(status_code=401, detail="Invalid token")
+        await photos_service.save(user["_id"], await request.body(), request.headers.get("content-type"))
+    except PhotoError as error:
+        raise HTTPException(status_code=error.status, detail=error.detail)
+    return Response(status_code=204)
 
-    await user_service.disconnect_oauth_user(payload["email"])
-    return {"message": "OAuth user disconnected successfully"}
+
+@router.get("/me/photo")
+async def get_photo(request: Request):
+    user = await account_of(request)
+    content = await photos_service.get(user["_id"])
+    if content is None:
+        raise HTTPException(status_code=404, detail="No subiste una foto")
+    # Only its owner sees it: never cached by shared caches
+    return Response(content=content, media_type="image/webp", headers={"Cache-Control": "private, no-store"})
+
+
+@router.delete("/me/photo", status_code=204)
+async def delete_photo(request: Request):
+    user = await account_of(request)
+    await photos_service.delete(user["_id"])
+    return Response(status_code=204)

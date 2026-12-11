@@ -2,6 +2,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 import jwt
+from bson import ObjectId
 from config import get_config
 
 config = get_config()
@@ -22,8 +23,13 @@ class AuthMiddleware(BaseHTTPMiddleware):
             try:
                 # Decode the JWT
                 payload = jwt.decode(token, config["secrets"]["NEXTAUTH_SECRET"], algorithms=["HS256"])
-                if not '_id' in payload:
+                if not ObjectId.is_valid(str(payload.get("_id", ""))):
                     return JSONResponse({"detail": "Invalid token"}, status_code=401)
+                # Without the current terms accepted, teams cannot be created or changed (FR-005).
+                # Deleting all of them is still allowed: whoever rejects new terms can delete the account.
+                deleting_all = request.method == "DELETE" and request.url.path.rstrip("/") == "/teams"
+                if payload.get("accepted") is not True and not deleting_all:
+                    return JSONResponse({"detail": "Aceptá los términos vigentes para usar tus equipos"}, status_code=403)
                 request.state.user = payload  # Attach the decoded payload to the request state
             except jwt.ExpiredSignatureError:
                 return JSONResponse({"detail": "Token expired"}, status_code=401)

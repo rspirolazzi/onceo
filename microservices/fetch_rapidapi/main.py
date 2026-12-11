@@ -1,4 +1,5 @@
 from logger import get_logger
+from mongo import MongoDB
 from process_methods import process_teams, process_players, process_fixtures, process_fixtures_players_statistics  # Import process methods
 
 # Get logger instance
@@ -15,6 +16,8 @@ def main():
        Permite ingresar opcionalmente IDs de fixtures separados por coma.
     """
     logger.info("Inicio del programa en modo consola.")
+    # An earlier import may have saved images and injury status
+    MongoDB.clean_saved_data()
     while True:
         print("\nSeleccione una opción:")
         print("1. Procesar Teams")

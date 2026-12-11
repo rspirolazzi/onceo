@@ -1,4 +1,5 @@
 from rabbit import RabbitMQ
+from data_policy import strip
 from services.my_fixtures_service import MyFixturesService
 from logger import get_logger
 import json
@@ -14,7 +15,7 @@ async def consume_fixtures_players_statistics():
     async for message in queue:
         async with message.process():
             try:
-                statistics = json.loads(message.body.decode())
+                statistics = strip(json.loads(message.body.decode()))
                 #await my_player_service.calculate_player_score({"fixture.id": statistics["fixture_id"]}, statistics["statistics"])
                 await my_fixture_service.update_player_score(statistics)
                 logger.info(f"Processed player statistics: {statistics}")

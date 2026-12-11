@@ -18,7 +18,7 @@ export default function MyTeamList() {
                 // El gateway responde 200 con un objeto { detail } cuando hay un error
                 setTeams(Array.isArray(response.data) ? response.data : []);
             } catch (error) {
-                console.error("Error fetching my team:", error);
+                console.error("Error fetching my team");
             } finally {
                 setLoading(false);
             }

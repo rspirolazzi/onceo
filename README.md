@@ -55,6 +55,7 @@ Estas son las reglas que el sistema aplica hoy.
 - Con esos máximos podés armar, por ejemplo, un 4-4-2, un 4-3-3 o un 3-4-3.
 - **Solo los titulares suman** al total del equipo. Los puntos de los suplentes se ven, pero no cuentan.
 - Podés cambiar titulares en cualquier momento y sin límite.
+- **Vos respondés por tus titulares.** Onceo no informa lesiones, suspensiones ni convocatorias: revisá quién juega antes de cada fecha.
 - Al poner un titular se suman todos los puntos que acumuló en la temporada, también los de partidos en los que era suplente.
 
 ### Puntos por partido
@@ -116,7 +117,6 @@ Las primeras seis funciones aparecen en la página **Reglas** como «Próximamen
 - **Transferencias:** una cantidad limitada por semana.
 - **Goles en contra:** van a restar 2 puntos.
 - **Presupuesto:** un límite para armar el plantel.
-- **Premios:** para los mejores equipos de la temporada.
 - **Registro con email:** por ahora solo se entra con Google.
 
 ## Probarlo en tu computadora
@@ -138,3 +138,5 @@ Si ya lo tenías instalado con el nombre anterior del proyecto, [pasá tus datos
 - [Pasar los datos desde el nombre anterior](docs/es/migracion-nombre.md)
 - [Frontend](docs/es/frontend.md)
 - [Backend](docs/es/backend.md)
+- [Datos personales](docs/es/datos-personales.md)
+- [Publicar Onceo](docs/es/publicar.md)

@@ -46,7 +46,6 @@ app.add_middleware(AuthMiddleware, protected_uris=protected_uris)
 
 app.include_router(teams.router)
 app.include_router(players.router)
-app.include_router(players.router)
 app.include_router(fixtures.router)
 app.include_router(my_players.router)  # Add the new router
 

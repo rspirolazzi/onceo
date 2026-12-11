@@ -9,8 +9,6 @@ export type Player = {
     nationality: string;
     height: string;
     weight: string;
-    injured: boolean;
-    photo: string;
     team_id: number;
     statistics: Array<PlayerStatistics>;
     starter: boolean; // is starter
@@ -44,15 +42,12 @@ export type PlayerStatistics = {
 export type PlayerTeam = {
     id: number;
     name: string;
-    logo: string;
 };
 
 export type PlayerLeague = {
     id: number | null;
     name: string;
     country: string | null;
-    logo: string | null;
-    flag: string | null;
     season: number;
 };
 

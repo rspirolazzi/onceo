@@ -35,7 +35,7 @@ class AuthTest(unittest.TestCase):
         }
         for name, headers in cases.items():
             with self.subTest(name):
-                self.assertEqual(client.post("/oauth", headers=headers).status_code, 401)
+                self.assertEqual(client.get("/me", headers=headers).status_code, 401)
 
     def test_middleware_accepts_a_token_signed_with_the_shared_secret(self):
         app = FastAPI()

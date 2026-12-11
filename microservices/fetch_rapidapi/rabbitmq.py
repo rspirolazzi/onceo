@@ -2,6 +2,7 @@ import pika
 import json
 from config import get_config, rabbitmq_credentials
 from logger import get_logger
+from data_policy import strip
 
 # Get logger instance
 logger = get_logger(__name__)
@@ -39,7 +40,7 @@ def publish_to_rabbitmq(data_list, exchange_name, routing_key):
         logger.info("Conexión a RabbitMQ establecida y Exchange declarado.")
 
         for data in data_list:
-            message = json.dumps(data)
+            message = json.dumps(strip(data))
             channel.basic_publish(exchange=exchange_name, routing_key=routing_key, body=message, properties=PERSISTENT)
             logger.info(f"Publicado: {message}")
 

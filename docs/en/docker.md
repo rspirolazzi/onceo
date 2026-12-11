@@ -24,6 +24,7 @@ Copy-Item .env.example .env
 | `NEXTAUTH_SECRET` | Another generated secret, different from the first | Yes |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Cloud OAuth credential | Only to sign in |
 | `RAPIDAPI_KEY` | [API-Football](https://www.api-football.com/) key | Only to import real data |
+| `LEGAL_OWNER`, `LEGAL_CONTACT_EMAIL`, `LEGAL_ADDRESS` | Name, email and address of whoever is responsible, for the terms and the privacy policy | To publish. Without all three, those pages warn that the text is incomplete |
 
 To generate each secret:
 
@@ -159,7 +160,7 @@ Except for the gateway, Python services write their messages to an internal file
 docker compose exec league_api tail -n 50 logs/app.log
 ```
 
-Frontend logs include tokens and user data. Review them before sharing.
+Logs include no personal data or tokens. Those from earlier versions do: [how to delete them](publishing.md#3-delete-earlier-logs).
 
 ## Troubleshooting
 
@@ -178,4 +179,4 @@ Frontend logs include tokens and user data. Review them before sharing.
 
 ## Before publishing it
 
-This setup is for local development. Images built before the root `.env` existed have secrets inside: do not push them to a public registry. Production needs external secrets, MongoDB and RabbitMQ credentials, and HTTPS.
+This setup is for local development. The steps to open the game to the public are in [Publishing Onceo](publishing.md), and the data stored about each person in [Personal data](personal-data.md).

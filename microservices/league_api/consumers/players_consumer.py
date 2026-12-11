@@ -1,4 +1,5 @@
 from rabbit import RabbitMQ
+from data_policy import strip
 from services.players_service import PlayersService
 from logger import get_logger
 import json  # Importar el módulo JSON
@@ -13,7 +14,7 @@ async def consume_players():
     async for message in queue:
         async with message.process():
             try:
-                player = json.loads(message.body.decode())  # Convertir JSON a diccionario
+                player = strip(json.loads(message.body.decode()))  # Convertir JSON a diccionario
             except json.JSONDecodeError:
                 logger.error("Invalid JSON format in message body.")
                 continue  # Saltar al siguiente mensaje si el JSON no es válido

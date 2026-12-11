@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Form } from "react-bootstrap";
 import { Team } from "@/models/teams";
 import { apiFrontend } from "@/lib/frontend";
+import ClubCode from "./ClubCode";
 
 const normalizar = (texto: string) => texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -18,7 +19,7 @@ export default function TeamsList() {
                 const response = await apiFrontend.get<Team[]>("/league/teams");
                 setTeams(response.data);
             } catch (error) {
-                console.error("Error fetching teams:", error);
+                console.error("Error fetching teams");
             } finally {
                 setLoading(false);
             }
@@ -49,7 +50,7 @@ export default function TeamsList() {
                     {visibles.map((team) => (
                         <li key={team.id}>
                             <Link href={`/teams/${team.id}/players`}>
-                                <img src={team.logo} alt="" loading="lazy" />
+                                <ClubCode name={team.name} code={team.code} size="lg" decorative />
                                 {team.name}
                             </Link>
                         </li>
