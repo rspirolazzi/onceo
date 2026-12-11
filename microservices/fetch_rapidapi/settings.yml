@@ -5,11 +5,11 @@ api:
 rabbitmq:
   host: localhost
   port: 5672
-  exchange_name_teams: fuchibol.teams
-  exchange_name_players: fuchibol.players
-  exchange_name_fixtures: fuchibol.fixtures
+  exchange_name_teams: onceo.teams
+  exchange_name_players: onceo.players
+  exchange_name_fixtures: onceo.fixtures
   routing_key: sync
   routing_key_fixtures_players_statistics: players_statistics
 mongodb:
   uri:  mongodb://localhost:27017
-  database: fetch_fuchibol
+  database: fetch_onceo

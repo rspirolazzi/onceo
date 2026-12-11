@@ -1,12 +1,12 @@
 # Non-secret settings, versioned in git. Secrets go in the .env file at the project root.
 mongodb:
   uri: "mongodb://localhost:27017"
-  database: "users_fuchibol"
+  database: "users_onceo"
 
 rabbitmq:
   host: "localhost"
   port: 5672
-  exchange_gateway: fuchibol.gateway
+  exchange_gateway: onceo.gateway
 
 
 api:

@@ -25,7 +25,7 @@
   ],
   "exchanges": [
     {
-      "name": "fuchibol.gateway",
+      "name": "onceo.gateway",
       "vhost": "/",
       "type": "topic",
       "durable": true,
@@ -34,7 +34,7 @@
       "arguments": {}
     },
     {
-      "name": "fuchibol.teams",
+      "name": "onceo.teams",
       "vhost": "/",
       "type": "topic",
       "durable": true,
@@ -43,7 +43,7 @@
       "arguments": {}
     },
     {
-      "name": "fuchibol.players",
+      "name": "onceo.players",
       "vhost": "/",
       "type": "topic",
       "durable": true,
@@ -52,7 +52,7 @@
       "arguments": {}
     },
     {
-      "name": "fuchibol.fixtures",
+      "name": "onceo.fixtures",
       "vhost": "/",
       "type": "topic",
       "durable": true,
@@ -61,7 +61,7 @@
       "arguments": {}
     },
     {
-      "name": "fuchibol.rules",
+      "name": "onceo.rules",
       "vhost": "/",
       "type": "topic",
       "durable": true,
@@ -72,56 +72,56 @@
   ],
   "queues": [
     {
-      "name": "fuchibol.gateway",
+      "name": "onceo.gateway",
       "vhost": "/",
       "durable": false,
       "auto_delete": false,
       "arguments": {}
     },
     {
-      "name": "fuchibol.teams",
+      "name": "onceo.teams",
       "vhost": "/",
       "durable": true,
       "auto_delete": false,
       "arguments": {}
     },
     {
-      "name": "fuchibol.players",
+      "name": "onceo.players",
       "vhost": "/",
       "durable": true,
       "auto_delete": false,
       "arguments": {}
     },
     {
-      "name": "fuchibol.my-players",
+      "name": "onceo.my-players",
       "vhost": "/",
       "durable": true,
       "auto_delete": false,
       "arguments": {}
     },
     {
-      "name": "fuchibol.fixtures",
+      "name": "onceo.fixtures",
       "vhost": "/",
       "durable": true,
       "auto_delete": false,
       "arguments": {}
     },
     {
-      "name": "fuchibol.fixtures_players_statistics",
+      "name": "onceo.fixtures_players_statistics",
       "vhost": "/",
       "durable": true,
       "auto_delete": false,
       "arguments": {}
     },
     {
-      "name": "fuchibol.rules.fixtures_players_statistics",
+      "name": "onceo.rules.fixtures_players_statistics",
       "vhost": "/",
       "durable": true,
       "auto_delete": false,
       "arguments": {}
     },
     {
-      "name": "fuchibol.my_fixtures_rule_players_statistics",
+      "name": "onceo.my_fixtures_rule_players_statistics",
       "vhost": "/",
       "durable": true,
       "auto_delete": false,
@@ -130,65 +130,65 @@
   ],
   "bindings": [
     {
-      "source": "fuchibol.gateway",
+      "source": "onceo.gateway",
       "vhost": "/",
-      "destination": "fuchibol.gateway",
+      "destination": "onceo.gateway",
       "destination_type": "queue",
       "routing_key": "",
       "arguments": {}
     },
     {
-      "source": "fuchibol.teams",
+      "source": "onceo.teams",
       "vhost": "/",
-      "destination": "fuchibol.teams",
+      "destination": "onceo.teams",
       "destination_type": "queue",
       "routing_key": "sync",
       "arguments": {}
     },
     {
-      "source": "fuchibol.players",
+      "source": "onceo.players",
       "vhost": "/",
-      "destination": "fuchibol.players",
+      "destination": "onceo.players",
       "destination_type": "queue",
       "routing_key": "sync",
       "arguments": {}
     },
     {
-      "source": "fuchibol.players",
+      "source": "onceo.players",
       "vhost": "/",
-      "destination": "fuchibol.my-players",
+      "destination": "onceo.my-players",
       "destination_type": "queue",
       "routing_key": "sync",
       "arguments": {}
     },
     {
-      "source": "fuchibol.fixtures",
+      "source": "onceo.fixtures",
       "vhost": "/",
-      "destination": "fuchibol.fixtures",
+      "destination": "onceo.fixtures",
       "destination_type": "queue",
       "routing_key": "sync",
       "arguments": {}
     },
     {
-      "source": "fuchibol.fixtures",
+      "source": "onceo.fixtures",
       "vhost": "/",
-      "destination": "fuchibol.fixtures_players_statistics",
+      "destination": "onceo.fixtures_players_statistics",
       "destination_type": "queue",
       "routing_key": "players_statistics",
       "arguments": {}
     },
     {
-      "source": "fuchibol.fixtures",
+      "source": "onceo.fixtures",
       "vhost": "/",
-      "destination": "fuchibol.rules.fixtures_players_statistics",
+      "destination": "onceo.rules.fixtures_players_statistics",
       "destination_type": "queue",
       "routing_key": "players_statistics",
       "arguments": {}
     },
     {
-      "source": "fuchibol.rules",
+      "source": "onceo.rules",
       "vhost": "/",
-      "destination": "fuchibol.my_fixtures_rule_players_statistics",
+      "destination": "onceo.my_fixtures_rule_players_statistics",
       "destination_type": "queue",
       "routing_key": "players_statistics",
       "arguments": {}
