@@ -81,8 +81,14 @@ comunicación entre servicios.
   delanteros.
 - Los titulares MUST ser como máximo 11: 1 arquero, 4 defensores, 4 mediocampistas y 4 delanteros.
 - El total del equipo MUST sumar solo a los titulares.
+- Los equipos MUST armarse solo dentro del período de armado de su liga, que tiene fecha de inicio y
+  de fin. Ese período MUST estar en la configuración de cada liga y MUST caer en fechas en que esa
+  liga no se juega.
+- Los cambios en un equipo MUST permitirse solo hasta el comienzo de cada fecha. Una fecha es la ronda
+  de partidos en la que los equipos suman puntos, y comienza con su primer partido.
 
-**Razón**: los usuarios tienen que poder verificar sus puntos con las reglas publicadas.
+**Razón**: los usuarios tienen que poder verificar sus puntos con las reglas publicadas, y nadie debe
+poder armar o cambiar su equipo cuando ya conoce los resultados.
 
 ### VIII. Sin imágenes de jugadores ni de clubes
 
@@ -150,4 +156,4 @@ comunicación entre servicios.
 - **Código anterior**: los incumplimientos previos a la ratificación MUST corregirse con trabajo
   planificado, y los cambios nuevos MUST NOT agravarlos.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11
+**Version**: 1.2.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11
