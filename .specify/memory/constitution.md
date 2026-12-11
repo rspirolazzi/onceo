@@ -84,6 +84,35 @@ comunicación entre servicios.
 
 **Razón**: los usuarios tienen que poder verificar sus puntos con las reglas publicadas.
 
+### VIII. Sin imágenes de jugadores ni de clubes
+
+- La interfaz MUST NOT mostrar fotos de jugadores, ni fotos, escudos o logos de clubes, ligas o
+  torneos. El sistema MUST NOT guardar esas imágenes ni sus direcciones.
+- Los jugadores y los clubes MUST identificarse con texto y con recursos gráficos propios de Onceo,
+  que MUST NOT imitar escudos ni camisetas oficiales.
+- Usar una de esas imágenes MUST requerir una autorización por escrito de quien tenga los derechos y
+  una enmienda de este principio. Que un proveedor de datos las entregue no es una autorización.
+
+**Razón**: esas imágenes tienen dueños, y publicarlas sin permiso expone al proyecto a reclamos.
+
+### IX. Datos personales de los usuarios
+
+- Los únicos datos personales que se piden y se guardan son nombre, edad, email y, solo si el usuario
+  la subió, foto de perfil. También se guardan los datos técnicos indispensables para la cuenta: el
+  identificador de ingreso y la constancia de aceptación de los términos. Sumar otro dato MUST
+  requerir una enmienda de este principio y actualizar la política de privacidad.
+- El usuario MUST aceptar los términos y condiciones antes de usar su cuenta. MUST guardarse qué
+  versión aceptó y cuándo.
+- Los términos y la política de privacidad MUST ser públicos, MUST poder leerse sin cuenta y MUST
+  coincidir con lo que el sistema hace.
+- Los datos se guardan en la base de datos del proyecto. MUST NOT aparecer en los logs ni mostrarse a
+  otros usuarios.
+- El usuario MUST poder ver, corregir y borrar sus datos.
+- Los menores de edad pueden registrarse por ahora. Cambiar este criterio MUST hacerse con una
+  enmienda.
+
+**Razón**: son datos de otras personas, y solo se cuidan bien los que son necesarios.
+
 ## Stack y límites técnicos
 
 - **Frontend**: Next.js 15 (App Router), React 19 y TypeScript, con React Bootstrap, Sass, TanStack
@@ -105,7 +134,8 @@ comunicación entre servicios.
   3. los tests de backend y frontend pasan;
   4. la documentación en español e inglés está actualizada;
   5. no hay referencias nuevas a `fuchibol` y el código está en inglés;
-  6. la interfaz respeta el manual de marca.
+  6. la interfaz respeta el manual de marca y no muestra imágenes de jugadores ni de clubes;
+  7. los datos personales que se guardan coinciden con la política de privacidad.
 
 ## Governance
 
@@ -120,4 +150,4 @@ comunicación entre servicios.
 - **Código anterior**: los incumplimientos previos a la ratificación MUST corregirse con trabajo
   planificado, y los cambios nuevos MUST NOT agravarlos.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-10
+**Version**: 1.1.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11
