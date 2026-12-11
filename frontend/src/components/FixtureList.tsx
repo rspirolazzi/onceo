@@ -33,7 +33,7 @@ export default function FixtureList({ season }: FixtureListProps) {
                 const response = await apiFrontend.get<Fixture[]>(`/league/fixtures/${season}`);
                 setFixtures(response.data);
             } catch (error) {
-                console.error('Error fetching fixtures:', error);
+                console.error('Error fetching fixtures');
             } finally {
                 setLoading(false);
             }

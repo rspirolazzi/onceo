@@ -12,15 +12,15 @@ export default function LoginPage() {
         fetch("/api/auth/providers")
             .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
             .then((providers) => setGoogleAvailable("google" in providers))
-            .catch((error) => console.error("Could not read the sign-in providers:", error));
+            .catch(() => console.error("Could not read the sign-in providers"));
     }, []);
 
     const handleLogin = async (provider: string) => {
         try {
             // Back from Google, the registration form asks for age and acceptance if needed
             await signIn(provider, { callbackUrl: "/auth/registro" });
-        } catch (e: any) {
-            console.error("Error during login:", e);
+        } catch {
+            console.error("Error during login");
         }
     };
 

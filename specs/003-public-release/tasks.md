@@ -165,13 +165,13 @@ que se puede hacer en paralelo.
 
 ## Phase 9: Polish & Validation
 
-- [ ] T059 Quitar los `console.log` y `print` con datos de usuarios o sesiones en `frontend/src/` y `microservices/`, incluidos `frontend/src/app/my-team/new/page.tsx` y `microservices/user_api/controller/users.py` (R11)
+- [X] T059 Quitar los `console.log` y `print` con datos de usuarios o sesiones en `frontend/src/` y `microservices/`, incluidos `frontend/src/app/my-team/new/page.tsx` y `microservices/user_api/controller/users.py` (R11)
 - [X] T060 [P] Actualizar «Endpoints» en `docs/es/backend.md` y `docs/en/backend.md` según contracts/api.md, y las colecciones de `users_onceo`
-- [ ] T061 [P] Escribir `docs/es/datos-personales.md` y `docs/en/personal-data.md`: qué se guarda, dónde y cómo verlo o borrarlo como administrador
-- [ ] T062 [P] Escribir `docs/es/publicar.md` y `docs/en/publishing.md`: datos del responsable, revisión legal, confirmación de API-Football, borrar `fuchibol_*` y las copias anteriores (FR-022), y borrar los registros anteriores (FR-010); enlazarlas desde `docs/*/docker.md` y los `README`
-- [ ] T063 Ejecutar todos los tests de backend en Python 3.13 y los de `frontend/`
-- [ ] T064 Ejecutar los escenarios 1 a 7 de `specs/003-public-release/quickstart.md` con `-p onceo-check` y anotar el resultado en ese archivo
-- [ ] T065 Borrar solo los proyectos, imágenes y volúmenes `onceo-check*`
+- [X] T061 [P] Escribir `docs/es/datos-personales.md` y `docs/en/personal-data.md`: qué se guarda, dónde y cómo verlo o borrarlo como administrador
+- [X] T062 [P] Escribir `docs/es/publicar.md` y `docs/en/publishing.md`: datos del responsable, revisión legal, confirmación de API-Football, borrar `fuchibol_*` y las copias anteriores (FR-022), y borrar los registros anteriores (FR-010); enlazarlas desde `docs/*/docker.md` y los `README`
+- [X] T063 Ejecutar todos los tests de backend en Python 3.13 y los de `frontend/`
+- [X] T064 Ejecutar los escenarios 1 a 7 de `specs/003-public-release/quickstart.md` con `-p onceo-check` y anotar el resultado en ese archivo
+- [X] T065 Borrar solo los proyectos, imágenes y volúmenes `onceo-check*`
 
 ## Dependencies
 

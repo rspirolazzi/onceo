@@ -46,7 +46,7 @@ export default function PlayersList({ teamId }: PlayersListProps) {
                 setPlayers(playersResponse.data);
                 setTeam(teamsResponse.data.find(({ id }) => String(id) === teamId));
             } catch (error) {
-                console.error("Error fetching players:", error);
+                console.error("Error fetching players");
             } finally {
                 setLoading(false);
             }

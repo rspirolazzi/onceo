@@ -140,3 +140,5 @@ If you already had it installed under the project's former name, [move your data
 - [Move the data from the former name](docs/en/rename-migration.md)
 - [Frontend](docs/en/frontend.md)
 - [Backend](docs/en/backend.md)
+- [Personal data](docs/en/personal-data.md)
+- [Publishing Onceo](docs/en/publishing.md)

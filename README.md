@@ -138,3 +138,5 @@ Si ya lo tenías instalado con el nombre anterior del proyecto, [pasá tus datos
 - [Pasar los datos desde el nombre anterior](docs/es/migracion-nombre.md)
 - [Frontend](docs/es/frontend.md)
 - [Backend](docs/es/backend.md)
+- [Datos personales](docs/es/datos-personales.md)
+- [Publicar Onceo](docs/es/publicar.md)

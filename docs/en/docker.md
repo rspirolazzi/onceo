@@ -160,7 +160,7 @@ Except for the gateway, Python services write their messages to an internal file
 docker compose exec league_api tail -n 50 logs/app.log
 ```
 
-Frontend logs include tokens and user data. Review them before sharing.
+Logs include no personal data or tokens. Those from earlier versions do: [how to delete them](publishing.md#3-delete-earlier-logs).
 
 ## Troubleshooting
 
@@ -179,4 +179,4 @@ Frontend logs include tokens and user data. Review them before sharing.
 
 ## Before publishing it
 
-This setup is for local development. Images built before the root `.env` existed have secrets inside: do not push them to a public registry. Production needs external secrets, MongoDB and RabbitMQ credentials, and HTTPS.
+This setup is for local development. The steps to open the game to the public are in [Publishing Onceo](publishing.md), and the data stored about each person in [Personal data](personal-data.md).

@@ -19,7 +19,7 @@ export default function TeamsList() {
                 const response = await apiFrontend.get<Team[]>("/league/teams");
                 setTeams(response.data);
             } catch (error) {
-                console.error("Error fetching teams:", error);
+                console.error("Error fetching teams");
             } finally {
                 setLoading(false);
             }

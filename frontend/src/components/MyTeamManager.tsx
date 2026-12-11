@@ -35,7 +35,7 @@ export default function MyTeamManager({ teamId }: MyTeamManagerProps) {
                 const playersResponse = await apiFrontend.get<Player[]>(`/my-team/my-players/my-team/${teamId}`);
                 setPlayers(Array.isArray(playersResponse.data) ? playersResponse.data : []);
             } catch (error) {
-                console.error("Error fetching data:", error);
+                console.error("Error fetching data");
             } finally {
                 setLoading(false);
             }
@@ -92,7 +92,7 @@ export default function MyTeamManager({ teamId }: MyTeamManagerProps) {
                 await apiFrontend.delete(`/my-team/my-players/my-team/${teamId}/starter/${playerId}`);
             }
         } catch (error) {
-            console.error("Error updating player status:", error);
+            console.error("Error updating player status");
         }
     };
 

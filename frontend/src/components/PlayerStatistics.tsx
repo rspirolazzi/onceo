@@ -71,7 +71,7 @@ export default function PlayerStatistics({ playerId }: { playerId: string }) {
                 const res = await apiFrontend.get<Player>(`/league/players/${playerId}`);
                 if (isMounted) setPlayer(res.data);
             } catch (error) {
-                console.error("Failed to fetch player data:", error);
+                console.error("Failed to fetch player data");
             } finally {
                 if (isMounted) setLoading(false);
             }

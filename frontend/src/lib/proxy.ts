@@ -38,6 +38,8 @@ export async function proxy(method: Method, request: NextRequest, { params }: Pa
             data: body,
             headers,
             responseType: 'arraybuffer',
+            // The body goes as it arrived. The `any` works around the old @types/axios in package.json
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             transformRequest: [(data: any) => data],
             validateStatus: () => true,
         });

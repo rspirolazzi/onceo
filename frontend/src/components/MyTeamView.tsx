@@ -23,7 +23,7 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
                 const response = await apiFrontend.get<MyTeam>(`/my-team/teams/${teamId}`);
                 setTeam(response.data);
             } catch (error) {
-                console.error("Error fetching team details:", error);
+                console.error("Error fetching team details");
             } finally {
                 setLoading(false);
             }
@@ -37,7 +37,7 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
             // El gateway responde 200 con { detail } cuando hay un error
             setResultado((data as any)?.detail ? "error" : "guardado");
         } catch (error) {
-            console.error("Error saving team:", error);
+            console.error("Error saving team");
             setResultado("error");
         }
     };

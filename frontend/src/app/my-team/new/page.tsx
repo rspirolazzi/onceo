@@ -14,11 +14,10 @@ export default function NewTeamPage() {
 
     const handleSave = async (data: MyTeam) => {
         try {
-            console.log("Form data:", data);
             await apiFrontend.post("/my-team/teams", data);
             router.push("/my-team");
         } catch (error) {
-            console.error("Error saving team:", error);
+            console.error("Error saving team");
             // Optionally handle error (e.g., show a notification)
         }
     };

@@ -45,7 +45,7 @@ export default function PlayerSelect({ position, excludeIds, onAdd, title, selec
                 const data = Array.isArray(response.data) ? response.data : [];
                 setPlayers(data.filter((player) => !excludeIds.includes(player.id)));
             } catch (error) {
-                console.error("Error fetching players:", error);
+                console.error("Error fetching players");
             } finally {
                 setLoading(false);
             }

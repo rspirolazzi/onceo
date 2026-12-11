@@ -27,7 +27,7 @@ export default function MyTeamPlayerSelect({ teamId, onChange }: MyTeamPlayerSel
                 const response = await apiFrontend.get<Player[]>(`/my-team/my-players/my-team/${teamId}`);
                 setPlayers(Array.isArray(response.data) ? response.data : []);
             } catch (error) {
-                console.error("Error fetching players:", error);
+                console.error("Error fetching players");
             } finally {
                 setLoading(false);
             }

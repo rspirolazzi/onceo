@@ -67,3 +67,23 @@ Desde cada servicio con `tests/` y desde `frontend`:
 ```powershell
 npm test
 ```
+
+## Resultado (2026-12-11)
+
+Instalación `-p onceo-check-003`, rama `003-public-release`. Sin cuentas reales de Google: el ingreso se
+simuló con tokens firmados con el `NEXTAUTH_SECRET` de la instalación de prueba, y la web con una cookie
+de sesión de NextAuth armada igual.
+
+| Escenario | Resultado |
+|---|---|
+| 1. Registro | OK. Sin enviar el formulario no hay cuenta; 422 sin edad, sin aceptación o con otra versión; con edad 15 se crea y se puede crear un equipo. Con una aceptación de otra versión, la sesión pasa a `accepted: false` y los equipos responden 403; al aceptar se recupera. Una cuenta anterior se completa con su `_id` y sus equipos. `/users/register`, `/users/login` y `/users/oauth` responden 404 |
+| 2. Sin imágenes ni lesiones | OK. El navegador solo pidió a `localhost:3100`; la consulta de la base no imprimió nada |
+| 3. Textos legales | OK. Versión 1, fecha y datos del responsable en las dos páginas; aviso de juego independiente en todas |
+| 4. Datos propios | OK. Nombre y edad cambiados; foto con GPS guardada en WebP de 512×341 sin EXIF; quitada; cuenta borrada con su equipo: ningún documento con ese email o `_id`, y al volver a entrar pide el registro |
+| 5. Equipos ajenos | OK. 404 en ver, renombrar, borrar, plantel y titulares del equipo ajeno, sin cambios; 404 o 405 en la liga |
+| 6. Registros | OK. Ningún email, nombre ni token en los registros de Docker ni en `logs/app.log` de los servicios |
+| 7. Puntajes | OK. 26058,5 puntos en 5071 participaciones, igual que antes de esta versión |
+| 8. Tests | OK. Backend: 90 en los servicios y 28 compartidos. Frontend: 74 |
+
+Los comandos de [datos-personales.md](../../docs/es/datos-personales.md) se probaron en Windows PowerShell
+5.1. Pendiente: el ingreso real con Google.
