@@ -1,4 +1,5 @@
 from rabbit import RabbitMQ
+from data_policy import strip
 from services.fixtures_service import FixturesService
 from logger import get_logger
 import json
@@ -13,7 +14,7 @@ async def consume_fixtures():
     async for message in queue:
         async with message.process():
             try:
-                fixture = json.loads(message.body.decode())
+                fixture = strip(json.loads(message.body.decode()))
                 await service.upsert_fixture(fixture)
                 logger.info(f"Processed fixture: {fixture}")
             except json.JSONDecodeError:
@@ -28,7 +29,7 @@ async def consume_fixtures_players_statistics():
     async for message in queue:
         async with message.process():
             try:
-                statistics = json.loads(message.body.decode())
+                statistics = strip(json.loads(message.body.decode()))
                 await service.update_fixture_players_statistics({"fixture.id": statistics["fixture_id"]}, statistics["statistics"])
                 logger.info(f"Processed player statistics: {statistics}")
             except json.JSONDecodeError:

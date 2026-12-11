@@ -2,6 +2,7 @@ from mongo import get_database
 from fetch_fixtures import fetch_fixtures
 from fetch_fixtures_players_statistics import fetch_fixtures_players_statistics
 from logger import get_logger
+from data_policy import strip
 
 logger = get_logger(__name__)
 
@@ -26,7 +27,7 @@ def get_or_fetch_fixtures(fixture_ids=None):
     else:
         logger.info("No se encontraron registros en la colección 'fixtures'. Realizando fetch de fixtures.")
         param_ids = ",".join(map(str, fixture_ids)) if fixture_ids else None
-        fixtures = fetch_fixtures(param_ids)
+        fixtures = strip(fetch_fixtures(param_ids))
         if fixtures:
             fixtures_collection.insert_many(fixtures)
             logger.info("Fixtures guardados exitosamente en la colección 'fixtures'.")
@@ -54,7 +55,7 @@ def get_or_fetch_fixtures_players_statistics(fixture_id):
         logger.info(f"Registros encontrados en la colección 'fixtures_players_statistics' para el fixture con ID {fixture_id}.")
     else:
         logger.info(f"No se encontraron registros en la colección 'fixtures_players_statistics' para el fixture con ID {fixture_id}. Realizando fetch de estadísticas.")
-        stats = fetch_fixtures_players_statistics(fixture_id)
+        stats = strip(fetch_fixtures_players_statistics(fixture_id))
         if stats:
             stats_collection.insert_one({"fixture_id": fixture_id, "statistics": stats})
             logger.info(f"Estadísticas guardadas exitosamente en la colección 'fixtures_players_statistics' para el fixture con ID {fixture_id}.")

@@ -5,6 +5,7 @@ import { Player } from "@/models/players";
 import { Modal, Button } from "react-bootstrap";
 import TableItems from "./TableItems";
 import { ColumnDef } from "@tanstack/react-table";
+import PlayerSymbol from "./PlayerSymbol";
 
 type PlayerSelectProps = {
     position: "Goalkeeper" | "Defender" | "Midfielder" | "Attacker";
@@ -16,13 +17,15 @@ type PlayerSelectProps = {
 
 const columns: ColumnDef<Player>[] = [
     {
-        accessorKey: "photo",
-        header: "Foto",
-        enableColumnFilter: false,
-        enableSorting: false,
-        cell: ({ row }) => <img className="foto-jugador" src={row.original.photo} alt="" loading="lazy" />,
+        accessorKey: "name",
+        header: "Jugador",
+        cell: ({ row }) => (
+            <div className="d-flex align-items-center gap-3">
+                <PlayerSymbol position={row.original.statistics?.[0]?.games?.position} size="sm" />
+                {row.original.name}
+            </div>
+        ),
     },
-    { accessorKey: "name", header: "Jugador" },
     { id: "equipo", header: "Equipo", accessorFn: (player) => player.statistics[0].team.name },
     { accessorKey: "age", header: "Edad", filterFn: "includesString" },
     { id: "minutos", header: "Minutos", accessorFn: (player) => player.statistics[0].games.minutes ?? 0, enableColumnFilter: false },

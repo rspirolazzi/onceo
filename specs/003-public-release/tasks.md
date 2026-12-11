@@ -17,7 +17,7 @@ que se puede hacer en paralelo.
 
 - [ ] T001 Confirmar que el PR de `fix-incomplete-seed` está integrado en `main` y actualizar `003-public-release` sobre `main`; si no lo está, detenerse y avisar, según «Dependencias» de `specs/003-public-release/plan.md`
 - [ ] T002 [P] Agregar `mongomock-motor` a `microservices/requirements-dev.txt` y `Pillow` a `microservices/user_api/requirements.txt`
-- [ ] T003 [P] Agregar `legal.version` (`"1"`) a `microservices/user_api/settings.yml`, y `LEGAL_OWNER`, `LEGAL_CONTACT_EMAIL` y `LEGAL_ADDRESS` comentadas en `.env.example` y en el servicio `frontend` de `docker-compose.yml` (R13)
+- [X] T003 [P] Agregar `legal.version` (`"1"`) a `microservices/user_api/settings.yml`, y `LEGAL_OWNER`, `LEGAL_CONTACT_EMAIL` y `LEGAL_ADDRESS` comentadas en `.env.example` y en el servicio `frontend` de `docker-compose.yml` (R13)
 
 ## Phase 2: Foundational
 
@@ -27,8 +27,8 @@ que se puede hacer en paralelo.
 - [ ] T005 Hacer que `microservices/api/main.py` devuelva `Response` con el código, el contenido y el `Content-Type` reales, y quitar `print(body)`
 - [ ] T006 [P] Escribir `frontend/tests/proxy.test.ts`: `frontend/src/app/api/v1/[...slug]/route.ts` reenvía solo `Authorization`, `Content-Type` y `Accept`, agrega el token de la sesión del servidor si falta, y conserva código y contenido de la respuesta
 - [ ] T007 Reescribir `frontend/src/app/api/v1/[...slug]/route.ts` según T006, y quitar el `console.log` de `frontend/src/lib/backend.ts`
-- [ ] T008 [P] Crear `microservices/data_policy.py` con `STRIPPED_KEYS = {"photo", "logo", "flag", "image", "injured"}`, `strip(document)` recursivo y `clean_collection(collection)`, que reemplaza solo los documentos que cambian; agregar `COPY data_policy.py .` en `microservices/Dockerfile`
-- [ ] T009 [P] Escribir `microservices/tests/test_data_policy.py`: quita esas claves en cualquier nivel, en listas y diccionarios, y no toca las demás
+- [X] T008 [P] Crear `microservices/data_policy.py` con `STRIPPED_KEYS = {"photo", "logo", "flag", "image", "injured"}`, `strip(document)` recursivo y `clean_collection(collection)`, que reemplaza solo los documentos que cambian; agregar `COPY data_policy.py .` en `microservices/Dockerfile`
+- [X] T009 [P] Escribir `microservices/tests/test_data_policy.py`: quita esas claves en cualquier nivel, en listas y diccionarios, y no toca las demás
 
 **Checkpoint**: las respuestas llegan con su código real y hay una sola lista de claves prohibidas.
 
@@ -64,7 +64,7 @@ que se puede hacer en paralelo.
 - [ ] T017 [P] [US1] Escribir `microservices/user_api/tests/test_account.py` con mongomock-motor: `GET /users/me` da 404 sin cuenta; `POST /users/me` crea la cuenta con edad "0 a 120" y nombre "1 a 60 caracteres", y responde 422 sin edad, con edad inválida o con una versión distinta de `legal.version`; completar una cuenta anterior conserva su `_id`; un ingreso posterior no pisa el nombre; `POST /users/me/acceptance` agrega a `acceptances`; las rutas quitadas responden 404; sin JWT o con otra firma, 401
 - [ ] T018 [P] [US1] Escribir `microservices/user_api/tests/test_cleanup.py`: al arrancar se quitan `image` y `password` de todas las cuentas
 - [ ] T019 [P] [US1] Agregar en `microservices/my_team_api/tests/test_auth.py` que un JWT sin `_id` o sin `accepted: true` no puede crear ni modificar equipos
-- [ ] T020 [P] [US1] Escribir `microservices/tests/test_legal_version.py`: la versión de `frontend/src/legal/version.ts` es igual a `legal.version` de `microservices/user_api/settings.yml`
+- [X] T020 [P] [US1] Escribir `microservices/tests/test_legal_version.py`: la versión de `frontend/src/legal/version.ts` es igual a `legal.version` de `microservices/user_api/settings.yml`
 - [ ] T021 [P] [US1] Escribir `frontend/tests/register.test.tsx`: el formulario muestra nombre y email, la casilla sin marcar y los enlaces a los dos textos; no envía sin edad válida o sin aceptación; cancelar cierra la sesión
 - [ ] T022 [P] [US1] Escribir `frontend/tests/session.test.ts`: el token para el backend lleva `_id` y `accepted` solo con aceptación vigente, dura 1 hora y se renueva cada 10 minutos o al llamar `update()`; con sesión y sin aceptación, las pantallas privadas redirigen a `/auth/registro`
 
@@ -74,7 +74,7 @@ que se puede hacer en paralelo.
 - [ ] T024 [US1] Reescribir `microservices/user_api/controller/users.py` con `GET`, `POST` y `PATCH /me`, `POST /me/acceptance`, `DELETE /me` y `GET /legal`, y quitar las rutas de contracts/api.md; actualizar las rutas protegidas en `microservices/user_api/main.py`
 - [ ] T025 [US1] Limpiar `image` y `password` al arrancar en `microservices/user_api/mongo.py`, y crear un índice único sobre `provider` e `id`
 - [ ] T026 [US1] Exigir `_id` y `accepted: true` en `microservices/my_team_api/middleware/auth_middleware.py`
-- [ ] T027 [P] [US1] Crear `frontend/src/legal/version.ts` con `LEGAL_VERSION` y `LEGAL_DATE`
+- [X] T027 [P] [US1] Crear `frontend/src/legal/version.ts` con `LEGAL_VERSION` y `LEGAL_DATE`
 - [ ] T028 [US1] Reescribir los callbacks de `frontend/src/app/api/auth/[...nextauth]/route.ts` según R1 y R2: sin llamadas a `/users/oauth`, consulta a `GET /users/me`, token de 1 hora renovado cada 10 minutos, y sin `console.log` de sesiones o perfiles
 - [ ] T029 [US1] Crear `frontend/src/app/auth/registro/page.tsx` y `frontend/src/components/RegisterForm.tsx`, con edad, casilla y enlaces; al enviar, `POST /users/me` y `update()` de la sesión; borrar `frontend/src/app/auth/register/page.tsx`
 - [ ] T030 [US1] Crear `frontend/src/components/AcceptanceGate.tsx`, que redirige a `/auth/registro` las pantallas privadas sin aceptación vigente, y usarlo en `frontend/src/app/layout.tsx`
@@ -90,16 +90,16 @@ que se puede hacer en paralelo.
 
 ### Tests
 
-- [ ] T032 [P] [US3] Escribir `frontend/tests/legal.test.tsx`: las dos páginas se ven sin sesión, muestran versión y fecha, tienen un título por cada tema de FR-011 y FR-012, y muestran el aviso de texto incompleto si faltan los datos del responsable
-- [ ] T033 [P] [US3] Escribir `frontend/tests/footer.test.tsx`: el pie enlaza a los dos textos y dice que Onceo es independiente de clubes, ligas, asociaciones y jugadores
+- [X] T032 [P] [US3] Escribir `frontend/tests/legal.test.tsx`: las dos páginas se ven sin sesión, muestran versión y fecha, tienen un título por cada tema de FR-011 y FR-012, y muestran el aviso de texto incompleto si faltan los datos del responsable
+- [X] T033 [P] [US3] Escribir `frontend/tests/footer.test.tsx`: el pie enlaza a los dos textos y dice que Onceo es independiente de clubes, ligas, asociaciones y jugadores
 
 ### Implementation
 
-- [ ] T034 [P] [US3] Escribir `frontend/src/legal/terms.tsx` con los temas de FR-011, según «Assumptions» y «Out of Scope» de la spec
-- [ ] T035 [P] [US3] Escribir `frontend/src/legal/privacy.tsx` con los temas de FR-012: los datos de data-model.md, Google y API-Football como servicios externos, las cookies de NextAuth, la conservación y las copias (R14), y la Agencia de Acceso a la Información Pública como autoridad
-- [ ] T036 [US3] Crear `frontend/src/app/legal/terminos/page.tsx` y `frontend/src/app/legal/privacidad/page.tsx`, que leen `LEGAL_*` del entorno del servidor (R13)
-- [ ] T037 [US3] Agregar los enlaces y el aviso de juego independiente en `frontend/src/components/Footer.tsx`
-- [ ] T038 [US3] Quitar del `<head>` de `frontend/src/app/layout.tsx` la hoja de íconos del CDN (R12)
+- [X] T034 [P] [US3] Escribir `frontend/src/legal/terms.tsx` con los temas de FR-011, según «Assumptions» y «Out of Scope» de la spec
+- [X] T035 [P] [US3] Escribir `frontend/src/legal/privacy.tsx` con los temas de FR-012: los datos de data-model.md, Google y API-Football como servicios externos, las cookies de NextAuth, la conservación y las copias (R14), y la Agencia de Acceso a la Información Pública como autoridad
+- [X] T036 [US3] Crear `frontend/src/app/legal/terminos/page.tsx` y `frontend/src/app/legal/privacidad/page.tsx`, que leen `LEGAL_*` del entorno del servidor (R13)
+- [X] T037 [US3] Agregar los enlaces y el aviso de juego independiente en `frontend/src/components/Footer.tsx`
+- [X] T038 [US3] Quitar del `<head>` de `frontend/src/app/layout.tsx` la hoja de íconos del CDN (R12)
 
 **Checkpoint**: los textos que se aceptan en US1 existen y se pueden leer sin cuenta.
 
@@ -111,18 +111,18 @@ que se puede hacer en paralelo.
 
 ### Tests
 
-- [ ] T039 [P] [US2] Escribir `frontend/tests/no-third-party-images.test.tsx`: renderiza `TeamsList`, `PlayersList`, `PlayerSelect`, `PlayerStatistics`, `FixtureList`, `MyTeamPlayerSelect` y `MyTeamManager` con datos que traen `photo`, `logo` y `flag`, y falla si hay una imagen con una dirección externa; comprueba la abreviatura del club y el nombre accesible de cada jugador
-- [ ] T040 [P] [US2] Escribir `microservices/fetch_rapidapi/tests/test_dummy_clean.py`: ningún archivo de `dummy/` tiene una clave de `STRIPPED_KEYS`, y lo importado se limpia antes de guardar y de publicar
-- [ ] T041 [P] [US2] Escribir `microservices/league_api/tests/test_cleanup.py`: el consumidor y la limpieza al arrancar quitan esas claves de equipos, jugadores y partidos, incluido `venue.image`
+- [X] T039 [P] [US2] Escribir `frontend/tests/no-third-party-images.test.tsx`: renderiza `TeamsList`, `PlayersList`, `PlayerSelect`, `PlayerStatistics`, `FixtureList`, `MyTeamPlayerSelect` y `MyTeamManager` con datos que traen `photo`, `logo` y `flag`, y falla si hay una imagen con una dirección externa; comprueba la abreviatura del club y el nombre accesible de cada jugador
+- [X] T040 [P] [US2] Escribir `microservices/fetch_rapidapi/tests/test_dummy_clean.py`: ningún archivo de `dummy/` tiene una clave de `STRIPPED_KEYS`, y lo importado se limpia antes de guardar y de publicar
+- [X] T041 [P] [US2] Escribir `microservices/league_api/tests/test_cleanup.py`: el consumidor y la limpieza al arrancar quitan esas claves de equipos, jugadores y partidos, incluido `venue.image`
 
 ### Implementation
 
-- [ ] T042 [P] [US2] Crear `frontend/src/components/ClubCode.tsx` y `frontend/src/components/PlayerSymbol.tsx` con la paleta de `frontend/src/app/global.scss` y `aria-hidden` en lo decorativo (R6)
-- [ ] T043 [US2] Quitar las imágenes y usar `ClubCode` o `PlayerSymbol` en `frontend/src/components/{TeamsList,PlayersList,PlayerSelect,PlayerStatistics,FixtureList,MyTeamPlayerSelect,MyTeamManager}.tsx`, y quitar `.foto-jugador` de los estilos que ya no se usen
-- [ ] T044 [P] [US2] Quitar `photo`, `logo` y `flag` de `frontend/src/models/{players,teams,fixture}.ts` y de `frontend/src/lib/models.d.ts`
-- [ ] T045 [US2] Aplicar `strip` en los consumidores de `microservices/league_api/consumers/`, `microservices/my_team_api/consumers/` y `microservices/rules_api/consumers/`, y `clean_collection` al arrancar en el `mongo.py` de cada uno
-- [ ] T046 [US2] Aplicar `strip` en `microservices/fetch_rapidapi/services/` antes de guardar y en `microservices/fetch_rapidapi/rabbitmq.py` antes de publicar, y limpiar la caché de `fetch_onceo` al empezar `main.py` y `seed_dummy.py`
-- [ ] T047 [US2] Limpiar una vez con `strip` todos los archivos de `microservices/fetch_rapidapi/dummy/`, conservando el formato de cada uno
+- [X] T042 [P] [US2] Crear `frontend/src/components/ClubCode.tsx` y `frontend/src/components/PlayerSymbol.tsx` con la paleta de `frontend/src/app/global.scss` y `aria-hidden` en lo decorativo (R6)
+- [X] T043 [US2] Quitar las imágenes y usar `ClubCode` o `PlayerSymbol` en `frontend/src/components/{TeamsList,PlayersList,PlayerSelect,PlayerStatistics,FixtureList,MyTeamPlayerSelect,MyTeamManager}.tsx`, y quitar `.foto-jugador` de los estilos que ya no se usen
+- [X] T044 [P] [US2] Quitar `photo`, `logo` y `flag` de `frontend/src/models/{players,teams,fixture}.ts` y de `frontend/src/lib/models.d.ts`
+- [X] T045 [US2] Aplicar `strip` en los consumidores de `microservices/league_api/consumers/`, `microservices/my_team_api/consumers/` y `microservices/rules_api/consumers/`, y `clean_collection` al arrancar en el `mongo.py` de cada uno
+- [X] T046 [US2] Aplicar `strip` en `microservices/fetch_rapidapi/services/` antes de guardar y en `microservices/fetch_rapidapi/rabbitmq.py` antes de publicar, y limpiar la caché de `fetch_onceo` al empezar `main.py` y `seed_dummy.py`
+- [X] T047 [US2] Limpiar una vez con `strip` todos los archivos de `microservices/fetch_rapidapi/dummy/`, conservando el formato de cada uno
 
 **Checkpoint**: SC-001 y SC-009 se cumplen con los datos de ejemplo.
 
@@ -134,14 +134,14 @@ que se puede hacer en paralelo.
 
 ### Tests
 
-- [ ] T048 [P] [US6] Escribir `frontend/tests/rules.test.tsx`: la página Reglas explica que Onceo no informa lesiones ni suspensiones y que el usuario responde por sus titulares, y no menciona premios; `PlayersList` no tiene columna de disponibilidad
+- [X] T048 [P] [US6] Escribir `frontend/tests/rules.test.tsx`: la página Reglas explica que Onceo no informa lesiones ni suspensiones y que el usuario responde por sus titulares, y no menciona premios; `PlayersList` no tiene columna de disponibilidad
 
 ### Implementation
 
-- [ ] T049 [US6] Quitar la columna «Lesionado / Disponible» de `frontend/src/components/PlayersList.tsx` y `injured` de `frontend/src/models/players.ts`
-- [ ] T050 [US6] Agregar la responsabilidad sobre los titulares y quitar «Premios» en `frontend/src/app/rules/page.tsx`
-- [ ] T051 [P] [US6] Hacer lo mismo en «Reglas del juego» y «Todavía no disponible» de `README.md` y `README.en.md`, y quitar «Registro con email»
-- [ ] T052 [US6] Ejecutar `microservices/rules_api/tests/` y comparar los puntajes de los datos de ejemplo con una instalación anterior (SC-007)
+- [X] T049 [US6] Quitar la columna «Lesionado / Disponible» de `frontend/src/components/PlayersList.tsx` y `injured` de `frontend/src/models/players.ts`
+- [X] T050 [US6] Agregar la responsabilidad sobre los titulares y quitar «Premios» en `frontend/src/app/rules/page.tsx`
+- [X] T051 [P] [US6] Hacer lo mismo en «Reglas del juego» y «Todavía no disponible» de `README.md` y `README.en.md`, y quitar «Registro con email»
+- [X] T052 [US6] Ejecutar `microservices/rules_api/tests/` y comparar los puntajes de los datos de ejemplo con una instalación anterior (SC-007)
 
 ## Phase 8: User Story 4 - Controlar los datos propios (Priority: P1)
 

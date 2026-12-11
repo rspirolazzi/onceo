@@ -6,8 +6,7 @@
             "code": "GIM",
             "country": "Argentina",
             "founded": 1887,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/434.png"
+            "national": false
         },
         "venue": {
             "id": 77,
@@ -15,8 +14,7 @@
             "address": "Avenida 60 y 118",
             "city": "La Plata, Provincia de Buenos Aires",
             "capacity": 24544,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/77.png"
+            "surface": "grass"
         }
     },
     {
@@ -26,8 +24,7 @@
             "code": "RIV",
             "country": "Argentina",
             "founded": 1901,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/435.png"
+            "national": false
         },
         "venue": {
             "id": 19570,
@@ -35,8 +32,7 @@
             "address": "Avenida Presidente Jos\u00e9 Figueroa Alcorta 7597, N\u00fa\u00f1ez",
             "city": "Capital Federal, Ciudad de Buenos Aires",
             "capacity": 83214,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/19570.png"
+            "surface": "grass"
         }
     },
     {
@@ -46,8 +42,7 @@
             "code": "RAC",
             "country": "Argentina",
             "founded": 1903,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/436.png"
+            "national": false
         },
         "venue": {
             "id": 99,
@@ -55,8 +50,7 @@
             "address": "Calle Mozart y Orestes Omar Corbatta",
             "city": "Avellaneda, Provincia de Buenos Aires",
             "capacity": 51500,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/99.png"
+            "surface": "grass"
         }
     },
     {
@@ -66,8 +60,7 @@
             "code": "ROS",
             "country": "Argentina",
             "founded": 1889,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/437.png"
+            "national": false
         },
         "venue": {
             "id": 19391,
@@ -75,8 +68,7 @@
             "address": "Avenida G\u00e9nova y Avenida Centenario Rosario Central, Arroyito",
             "city": "Rosario, Provincia de Santa Fe",
             "capacity": 41654,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/19391.png"
+            "surface": "grass"
         }
     },
     {
@@ -86,8 +78,7 @@
             "code": "VEL",
             "country": "Argentina",
             "founded": 1910,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/438.png"
+            "national": false
         },
         "venue": {
             "id": 115,
@@ -95,8 +86,7 @@
             "address": "Avenida Juan B. Justo 9200, Liniers",
             "city": "Capital Federal, Ciudad de Buenos Aires",
             "capacity": 49747,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/115.png"
+            "surface": "grass"
         }
     },
     {
@@ -106,8 +96,7 @@
             "code": "GOD",
             "country": "Argentina",
             "founded": 1921,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/439.png"
+            "national": false
         },
         "venue": {
             "id": 80,
@@ -115,8 +104,7 @@
             "address": "Calle San Francisco De Asis y Boulogne Sur Mer Mendoza",
             "city": "Mendoza, Provincia de Mendoza",
             "capacity": 40268,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/80.png"
+            "surface": "grass"
         }
     },
     {
@@ -126,8 +114,7 @@
             "code": "BEL",
             "country": "Argentina",
             "founded": 1905,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/440.png"
+            "national": false
         },
         "venue": {
             "id": 45,
@@ -135,8 +122,7 @@
             "address": "Calle Dr. Arturo Orgaz 510 y La Rioja, Barrio Alberdi",
             "city": "Ciudad de C\u00f3rdoba, Provincia de C\u00f3rdoba",
             "capacity": 28000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/45.png"
+            "surface": "grass"
         }
     },
     {
@@ -146,8 +132,7 @@
             "code": "UNI",
             "country": "Argentina",
             "founded": 1907,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/441.png"
+            "national": false
         },
         "venue": {
             "id": 1933,
@@ -155,8 +140,7 @@
             "address": "Bulevar Pellegrini y Avenida Vicente L\u00f3pez y Planes 3513",
             "city": "Ciudad de Santa Fe, Provincia de Santa Fe",
             "capacity": 27000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/1933.png"
+            "surface": "grass"
         }
     },
     {
@@ -166,8 +150,7 @@
             "code": "DEF",
             "country": "Argentina",
             "founded": 1935,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/442.png"
+            "national": false
         },
         "venue": {
             "id": 59,
@@ -175,8 +158,7 @@
             "address": "Avenida Humahuaca y Calle 611",
             "city": "Florencio Varela, Provincia de Buenos Aires",
             "capacity": 20000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/59.png"
+            "surface": "grass"
         }
     },
     {
@@ -186,8 +168,7 @@
             "code": "HUR",
             "country": "Argentina",
             "founded": 1908,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/445.png"
+            "national": false
         },
         "venue": {
             "id": 82,
@@ -195,8 +176,7 @@
             "address": "Avenida Amancio Alcorta 2570, Parque Patricios",
             "city": "Capital Federal, Ciudad de Buenos Aires",
             "capacity": 48314,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/82.png"
+            "surface": "grass"
         }
     },
     {
@@ -206,8 +186,7 @@
             "code": "LAN",
             "country": "Argentina",
             "founded": 1915,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/446.png"
+            "national": false
         },
         "venue": {
             "id": 88,
@@ -215,8 +194,7 @@
             "address": "Calle General J. Arias y J. H\u00e9ctor Guidi",
             "city": "Lan\u00fas, Provincia de Buenos Aires",
             "capacity": 46619,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/88.png"
+            "surface": "grass"
         }
     },
     {
@@ -226,8 +204,7 @@
             "code": "COL",
             "country": "Argentina",
             "founded": 1905,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/448.png"
+            "national": false
         },
         "venue": {
             "id": 57,
@@ -235,8 +212,7 @@
             "address": "Calle Juan Jos\u00e9 Paso y Boulevard Doctor Zavalla",
             "city": "Ciudad de Santa Fe, Provincia de Santa Fe",
             "capacity": 40000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/57.png"
+            "surface": "grass"
         }
     },
     {
@@ -246,8 +222,7 @@
             "code": "BAN",
             "country": "Argentina",
             "founded": 1896,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/449.png"
+            "national": false
         },
         "venue": {
             "id": 43,
@@ -255,8 +230,7 @@
             "address": "Calle General Arenales y Pe\u00f1a",
             "city": "Lomas de Zamora, Provincia de Buenos Aires",
             "capacity": 34901,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/43.png"
+            "surface": "grass"
         }
     },
     {
@@ -266,8 +240,7 @@
             "code": "EST",
             "country": "Argentina",
             "founded": 1905,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/450.png"
+            "national": false
         },
         "venue": {
             "id": 12716,
@@ -275,8 +248,7 @@
             "address": "Avenida 25 y 32",
             "city": "La Plata, Provincia de Buenos Aires",
             "capacity": 53000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/12716.png"
+            "surface": "grass"
         }
     },
     {
@@ -286,8 +258,7 @@
             "code": "BOC",
             "country": "Argentina",
             "founded": 1905,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/451.png"
+            "national": false
         },
         "venue": {
             "id": 46,
@@ -295,8 +266,7 @@
             "address": "Brandsen 805, La Boca",
             "city": "Ciudad de Buenos Aires",
             "capacity": 49000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/46.png"
+            "surface": "grass"
         }
     },
     {
@@ -306,8 +276,7 @@
             "code": "TIG",
             "country": "Argentina",
             "founded": 1902,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/452.png"
+            "national": false
         },
         "venue": {
             "id": 112,
@@ -315,8 +284,7 @@
             "address": "Avenida Presidente Per\u00f3n 2650 esq. Guido Spano 1053, Victoria",
             "city": "San Fernando, Provincia de Buenos Aires",
             "capacity": 26282,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/112.png"
+            "surface": "grass"
         }
     },
     {
@@ -326,8 +294,7 @@
             "code": "IND",
             "country": "Argentina",
             "founded": 1905,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/453.png"
+            "national": false
         },
         "venue": {
             "id": 7131,
@@ -335,8 +302,7 @@
             "address": "Calle Ricardo Enrique Bochini 751/83 esq. Alsina",
             "city": "Avellaneda, Provincia de Buenos Aires",
             "capacity": 52364,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/7131.png"
+            "surface": "grass"
         }
     },
     {
@@ -346,8 +312,7 @@
             "code": "TUC",
             "country": "Argentina",
             "founded": 1902,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/455.png"
+            "national": false
         },
         "venue": {
             "id": 42,
@@ -355,8 +320,7 @@
             "address": "25 de Mayo 1351 y Rep\u00fablica de Chile, Barrio Norte",
             "city": "San Miguel de Tucum\u00e1n, Provincia de Tucum\u00e1n",
             "capacity": 35200,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/42.png"
+            "surface": "grass"
         }
     },
     {
@@ -366,8 +330,7 @@
             "code": "TAL",
             "country": "Argentina",
             "founded": 1913,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/456.png"
+            "national": false
         },
         "venue": {
             "id": 110,
@@ -375,8 +338,7 @@
             "address": "Avenida C\u00e1rcano, Chateau Carreras",
             "city": "Ciudad de C\u00f3rdoba, Provincia de C\u00f3rdoba",
             "capacity": 57503,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/110.png"
+            "surface": "grass"
         }
     },
     {
@@ -386,8 +348,7 @@
             "code": "NEW",
             "country": "Argentina",
             "founded": 1903,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/457.png"
+            "national": false
         },
         "venue": {
             "id": 93,
@@ -395,8 +356,7 @@
             "address": "Parque de la Independencia, Barrio Centro",
             "city": "Rosario, Provincia de Santa Fe",
             "capacity": 42000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/93.png"
+            "surface": "grass"
         }
     },
     {
@@ -406,8 +366,7 @@
             "code": "ARG",
             "country": "Argentina",
             "founded": 1904,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/458.png"
+            "national": false
         },
         "venue": {
             "id": 37,
@@ -415,8 +374,7 @@
             "address": "Calle Gavil\u00e1n 2151 y Juan Agust\u00edn Garc\u00eda, La Paternal",
             "city": "Capital Federal, Ciudad de Buenos Aires",
             "capacity": 24380,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/37.png"
+            "surface": "grass"
         }
     },
     {
@@ -426,8 +384,7 @@
             "code": "ARS",
             "country": "Argentina",
             "founded": 1957,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/459.png"
+            "national": false
         },
         "venue": {
             "id": 38,
@@ -435,8 +392,7 @@
             "address": "Avenida Juan D\u00edaz de Sol\u00eds 3660, Sarand\u00ed",
             "city": "Avellaneda, Provincia de Buenos Aires",
             "capacity": 18300,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/38.png"
+            "surface": "grass"
         }
     },
     {
@@ -446,8 +402,7 @@
             "code": "LOR",
             "country": "Argentina",
             "founded": 1908,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/460.png"
+            "national": false
         },
         "venue": {
             "id": 103,
@@ -455,8 +410,7 @@
             "address": "Avenida Perito Moreno y Avenida Varela 1437",
             "city": "Capital Federal, Ciudad de Buenos Aires",
             "capacity": 43494,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/103.png"
+            "surface": "grass"
         }
     },
     {
@@ -466,8 +420,7 @@
             "code": "SAR",
             "country": "Argentina",
             "founded": 1911,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/474.png"
+            "national": false
         },
         "venue": {
             "id": 107,
@@ -475,8 +428,7 @@
             "address": "Calle Arias y  Necochea 25",
             "city": "Jun\u00edn, Provincia de Buenos Aires",
             "capacity": 22000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/107.png"
+            "surface": "grass"
         }
     },
     {
@@ -486,8 +438,7 @@
             "code": "INS",
             "country": "Argentina",
             "founded": 1918,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/478.png"
+            "national": false
         },
         "venue": {
             "id": 84,
@@ -495,8 +446,7 @@
             "address": "Calle Jujuy 2602 y Lope de Vega, Alta C\u00f3rdoba",
             "city": "Ciudad de C\u00f3rdoba, Provincia de C\u00f3rdoba",
             "capacity": 26535,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/84.png"
+            "surface": "grass"
         }
     },
     {
@@ -506,8 +456,7 @@
             "code": "PLA",
             "country": "Argentina",
             "founded": 1905,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/1064.png"
+            "national": false
         },
         "venue": {
             "id": 97,
@@ -515,8 +464,7 @@
             "address": "Calle Juan Zufriategui 2021 (Avenida General Paz), Florida",
             "city": "Vicente L\u00f3pez, Provincia de Buenos Aires",
             "capacity": 31030,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/97.png"
+            "surface": "grass"
         }
     },
     {
@@ -526,8 +474,7 @@
             "code": null,
             "country": "Argentina",
             "founded": 1919,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/1065.png"
+            "national": false
         },
         "venue": {
             "id": 2997,
@@ -535,8 +482,7 @@
             "address": "Calle Granadero Saavedra",
             "city": "Santiago del Estero, Provincia de Santiago del Est",
             "capacity": 16000,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/2997.png"
+            "surface": "grass"
         }
     },
     {
@@ -546,8 +492,7 @@
             "code": "BAR",
             "country": "Argentina",
             "founded": 1904,
-            "national": false,
-            "logo": "https://media.api-sports.io/football/teams/2432.png"
+            "national": false
         },
         "venue": {
             "id": 44,
@@ -555,8 +500,7 @@
             "address": "Avenida Olavar\u00eda 3400 y Luna, Bairro Barracas",
             "city": "Capital Federal, Ciudad de Buenos Aires",
             "capacity": 4400,
-            "surface": "grass",
-            "image": "https://media.api-sports.io/football/venues/44.png"
+            "surface": "grass"
         }
     }
 ]

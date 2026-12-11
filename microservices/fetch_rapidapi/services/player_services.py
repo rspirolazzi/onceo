@@ -1,6 +1,7 @@
 from mongo import get_database
 from fetch_players import fetch_players
 from logger import get_logger
+from data_policy import strip
 
 logger = get_logger(__name__)
 
@@ -23,7 +24,7 @@ def get_or_fetch_players(team_id):
         logger.info(f"Registros encontrados en la colección 'players' para el equipo con ID {team_id}.")
     else:
         logger.info(f"No se encontraron registros en la colección 'players' para el equipo con ID {team_id}. Realizando fetch de jugadores.")
-        players = fetch_players(team_id)
+        players = strip(fetch_players(team_id))
         if players:
             for player in players:
                 player['player']['team_id'] = team_id

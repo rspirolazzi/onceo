@@ -39,6 +39,19 @@ frontend/
 
 Los logos, colores, tipografía y reglas de uso están en el [manual de marca](marca.md). En el código, los colores y la tipografía se definen en `src/app/global.scss`, y los logos están en `public/brand/`.
 
+### Sin imágenes de terceros
+
+Onceo no muestra fotos de jugadores, escudos, estadios, logos de ligas ni banderas (principio VIII de la constitución). Para reconocerlos:
+
+- `ClubCode`: la abreviatura del club (`GIM`, `RIV`) con los colores de la marca. Si el club no tiene abreviatura, usa las tres primeras letras del nombre.
+- `PlayerSymbol`: un círculo con el puesto (`ARQ`, `DEF`, `MED`, `DEL`).
+
+No agregues `<img>` con direcciones que no sean de Onceo. El test `tests/no-third-party-images.test.tsx` falla si una pantalla lo hace.
+
+## Textos legales
+
+Los términos y la política de privacidad están en `src/legal/` y se ven en `/legal/terminos` y `/legal/privacidad`, con enlaces en el pie. Si cambiás su contenido, subí la versión y la fecha en `src/legal/version.ts`, y la misma versión en `legal.version` de `microservices/user_api/settings.yml`. Un test compara las dos. Lo que dicen los textos tiene que coincidir con lo que hace el sistema.
+
 ## Conexión con el backend
 
 El navegador nunca llama directo al backend:
@@ -84,6 +97,7 @@ Necesita el `.env` de la raíz del proyecto ([cómo prepararlo](docker.md#config
 | `NEXTAUTH_SECRET` | Firma las sesiones |
 | `NEXTAUTH_URL` | URL pública de la web: `http://localhost:3000` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Opcionales. Sin las dos, la pantalla de ingreso avisa que Google no está configurado y el resto funciona |
+| `LEGAL_OWNER`, `LEGAL_CONTACT_EMAIL`, `LEGAL_ADDRESS` | Responsable de Onceo. Las páginas legales los leen en cada pedido; si falta alguno, avisan que el texto está incompleto |
 
 Next.js solo busca `.env` en su propia carpeta. Por eso `npm run dev` y `npm run start` usan `scripts/run-next.mjs`, que carga el de la raíz y comprueba los valores obligatorios. Si falta alguno, lo nombra y no arranca.
 

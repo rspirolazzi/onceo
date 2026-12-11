@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useState } from "react";
+import PlayerSymbol from "./PlayerSymbol";
 import { apiFrontend } from "@/lib/frontend";
 import { Player } from "@/models/players";
 import PlayerSelect from "./PlayerSelect";
@@ -54,7 +55,7 @@ export default function MyTeamPlayerSelect({ teamId, onChange }: MyTeamPlayerSel
                             <ul>
                                 {delPuesto.map((player) => (
                                     <li key={player.id}>
-                                        <img className="foto-jugador" src={player.photo} alt="" />
+                                        <PlayerSymbol position={player.statistics[0].games.position} />
                                         <div className="flex-grow-1">
                                             <strong>{player.name}</strong>
                                             <div className="text-secondary">{player.statistics[0].team.name}</div>

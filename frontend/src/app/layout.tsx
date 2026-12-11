@@ -29,10 +29,6 @@ export default function RootLayout({
       <head>
         <title>Onceo</title>
         <meta name="description" content="Fútbol de fantasía de la liga argentina" />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css"
-        />
       </head>
       <body>
         <ClientProvider>

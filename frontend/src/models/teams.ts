@@ -6,7 +6,6 @@ export type Team = {
     country: string;
     founded: number;
     national: boolean;
-    logo: string;
     venue: TeamVenue;
 };
 
@@ -17,5 +16,4 @@ export type TeamVenue = {
     city: string;
     capacity: number;
     surface: string;
-    image: string;
 };

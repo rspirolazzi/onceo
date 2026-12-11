@@ -1,5 +1,6 @@
 from pymongo import MongoClient
 from config import config
+from data_policy import clean_collection
 
 class MongoDB:
     _client = None
@@ -27,6 +28,12 @@ class MongoDB:
         db["players_by_score"].create_index(
             [("player_id", 1), ("fixture_id", 1)])
         # ...otros índices si es necesario...
+
+    @classmethod
+    def clean_saved_data(cls):
+        """Remove images and injury status from what an earlier import saved (data_policy.py)."""
+        db = cls.get_database()
+        return sum(clean_collection(db[name]) for name in db.list_collection_names())
 
     @classmethod
     def initialize_database(cls):

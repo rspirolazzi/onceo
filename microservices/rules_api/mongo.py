@@ -1,5 +1,6 @@
 from motor.motor_asyncio import AsyncIOMotorClient
 from config import config
+from data_policy import clean_database_async
 
 class MongoDB:
     _client = None
@@ -31,6 +32,8 @@ class MongoDB:
     @classmethod
     async def initialize_database(cls):
         db = cls.get_database()
+        # Images and injury status saved before they were removed (data_policy.py)
+        await clean_database_async(db)
         # Verificar y crear la colección "teams" si no existe
         #if "my_teams" not in await db.list_collection_names():
             #await db.create_collection("my_teams")

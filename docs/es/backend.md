@@ -88,6 +88,14 @@ Si tu instalación todavía usa el nombre anterior del proyecto, [pasá los dato
 | `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (acumulado) |
 | `fetch_onceo` | Caché de `fetch_rapidapi` |
 
+Ninguna base guarda imágenes del proveedor ni si un jugador está lesionado. `microservices/data_policy.py` quita las claves `photo`, `logo`, `flag`, `image` e `injured` en cualquier nivel:
+
+- al importar, antes de guardar en `fetch_onceo` y antes de publicar;
+- en cada consumidor, por si llega un mensaje anterior;
+- al arrancar `league_api`, `my_team_api` y `rules_api` (y el importador), sobre lo que ya estaba guardado.
+
+Los archivos de `fetch_rapidapi/dummy/` ya están limpios. Docker copia `data_policy.py` en cada imagen, igual que `service_config.py`.
+
 ## Cálculo de puntajes
 
 1. Llegan las estadísticas de un partido a `rules_api`.
@@ -189,6 +197,8 @@ Esta última falla si:
 - Un `settings.yml` tiene una clave de secreto.
 - Un servicio usa una cola o un exchange que no está en `definitions.json`.
 - El nombre anterior del proyecto aparece donde no corresponde.
+- Un consumidor guarda un mensaje sin pasarlo por `data_policy.strip`.
+- La versión de los textos legales de la web no coincide con la de `user_api`.
 
 ### Cargar datos
 

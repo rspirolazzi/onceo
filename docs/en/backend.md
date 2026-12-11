@@ -88,6 +88,14 @@ If your installation still uses the project's former name, [move the data](renam
 | `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (running total) |
 | `fetch_onceo` | `fetch_rapidapi` cache |
 
+No database stores provider images or whether a player is injured. `microservices/data_policy.py` removes the keys `photo`, `logo`, `flag`, `image` and `injured` at any depth:
+
+- on import, before saving to `fetch_onceo` and before publishing;
+- in every consumer, in case an older message arrives;
+- when `league_api`, `my_team_api` and `rules_api` (and the importer) start, over what was already saved.
+
+The files in `fetch_rapidapi/dummy/` are already clean. Docker copies `data_policy.py` into every image, like `service_config.py`.
+
 ## Score calculation
 
 1. A match's statistics reach `rules_api`.
@@ -189,6 +197,8 @@ That last one fails if:
 - A `settings.yml` has a secret key.
 - A service uses a queue or exchange missing from `definitions.json`.
 - The project's former name appears where it should not.
+- A consumer saves a message without passing it through `data_policy.strip`.
+- The web's legal text version differs from `user_api`'s.
 
 ### Loading data
 

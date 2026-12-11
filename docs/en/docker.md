@@ -24,6 +24,7 @@ Copy-Item .env.example .env
 | `NEXTAUTH_SECRET` | Another generated secret, different from the first | Yes |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Cloud OAuth credential | Only to sign in |
 | `RAPIDAPI_KEY` | [API-Football](https://www.api-football.com/) key | Only to import real data |
+| `LEGAL_OWNER`, `LEGAL_CONTACT_EMAIL`, `LEGAL_ADDRESS` | Name, email and address of whoever is responsible, for the terms and the privacy policy | To publish. Without all three, those pages warn that the text is incomplete |
 
 To generate each secret:
 
