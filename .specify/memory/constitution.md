@@ -86,6 +86,8 @@ comunicación entre servicios.
   liga no se juega.
 - Los cambios en un equipo MUST permitirse solo hasta el comienzo de cada fecha. Una fecha es la ronda
   de partidos en la que los equipos suman puntos, y comienza con su primer partido.
+- Cada fecha MUST sumar solo los puntos de quienes eran titulares cuando comenzó. Un cambio posterior
+  MUST NOT modificar los puntos de las fechas ya comenzadas.
 
 **Razón**: los usuarios tienen que poder verificar sus puntos con las reglas publicadas, y nadie debe
 poder armar o cambiar su equipo cuando ya conoce los resultados.
@@ -156,4 +158,4 @@ poder armar o cambiar su equipo cuando ya conoce los resultados.
 - **Código anterior**: los incumplimientos previos a la ratificación MUST corregirse con trabajo
   planificado, y los cambios nuevos MUST NOT agravarlos.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11
+**Version**: 1.3.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11
