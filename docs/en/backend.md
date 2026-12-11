@@ -5,14 +5,14 @@
 **Python 3.13** microservices with FastAPI, **MongoDB** as the database and **RabbitMQ** for communication between services.
 
 ```
-                  ┌─▶ league_api  :8001 ─▶ Mongo fuchibol
-Next.js ─▶ api ───┼─▶ my_team_api :8002 ─▶ Mongo my_fuchibol
-          :8000   └─▶ user_api    :8003 ─▶ Mongo users_fuchibol
+                  ┌─▶ league_api  :8001 ─▶ Mongo onceo
+Next.js ─▶ api ───┼─▶ my_team_api :8002 ─▶ Mongo my_onceo
+          :8000   └─▶ user_api    :8003 ─▶ Mongo users_onceo
 
 fetch_rapidapi ─▶ RabbitMQ ─┬─▶ league_api
                             ├─▶ my_team_api ◀── scores ────┐
                             └─▶ rules_api ─────────────────┘
-                                    └─▶ Mongo rules_fuchibol
+                                    └─▶ Mongo rules_onceo
 ```
 
 ## Services
@@ -34,7 +34,7 @@ Usual layout: `controller/` (routes), `services/` (logic and Mongo), `consumers/
 
 ### Gateway registration
 
-On startup, each API publishes its name, code and address to `fuchibol.gateway`. The gateway stores them in the `gateway` collection and uses them to resolve `{service}`. The codes are `league`, `my-team` and `users`.
+On startup, each API publishes its name, code and address to `onceo.gateway`. The gateway stores them in the `gateway` collection and uses them to resolve `{service}`. The codes are `league`, `my-team` and `users`.
 
 ## Endpoints
 
@@ -65,28 +65,28 @@ All exchanges are of type `topic`.
 
 | Exchange | Routing key | Queue | Consumer |
 |---|---|---|---|
-| `fuchibol.gateway` | (empty) | `fuchibol.gateway` | `api` |
-| `fuchibol.teams` | `sync` | `fuchibol.teams` | `league_api` |
-| `fuchibol.players` | `sync` | `fuchibol.players` | `league_api` |
-| `fuchibol.players` | `sync` | `fuchibol.my-players` | `my_team_api` |
-| `fuchibol.fixtures` | `sync` | `fuchibol.fixtures` | `league_api` |
-| `fuchibol.fixtures` | `players_statistics` | `fuchibol.fixtures_players_statistics` | `league_api` |
-| `fuchibol.fixtures` | `players_statistics` | `fuchibol.rules.fixtures_players_statistics` | `rules_api` |
-| `fuchibol.rules` | `players_statistics` | `fuchibol.my_fixtures_rule_players_statistics` | `my_team_api` |
+| `onceo.gateway` | (empty) | `onceo.gateway` | `api` |
+| `onceo.teams` | `sync` | `onceo.teams` | `league_api` |
+| `onceo.players` | `sync` | `onceo.players` | `league_api` |
+| `onceo.players` | `sync` | `onceo.my-players` | `my_team_api` |
+| `onceo.fixtures` | `sync` | `onceo.fixtures` | `league_api` |
+| `onceo.fixtures` | `players_statistics` | `onceo.fixtures_players_statistics` | `league_api` |
+| `onceo.fixtures` | `players_statistics` | `onceo.rules.fixtures_players_statistics` | `rules_api` |
+| `onceo.rules` | `players_statistics` | `onceo.my_fixtures_rule_players_statistics` | `my_team_api` |
 
-The code does not create the bindings for `fuchibol.teams`, `fuchibol.players` and `fuchibol.fixtures`. They are in `docker/rabbitmq/definitions.json`; if you use your own RabbitMQ, import that file.
+The code does not create the bindings for `onceo.teams`, `onceo.players` and `onceo.fixtures`. They are in `docker/rabbitmq/definitions.json`; if you use your own RabbitMQ, import that file.
 
 ## Databases
 
-Databases, queues and exchanges keep the `fuchibol` prefix, the project's former name. It is internal only.
+If your installation still uses the project's former name, [move the data](rename-migration.md) before starting this version.
 
 | Database | Main collections |
 |---|---|
-| `fuchibol` | `teams`, `players`, `fixtures` (with `players_statistics`), `gateway` |
-| `my_fuchibol` | `teams` (users'), `players`, `my-players` (squads) |
-| `users_fuchibol` | `users` |
-| `rules_fuchibol` | `players_score_by_fixtures`, `players_by_score` (running total) |
-| `fetch_fuchibol` | `fetch_rapidapi` cache |
+| `onceo` | `teams`, `players`, `fixtures` (with `players_statistics`), `gateway` |
+| `my_onceo` | `teams` (users'), `players`, `my-players` (squads) |
+| `users_onceo` | `users` |
+| `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (running total) |
+| `fetch_onceo` | `fetch_rapidapi` cache |
 
 ## Score calculation
 
@@ -177,13 +177,18 @@ From the folder of each service that has `tests/`:
 .venv\Scripts\python -m unittest discover tests
 ```
 
-The shared configuration is tested from any service folder:
+The configuration, the queue names and the project name are tested from any service folder:
 
 ```powershell
 .venv\Scripts\python -m unittest discover -s ../tests
 ```
 
-That last one fails if the code uses a variable missing from `.env.example`, or if a `settings.yml` has a secret key.
+That last one fails if:
+
+- The code uses a variable missing from `.env.example`.
+- A `settings.yml` has a secret key.
+- A service uses a queue or exchange missing from `definitions.json`.
+- The project's former name appears where it should not.
 
 ### Loading data
 

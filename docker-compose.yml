@@ -1,4 +1,4 @@
-name: fuchibol
+name: onceo
 
 # Secrets come from the .env file next to this one (see .env.example).
 # Each service receives only what it uses and checks it on startup.
@@ -30,7 +30,7 @@ services:
     ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672"]
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
-      - ./docker/rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-fuchibol.conf:ro
+      - ./docker/rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-onceo.conf:ro
       - ./docker/rabbitmq/definitions.json:/etc/rabbitmq/definitions.json:ro
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]

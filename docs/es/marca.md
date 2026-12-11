@@ -145,7 +145,7 @@ Onceo habla como alguien que sabe de fútbol y te invita a jugar: claro, cercano
 - **Portada:** `frontend/src/app/page.tsx` y `home.module.scss`.
 - **Encabezado y pie:** `frontend/src/components/Header.tsx` y `Footer.tsx`.
 - **Pantallas internas:** usan los estilos de `global.scss`. La cancha está en `frontend/src/components/MyTeamManager.css`.
-- **Nombres internos:** las bases, las colas y el proyecto de Docker conservan `fuchibol`. El usuario no los ve.
+- **Nombres internos:** las bases, las colas y el proyecto de Docker también usan `onceo`.
 
 ## Opciones descartadas
 

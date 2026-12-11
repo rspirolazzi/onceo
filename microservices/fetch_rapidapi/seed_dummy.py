@@ -61,8 +61,8 @@ def publish_statistics(fixture_ids, rules):
 
 def main():
     client = MongoDB.get_client()
-    league = client["fuchibol"]
-    rules = client["rules_fuchibol"]
+    league = client["onceo"]
+    rules = client["rules_onceo"]
     fixtures = sorted(load(DUMMY / "fixtures.json"), key=lambda f: f["fixture"]["timestamp"])
     fixture_ids = [f["fixture"]["id"] for f in fixtures]
     loaded = league["fixtures"].find_one({"players_statistics": {"$exists": True}}) is not None

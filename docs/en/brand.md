@@ -147,7 +147,7 @@ Onceo sounds like someone who knows football and invites you to play: clear, fri
 - **Home page:** `frontend/src/app/page.tsx` and `home.module.scss`.
 - **Header and footer:** `frontend/src/components/Header.tsx` and `Footer.tsx`.
 - **Inner screens:** they use the styles in `global.scss`. The pitch is in `frontend/src/components/MyTeamManager.css`.
-- **Internal names:** databases, queues and the Docker project keep `fuchibol`. Users do not see them.
+- **Internal names:** databases, queues and the Docker project also use `onceo`.
 
 ## Rejected options
 

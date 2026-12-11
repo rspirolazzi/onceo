@@ -2,6 +2,8 @@
 
 # Running Onceo with Docker
 
+> **Did you already have the project installed under its former name?** [Move the data](rename-migration.md) before starting this version.
+
 ## Requirements
 
 - Docker Desktop running, with Compose v2.
@@ -53,7 +55,7 @@ Secrets used to live in `frontend/.env` and in the `config.yml` files. Those fil
 | `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `frontend/.env` | Same names |
 | `api.rapidapi_key` in `microservices/fetch_rapidapi/config.yml` | `RAPIDAPI_KEY` |
 
-3. Rebuild everything with `docker compose up -d --build`. Users, teams and scores are not touched.
+3. If the installation uses the project's former name, [move the data](rename-migration.md). Then rebuild everything with `docker compose up -d --build`. Users, teams and scores are not touched.
 4. Check that you can sign in and see your teams.
 5. Only then, delete `frontend/.env` and the `config.yml` files.
 
@@ -163,6 +165,7 @@ Frontend logs include tokens and user data. Review them before sharing.
 |---|---|
 | `error during connect` | Docker Desktop is not running |
 | `port is already allocated` | Another program is using the port; close it or change the left-hand port in `docker-compose.yml` |
+| Your users and teams are missing after updating | The data is still in the previous volume: [how to move it](rename-migration.md#if-something-goes-wrong) |
 | Empty lists | `docker compose logs seed`: the load may still be running |
 | A service shows as `Restarting` | `docker compose logs api` (or whichever it is): if it says `Configuration error`, fill in the values it names in `.env` |
 | Error 500 on every call | The gateway and the website have different `X_TOKEN` values: run `docker compose up -d` after changing `.env` |
