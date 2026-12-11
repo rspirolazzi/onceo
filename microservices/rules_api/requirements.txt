@@ -2,3 +2,4 @@ motor
 aio_pika
 pyyaml
 PyJWT
+python-dotenv

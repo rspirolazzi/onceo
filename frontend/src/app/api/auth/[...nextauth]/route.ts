@@ -1,7 +1,7 @@
 import NextAuth, { AuthOptions } from "next-auth";
-import GoogleProvider from "next-auth/providers/google";
 //import FacebookProvider from "next-auth/providers/facebook";
 import { apiBackend } from "@/lib/backend";
+import { getAuthProviders } from "@/lib/authProviders";
 import jwt from "jsonwebtoken"; // Importa jwt para firmar el token
 
 const generateToken = (user: {
@@ -16,12 +16,7 @@ const generateToken = (user: {
 
 const authOptions: AuthOptions = {
     // Configure one or more authentication providers
-    providers: [
-        GoogleProvider({
-            clientId: process.env.GOOGLE_CLIENT_ID as string,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-        }),
-    ],
+    providers: getAuthProviders(),
     session: {
         strategy: "jwt", // Usa JWT para manejar la sesión
         maxAge: 30 * 24 * 60 * 60, // 30 días

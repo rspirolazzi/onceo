@@ -28,7 +28,7 @@ Todos están en `microservices/`.
 | `rules_api` | Proceso sin HTTP que calcula puntajes |
 | `fetch_rapidapi` | Herramienta de consola que importa datos de [API-Football](https://www.api-football.com/) |
 
-Estructura habitual: `controller/` (rutas), `services/` (lógica y Mongo), `consumers/` y `producers/` (RabbitMQ), `middleware/` (JWT), `config.yml`.
+Estructura habitual: `controller/` (rutas), `services/` (lógica y Mongo), `consumers/` y `producers/` (RabbitMQ), `middleware/` (JWT), `settings.yml` (configuración sin secretos) y `config.py`. La carga y la validación están en `microservices/service_config.py`, que comparten todos.
 
 `helpers/`, en la raíz, es código de prueba que ningún servicio usa.
 
@@ -133,19 +133,57 @@ python -m venv .venv
 .venv\Scripts\python main.py
 ```
 
-Hay que ejecutarlo desde la carpeta del servicio, porque `config.yml` se lee con ruta relativa. No uses a la vez el mismo servicio en Docker: comparten puerto y cola.
+Necesita el archivo `.env` de la raíz ([cómo prepararlo](docker.md#configuración)). No uses a la vez el mismo servicio en Docker: comparten puerto y cola.
 
 ### Configuración
 
-Cada servicio lee su `config.yml`. Estas variables de entorno son opcionales y tienen prioridad:
+Cada valor se busca en este orden:
 
-| Variable | Reemplaza | Sin definir |
+1. Variable de entorno. Es lo que usa Docker Compose.
+2. Archivo `.env` de la raíz, ignorado por git. Ahí van todos los secretos.
+3. `settings.yml` del servicio, versionado y sin secretos.
+
+| Variable | La usan | Obligatoria |
 |---|---|---|
-| `MONGODB_URI` | `mongodb.uri` | Valor de `config.yml` |
-| `RABBITMQ_HOST` | `rabbitmq.host` | Valor de `config.yml` |
-| `SERVICE_HOST` | Dirección que la API informa al gateway | `localhost` |
+| `X_TOKEN` | `api` | Sí |
+| `NEXTAUTH_SECRET` | `user_api`, `my_team_api` | Sí |
+| `RAPIDAPI_KEY` | `fetch_rapidapi` | Solo para importar datos reales |
+| `MONGODB_URI` | Todos | No: por defecto, MongoDB local |
+| `RABBITMQ_HOST` | Todos | No: por defecto, `localhost` |
+| `RABBITMQ_USER`, `RABBITMQ_PASSWORD` | Todos | No: van juntas. Sin ellas se usa el acceso por defecto de RabbitMQ |
+| `SERVICE_HOST` | APIs, la define Compose | No: dirección que la API informa al gateway |
 
-`secret_key` debe coincidir entre `user_api`, `my_team_api` y el `NEXTAUTH_SECRET` del frontend.
+Si falta un valor obligatorio, está vacío o sigue en `change-me`, el servicio no arranca e informa el nombre:
+
+```
+Configuration error in user_api:
+  - NEXTAUTH_SECRET is missing or still has the placeholder value
+Set it in the .env file at the project root. Use .env.example as a template.
+```
+
+Para agregar una variable, leela con `require_env` o sumala a `required` en el `config.py` del servicio, y agregala a `.env.example` y a `docker-compose.yml`.
+
+### Pruebas
+
+Instalá las dependencias del servicio y las de prueba:
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements.txt -r ../requirements-dev.txt
+```
+
+Desde la carpeta de cada servicio que tiene `tests/`:
+
+```powershell
+.venv\Scripts\python -m unittest discover tests
+```
+
+La configuración compartida se prueba desde la carpeta de cualquier servicio:
+
+```powershell
+.venv\Scripts\python -m unittest discover -s ../tests
+```
+
+Esta última falla si el código usa una variable que no está en `.env.example`, o si un `settings.yml` tiene una clave de secreto.
 
 ### Cargar datos
 
@@ -155,12 +193,12 @@ Cada servicio lee su `config.yml`. Estas variables de entorno son opcionales y t
 .venv\Scripts\python seed_dummy.py
 ```
 
-**Reales**: definí `api.rapidapi_key`, `league` y `season` en `fetch_rapidapi/config.yml` y ejecutá `main.py`. El menú ofrece procesar equipos (con jugadores) o partidos (con estadísticas). Consume la cuota de tu cuenta de API-Football.
+**Reales**: definí `RAPIDAPI_KEY` en el `.env` de la raíz, y `league` y `season` en `fetch_rapidapi/settings.yml`. Después ejecutá `main.py`. El menú ofrece procesar equipos (con jugadores) o partidos (con estadísticas). Consume la cuota de tu cuenta de API-Football.
 
 ## Problemas conocidos
 
 **Seguridad**
-- Hay credenciales reales en los `config.yml`, en archivos `request.http` y en `frontend/.env`. Rotalas antes de publicar el repositorio.
+- Los `config.yml`, los `request.http` y `frontend/.env` de instalaciones anteriores tienen credenciales reales. Ya no se usan y git los ignora: [migralos y borralos](docker.md#pasar-desde-la-configuración-anterior).
 - Las rutas de edición de `league_api` no piden usuario. Como el proxy del frontend agrega `X-TOKEN`, cualquiera con acceso a la web puede modificar o borrar datos.
 - Las rutas de `my-players` no comprueban que el equipo pertenezca al usuario.
 

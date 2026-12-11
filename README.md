@@ -121,7 +121,7 @@ Las primeras seis funciones aparecen en la página **Reglas** como «Próximamen
 
 ## Probarlo en tu computadora
 
-Necesitás [Docker Desktop](https://www.docker.com/products/docker-desktop/) y el archivo `frontend/.env` configurado ([cómo hacerlo](docs/es/docker.md#configuración)). Desde la carpeta del proyecto:
+Necesitás [Docker Desktop](https://www.docker.com/products/docker-desktop/) y un archivo `.env` configurado ([cómo hacerlo](docs/es/docker.md#configuración)). Desde la carpeta del proyecto:
 
 ```powershell
 docker compose up -d --build

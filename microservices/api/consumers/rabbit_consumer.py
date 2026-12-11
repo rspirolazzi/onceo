@@ -3,7 +3,7 @@ import json
 import threading
 from datetime import datetime
 from mongodb import get_database
-from config import config
+from config import config, rabbitmq_credentials
 from logger import get_logger
 
 logger = get_logger("rabbit_consumer")
@@ -28,7 +28,9 @@ def callback(ch, method, properties, body):
 
 def start_rabbit_consumer():
     def consume():
-        connection = pika.BlockingConnection(pika.ConnectionParameters(host=config["rabbitmq"]["host"]))
+        credentials = rabbitmq_credentials()
+        options = {"credentials": pika.PlainCredentials(credentials["login"], credentials["password"])} if credentials else {}
+        connection = pika.BlockingConnection(pika.ConnectionParameters(host=config["rabbitmq"]["host"], **options))
         channel = connection.channel()
         channel.queue_declare(queue=config["rabbitmq"]["queue"])
         channel.queue_bind(exchange=config["rabbitmq"]["queue"], queue=config["rabbitmq"]["queue"], routing_key="")

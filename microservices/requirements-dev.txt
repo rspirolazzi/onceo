@@ -1,0 +1,2 @@
+# Only to run the tests. FastAPI TestClient needs httpx.
+httpx

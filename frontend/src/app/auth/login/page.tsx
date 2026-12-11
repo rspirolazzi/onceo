@@ -1,8 +1,20 @@
 'use client';
+import { useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { Button } from "react-bootstrap";
 
 export default function LoginPage() {
+    const [googleAvailable, setGoogleAvailable] = useState(true);
+
+    useEffect(() => {
+        // getProviders() returns null both for an empty list and for a failed request.
+        // If the request fails, keep the button so the user can still try.
+        fetch("/api/auth/providers")
+            .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+            .then((providers) => setGoogleAvailable("google" in providers))
+            .catch((error) => console.error("Could not read the sign-in providers:", error));
+    }, []);
+
     const handleLogin = async (provider: string) => {
         try {
             await signIn(provider);
@@ -22,12 +34,16 @@ export default function LoginPage() {
                 >
                     Iniciar sesión con Email
                 </Button>*/}
-                <Button
-                    variant='primary' size='lg' className=" mb-3"
-                    onClick={() => handleLogin("google")}
-                >
-                    Ingresar con Google
-                </Button>
+                {googleAvailable ? (
+                    <Button
+                        variant='primary' size='lg' className=" mb-3"
+                        onClick={() => handleLogin("google")}
+                    >
+                        Ingresar con Google
+                    </Button>
+                ) : (
+                    <p role="status">El ingreso con Google no está configurado.</p>
+                )}
                 {/*<Button
                     variant='primary' className=""
                     onClick={() => handleLogin("facebook")}

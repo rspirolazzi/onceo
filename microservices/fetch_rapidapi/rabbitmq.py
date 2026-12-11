@@ -1,6 +1,6 @@
 import pika
 import json
-from config import get_config
+from config import get_config, rabbitmq_credentials
 from logger import get_logger
 
 # Get logger instance
@@ -9,12 +9,13 @@ logger = get_logger(__name__)
 def get_rabbitmq_connection():
     config = get_config()
     rabbitmq_config = config["rabbitmq"]
-    credentials = pika.PlainCredentials(rabbitmq_config["user"], rabbitmq_config["password"])
+    credentials = rabbitmq_credentials()
+    options = {"credentials": pika.PlainCredentials(credentials["login"], credentials["password"])} if credentials else {}
     connection = pika.BlockingConnection(
         pika.ConnectionParameters(
             host=rabbitmq_config["host"],
             port=rabbitmq_config["port"],
-            credentials=credentials
+            **options
         )
     )
     return connection

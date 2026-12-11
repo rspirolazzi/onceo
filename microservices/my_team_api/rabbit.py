@@ -1,5 +1,5 @@
 import aio_pika
-from config import config
+from config import config, rabbitmq_credentials
 
 class RabbitMQ:
     _connection = None
@@ -10,8 +10,7 @@ class RabbitMQ:
             cls._connection = await aio_pika.connect_robust(
                 host=config["rabbitmq"]["host"],
                 port=config["rabbitmq"]["port"],
-                login=config["rabbitmq"]["user"],
-                password=config["rabbitmq"]["password"]
+                **rabbitmq_credentials()
             )
         return cls._connection
 

@@ -59,13 +59,13 @@ La primera parte de la ruta indica el servicio: `/api/v1/league/teams` llega a `
 1. El usuario entra con Google mediante NextAuth.
 2. El callback `signIn` firma un JWT (HS256, 24 horas) con `NEXTAUTH_SECRET` y llama a `POST /users/oauth`, que crea o actualiza el usuario.
 3. El `_id` de MongoDB se incluye en un segundo JWT, guardado en `session.user.jwt`.
-4. `user_api` y `my_team_api` validan ese JWT con su `secret_key`, que debe ser igual a `NEXTAUTH_SECRET`.
+4. `user_api` y `my_team_api` validan ese JWT con el mismo `NEXTAUTH_SECRET`.
 
 Si la sincronización con `user_api` falla, el login se rechaza.
 
 ## Levantarlo en desarrollo
 
-Requisitos: Node.js 20 o superior y el backend funcionando. Lo más simple es levantar todo con [Docker](docker.md) y reemplazar solo el frontend. Desde la raíz del proyecto:
+Requisitos: Node.js 20.19 o superior y el backend funcionando. Lo más simple es levantar todo con [Docker](docker.md) y reemplazar solo el frontend. Desde la raíz del proyecto:
 
 ```powershell
 docker compose up -d --build
@@ -75,21 +75,17 @@ docker compose up -d --build
 docker compose stop frontend
 ```
 
-Crear `.env` si no existe y completarlo:
-
-```powershell
-Copy-Item frontend/.env.example frontend/.env
-```
+Necesita el `.env` de la raíz del proyecto ([cómo prepararlo](docker.md#configuración)). `frontend/.env` ya no se usa.
 
 | Variable | Descripción |
 |---|---|
 | `API_URL` | URL del gateway, con `/api/v1`. Local: `http://localhost:8000/api/v1` |
-| `X_TOKEN` | Igual a `TOKEN` en `microservices/api/config.yml` |
-| `NEXTAUTH_SECRET` | Igual a `api.secret_key` de los servicios |
+| `X_TOKEN` | Token que exige el gateway |
+| `NEXTAUTH_SECRET` | Firma las sesiones |
 | `NEXTAUTH_URL` | URL pública de la web: `http://localhost:3000` |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Credencial OAuth, con la redirección `http://localhost:3000/api/auth/callback/google` autorizada |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Opcionales. Sin las dos, la pantalla de ingreso avisa que Google no está configurado y el resto funciona |
 
-`EMAIL_SERVER` y `EMAIL_FROM` pueden estar en el `.env`, pero el código actual no los usa.
+Next.js solo busca `.env` en su propia carpeta. Por eso `npm run dev` y `npm run start` usan `scripts/run-next.mjs`, que carga el de la raíz y comprueba los valores obligatorios. Si falta alguno, lo nombra y no arranca.
 
 Instalar e iniciar:
 
@@ -109,6 +105,7 @@ Para comprobar la conexión, <http://localhost:3000/api/v1/league/teams> debe de
 | `npm run build` | Compilación, con validación de tipos y lint |
 | `npm run start` | Servir lo compilado |
 | `npm run lint` | ESLint |
+| `npm test` | Pruebas con Vitest, en `tests/` |
 
 ## Problemas conocidos
 

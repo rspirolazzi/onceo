@@ -1,5 +1,5 @@
 import requests
-from config import get_config
+from config import get_config, require_env
 from logger import get_logger  # Import centralized logger
 
 # Get logger instance
@@ -10,8 +10,7 @@ def fetch_fixtures(fixtures_ids:str=None):
     # Obtener configuración usando la función get_config
     config = get_config()
 
-    # Extract the API key from the configuration
-    api_key = config["api"]["rapidapi_key"]
+    api_key = require_env("RAPIDAPI_KEY")
     league = config["api"]["league"]
     season = config["api"]["season"]
 

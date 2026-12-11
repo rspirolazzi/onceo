@@ -10,17 +10,26 @@
 
 ## Configuración
 
-Los secretos del frontend están en `frontend/.env`. Si no existe:
+Toda la configuración local va en un solo archivo, `.env`, en la raíz del proyecto. Git lo ignora: no lo subas nunca. Para crearlo:
 
 ```powershell
-Copy-Item frontend/.env.example frontend/.env
+Copy-Item .env.example .env
 ```
 
-| Variable | Valor |
-|---|---|
-| `X_TOKEN` | Igual a `TOKEN` en `microservices/api/config.yml` |
-| `NEXTAUTH_SECRET` | Igual a `api.secret_key` en los `config.yml` de `user_api`, `my_team_api` y `rules_api` |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Credencial OAuth de Google Cloud |
+| Variable | Valor | ¿Obligatoria? |
+|---|---|---|
+| `X_TOKEN` | Un secreto generado | Sí |
+| `NEXTAUTH_SECRET` | Otro secreto generado, distinto | Sí |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Credencial OAuth de Google Cloud | Solo para ingresar con cuenta |
+| `RAPIDAPI_KEY` | Clave de [API-Football](https://www.api-football.com/) | Solo para importar datos reales |
+
+Para generar cada secreto:
+
+```powershell
+[guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+```
+
+Las demás variables ya sirven como están. Las opcionales están comentadas: quitá el `#` para usarlas. Evitá los valores con `$`, comillas, `#` o espacios, porque no todas las herramientas los leen igual.
 
 En Google Cloud, la credencial debe autorizar esta URI de redirección:
 
@@ -28,7 +37,42 @@ En Google Cloud, la credencial debe autorizar esta URI de redirección:
 http://localhost:3000/api/auth/callback/google
 ```
 
-Compose reemplaza `API_URL` y `NEXTAUTH_URL` dentro del contenedor, así que el mismo `.env` sirve con y sin Docker.
+Compose reemplaza `API_URL` y `NEXTAUTH_URL` dentro del contenedor, así que el mismo `.env` sirve con y sin Docker. También define por su cuenta las direcciones de MongoDB y RabbitMQ.
+
+### Pasar desde la configuración anterior
+
+Antes, los secretos estaban en `frontend/.env` y en los `config.yml`. Esos archivos ya no se usan. Para conservar las sesiones y los datos:
+
+1. Creá el `.env` de la raíz, como se explica arriba.
+2. Copiá estos valores, sin cambiarlos:
+
+| Valor anterior | Variable en `.env` |
+|---|---|
+| `X_TOKEN` en `frontend/.env` | `X_TOKEN` |
+| `NEXTAUTH_SECRET` en `frontend/.env` | `NEXTAUTH_SECRET` |
+| `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` en `frontend/.env` | Iguales |
+| `api.rapidapi_key` en `microservices/fetch_rapidapi/config.yml` | `RAPIDAPI_KEY` |
+
+3. Reconstruí todo con `docker compose up -d --build`. Los usuarios, equipos y puntajes no se tocan.
+4. Comprobá que podés ingresar y ver tus equipos.
+5. Recién entonces, borrá `frontend/.env` y los `config.yml`.
+
+### Reemplazar un secreto
+
+Si un secreto pudo quedar expuesto, reemplazalo. Borrarlo del archivo no alcanza.
+
+| Secreto | Cómo | Qué pasa después |
+|---|---|---|
+| `X_TOKEN` | Generá otro | Nada visible |
+| `NEXTAUTH_SECRET` | Generá otro | Se cierran las sesiones: hay que volver a ingresar |
+| `GOOGLE_CLIENT_SECRET` | En Google Cloud, creá un secreto nuevo en la misma credencial y desactivá el anterior | Nada visible |
+| `RAPIDAPI_KEY` | Pedí una clave nueva en el panel de API-Football | Nada visible |
+
+Cambialo en `.env` y aplicalo:
+
+```powershell
+docker compose up -d
+```
 
 ## Comandos
 
@@ -84,7 +128,8 @@ Los puertos se publican solo en `127.0.0.1`: no son accesibles desde otras compu
 - **`frontend/Dockerfile`** compila con `SKIP_BUILD_CHECKS=1`, porque el código tiene errores de tipos previos.
 - **`docker/rabbitmq/definitions.json`** crea exchanges, colas y bindings antes de que arranquen los servicios. Es necesario: el código no enlaza las colas de equipos, jugadores y partidos.
 - **`wait_for_rabbitmq.py`** demora cada servicio hasta que RabbitMQ responde, también al reiniciar la computadora.
-- **Variables del backend:** `MONGODB_URI`, `RABBITMQ_HOST` y `SERVICE_HOST` reemplazan los `localhost` de los `config.yml`.
+- **Variables del backend:** `MONGODB_URI`, `RABBITMQ_HOST` y `SERVICE_HOST` reemplazan los `localhost` de los `settings.yml`.
+- **Secretos:** Compose los lee del `.env` de la raíz y le pasa a cada servicio solo los que usa. No quedan dentro de las imágenes.
 
 ## Datos de ejemplo y puntajes
 
@@ -119,11 +164,13 @@ Los logs del frontend incluyen tokens y datos del usuario. No los compartas sin 
 | `error during connect` | Docker Desktop no está encendido |
 | `port is already allocated` | Otro programa usa el puerto; cerralo o cambiá el puerto izquierdo en `docker-compose.yml` |
 | Listas vacías | `docker compose logs seed`: la carga puede seguir en curso |
-| Error 500 en todas las llamadas | `X_TOKEN` no coincide con `TOKEN` del gateway |
+| Un servicio figura como `Restarting` | `docker compose logs api` (o el que sea): si dice `Configuration error`, completá en `.env` los valores que nombra |
+| Error 500 en todas las llamadas | El gateway y la web tienen distinto `X_TOKEN`: ejecutá `docker compose up -d` después de cambiar `.env` |
 | `Service ... not found` | El servicio no se registró: `docker compose restart league_api` (o el que falte) |
 | Google muestra `redirect_uri_mismatch` | Falta autorizar la URI indicada en [Configuración](#configuración) |
-| El login vuelve con error | `NEXTAUTH_SECRET` no coincide con `secret_key` del backend |
+| El ingreso con Google no está configurado | Faltan `GOOGLE_CLIENT_ID` o `GOOGLE_CLIENT_SECRET` en `.env` |
+| El login vuelve con error | Los servicios tienen distinto `NEXTAUTH_SECRET`: ejecutá `docker compose up -d` después de cambiar `.env` |
 
 ## Antes de publicarlo
 
-Esta configuración es para desarrollo local. Los `config.yml` contienen secretos y quedan dentro de las imágenes: no las subas a un registro público. Para producción hacen falta secretos externos, credenciales en MongoDB y RabbitMQ, y HTTPS.
+Esta configuración es para desarrollo local. Las imágenes creadas antes de usar el `.env` de la raíz tienen secretos adentro: no las subas a un registro público. Para producción hacen falta secretos externos, credenciales en MongoDB y RabbitMQ, y HTTPS.

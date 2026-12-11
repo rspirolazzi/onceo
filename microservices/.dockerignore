@@ -3,3 +3,5 @@
 **/.vscode
 **/request.http
 **/.env*
+# Old configuration files: they may contain secrets and are no longer read
+**/config.yml

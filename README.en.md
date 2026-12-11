@@ -123,7 +123,7 @@ The **Reglas** page lists the first six features as "Próximamente" (coming soon
 
 ## Try it on your computer
 
-You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and a configured `frontend/.env` file ([how to do it](docs/en/docker.md#configuration)). From the project folder:
+You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) and a configured `.env` file ([how to do it](docs/en/docker.md#configuration)). From the project folder:
 
 ```powershell
 docker compose up -d --build

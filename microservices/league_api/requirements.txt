@@ -3,3 +3,4 @@ motor
 aio_pika
 pyyaml
 uvicorn
+python-dotenv
