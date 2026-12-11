@@ -84,6 +84,8 @@ comunicación entre servicios.
 - Los equipos MUST armarse solo dentro del período de armado de su liga, que tiene fecha de inicio y
   de fin. Ese período MUST estar en la configuración de cada liga y MUST caer en fechas en que esa
   liga no se juega.
+- Como excepción, quien todavía no tiene un equipo en una liga ya empezada MUST poder armar el primero
+  entre fechas. Ese equipo suma desde la fecha siguiente, sin puntos de las anteriores.
 - Los cambios en un equipo MUST permitirse solo hasta el comienzo de cada fecha. Una fecha es la ronda
   de partidos en la que los equipos suman puntos, y comienza con su primer partido.
 - Cada fecha MUST sumar solo los puntos de quienes eran titulares cuando comenzó. Un cambio posterior
@@ -158,4 +160,4 @@ poder armar o cambiar su equipo cuando ya conoce los resultados.
 - **Código anterior**: los incumplimientos previos a la ratificación MUST corregirse con trabajo
   planificado, y los cambios nuevos MUST NOT agravarlos.
 
-**Version**: 1.3.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11
+**Version**: 1.4.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11
