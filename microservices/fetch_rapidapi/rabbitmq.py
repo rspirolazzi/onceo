@@ -20,6 +20,17 @@ def get_rabbitmq_connection():
     )
     return connection
 
+# Saved to disk: messages survive a RabbitMQ restart while their service is down
+PERSISTENT = pika.BasicProperties(delivery_mode=2)
+
+def count_waiting(queue_name):
+    """Messages that no service has taken yet."""
+    connection = get_rabbitmq_connection()
+    try:
+        return connection.channel().queue_declare(queue=queue_name, passive=True).method.message_count
+    finally:
+        connection.close()
+
 def publish_to_rabbitmq(data_list, exchange_name, routing_key):
     try:
         connection = get_rabbitmq_connection()
@@ -29,7 +40,7 @@ def publish_to_rabbitmq(data_list, exchange_name, routing_key):
 
         for data in data_list:
             message = json.dumps(data)
-            channel.basic_publish(exchange=exchange_name, routing_key=routing_key, body=message)
+            channel.basic_publish(exchange=exchange_name, routing_key=routing_key, body=message, properties=PERSISTENT)
             logger.info(f"Publicado: {message}")
 
         connection.close()

@@ -91,7 +91,7 @@
 - [X] T026 Ejecutar todos los tests de backend en Python 3.13 y los de `frontend/` (que no cambia), y anotar los resultados para el PR
 - [X] T027 Probar la vuelta atrás del escenario 3 de `specs/002-rename-to-onceo/quickstart.md` con los datos de T002 y medir los tiempos de SC-004 y SC-005
 - [X] T028 Borrar solo los proyectos y volúmenes `onceo-check*`, y comprobar que `fuchibol_mongo_data` y `fuchibol_rabbitmq_data` siguen existiendo. Revisar los comandos de `docs/es/migracion-nombre.md` y `docs/en/rename-migration.md` contra lo ejecutado
-- [ ] T029 Trasladar la instalación real con el escenario 4 de `specs/002-rename-to-onceo/quickstart.md`. **Requiere autorización expresa del responsable.** No incluye el escenario 5: borrar lo anterior lo hace el responsable
+- [X] T029 Trasladar la instalación real con el escenario 4 de `specs/002-rename-to-onceo/quickstart.md`. **Requiere autorización expresa del responsable.** No incluye el escenario 5: borrar lo anterior lo hace el responsable
 
 ## Dependencies
 

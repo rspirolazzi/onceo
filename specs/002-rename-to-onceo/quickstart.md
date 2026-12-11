@@ -127,4 +127,7 @@ equipo con 14 jugadores y 11 titulares, y 372,8 puntos.
 | Versión nueva sobre los datos trasladados | Mismo equipo, titulares y total, también después de `--recalcular` |
 | Volver a la versión anterior | 28 segundos, con el mismo equipo |
 
-**Sin probar**: el ingreso con Google y el traslado de la instalación real (escenario 4).
+## Instalación real
+
+2026-12-11, con autorización del responsable: 10 colecciones con igual cantidad, huella e índices, y el
+volumen anterior sin cambios. El ingreso con Google funciona con la versión nueva.
