@@ -15,7 +15,9 @@ hay que resolver tres cosas:
 
 - **Imágenes ajenas**: muestra fotos de jugadores y escudos de clubes sin permiso de sus dueños.
 - **Datos personales**: al ingresar con Google guarda nombre, email y foto sin explicar para qué ni pedir
-  conformidad, los escribe en los registros del sistema y no permite borrarlos.
+  conformidad, los escribe en los registros del sistema y no permite borrarlos. Además hay una pantalla de
+  registro con email y contraseña que escribe la contraseña en la consola, y el sistema acepta ese registro
+  sin pedir conformidad.
 - **Equipos ajenos**: una persona con sesión puede ver y modificar el plantel de otra si conoce su
   identificador.
 
@@ -45,6 +47,8 @@ aceptando.
    aceptar antes de seguir, y conserva sus equipos.
 6. **Given** una versión nueva de los términos, **When** ingresa un usuario que aceptó la anterior,
    **Then** se le pide aceptar de nuevo.
+7. **Given** una persona que intenta registrarse por un medio distinto de Google, **When** lo hace desde la
+   web o directamente contra el sistema, **Then** no puede y no se guarda nada.
 
 ---
 
@@ -61,7 +65,8 @@ el perfil y el menú, la foto propia.
 **Acceptance Scenarios**:
 
 1. **Given** las pantallas de equipos, fixture, jugadores, estadísticas y armado del once, **When** se
-   recorren, **Then** no aparece ninguna foto de jugador, escudo ni logo de club, liga o torneo.
+   recorren, **Then** no aparece ninguna foto de jugador o de estadio, escudo, logo de club, liga o torneo,
+   ni bandera del proveedor.
 2. **Given** un partido o una lista de equipos, **When** se mira, **Then** cada club se reconoce por su
    nombre o por una abreviatura con el estilo de Onceo.
 3. **Given** un jugador en una lista o en la cancha, **When** se mira, **Then** se reconoce por su nombre,
@@ -164,6 +169,8 @@ El usuario decide quién juega. Onceo no informa lesiones y lo aclara en las reg
 - **Una persona no quiere aceptar la versión nueva de los términos**: puede borrar su cuenta igual.
 - **Dos clubes con la misma abreviatura**: se distinguen por el nombre completo.
 - **Se importan datos nuevos del proveedor**: no vuelven a entrar imágenes ni el dato de lesión.
+- **Existe una copia de los datos anterior al borrado de una cuenta**, como la que deja el cambio de nombre:
+  todavía tiene los datos de esa persona. Ver FR-022.
 
 ## Requirements *(mandatory)*
 
@@ -171,10 +178,11 @@ El usuario decide quién juega. Onceo no informa lesiones y lo aclara en las reg
 
 **Imágenes**
 
-- **FR-001**: Ninguna pantalla MUST mostrar fotos de jugadores, ni fotos, escudos o logos de clubes, ligas
-  o torneos.
-- **FR-002**: El sistema MUST NOT guardar esas imágenes ni sus direcciones. MUST descartarlas al importar,
-  y MUST quitarlas de los datos ya guardados y de los datos de ejemplo.
+- **FR-001**: Las pantallas MUST NOT mostrar fotos de jugadores, ni fotos, escudos o logos de clubes, ligas
+  o torneos, incluidas las fotos de sus estadios.
+- **FR-002**: El sistema MUST NOT guardar ninguna imagen del proveedor de datos ni su dirección, incluidas
+  las banderas. MUST descartarlas al importar, y MUST quitarlas de los datos ya guardados y de los datos de
+  ejemplo.
 - **FR-003**: Clubes y jugadores MUST reconocerse por texto y símbolos propios que sigan el manual de
   marca, MUST NOT imitar escudos ni camisetas, y MUST ser legibles para lectores de pantalla.
 
@@ -187,6 +195,9 @@ El usuario decide quién juega. Onceo no informa lesiones y lo aclara en las reg
 - **FR-006**: El sistema MUST guardar qué versión aceptó cada usuario y cuándo, y MUST pedir una nueva
   aceptación cuando cambie la versión.
 - **FR-007**: El registro MUST permitir cualquier edad entre 0 y 120 años, sin bloquear a menores.
+- **FR-021**: El ingreso con Google, con la aceptación de FR-004, MUST ser la única forma de crear una cuenta.
+  El registro y el ingreso con email y contraseña MUST quitarse de la web y del sistema, junto con las
+  contraseñas que se hayan guardado.
 
 **Datos personales**
 
@@ -194,10 +205,14 @@ El usuario decide quién juega. Onceo no informa lesiones y lo aclara en las reg
   identificador de ingreso y la constancia de aceptación. MUST NOT guardar ni mostrar la foto de Google, y
   MUST quitarla de las cuentas existentes.
 - **FR-009**: El usuario MUST poder ver todos sus datos, corregir nombre y edad, subir, cambiar y quitar su
-  foto, y borrar su cuenta con todo lo asociado. La foto MUST ser visible solo para él.
+  foto, y borrar su cuenta con todo lo asociado. Sus datos personales MUST ser visibles solo para él.
 - **FR-010**: Los registros del sistema MUST NOT incluir nombres, emails, edades, fotos, identificadores de
-  ingreso, credenciales ni contenido de sesiones. La documentación MUST indicar cómo borrar los registros
-  anteriores.
+  ingreso, contraseñas, credenciales ni contenido de sesiones, tampoco en la consola del navegador. La
+  documentación MUST indicar cómo borrar los registros anteriores.
+- **FR-022**: Antes de abrir el juego al público, MUST borrarse toda copia de datos anterior a este cambio,
+  incluida la que conserva el [cambio de nombre](../002-rename-to-onceo/spec.md), y la documentación MUST
+  indicar cómo. Las copias de respaldo posteriores MUST tener un plazo de conservación, informado en la
+  política de privacidad, y restaurar una MUST NOT recuperar cuentas ya borradas.
 
 **Textos legales**
 
@@ -225,8 +240,8 @@ El usuario decide quién juega. Onceo no informa lesiones y lo aclara en las reg
 
 **Calidad**
 
-- **FR-019**: Los cambios MUST tener tests, incluidos el rechazo sin aceptación, el acceso a equipos ajenos,
-  el borrado completo y la ausencia de imágenes de terceros.
+- **FR-019**: Los cambios MUST tener tests, incluidos el rechazo sin aceptación o por otro medio de registro,
+  el acceso a equipos ajenos, el borrado completo y la ausencia de imágenes de terceros.
 - **FR-020**: La documentación en español e inglés MUST describir los datos guardados, los endpoints nuevos
   con su protección y los pasos para una instalación existente.
 
@@ -253,11 +268,32 @@ El usuario decide quién juega. Onceo no informa lesiones y lo aclara en las reg
   registro del sistema.
 - **SC-007**: Los puntajes de los datos de ejemplo son idénticos antes y después del cambio.
 - **SC-008**: Los dos textos se abren desde cualquier pantalla con un solo clic.
+- **SC-009**: Al revisar los datos guardados hay cero direcciones de imágenes del proveedor, cero datos de
+  lesión y cero contraseñas.
+- **SC-010**: El 100 % de los intentos de crear una cuenta sin pasar por la aceptación se rechaza.
+
+## Cómo se aplica la constitución
+
+| Regla | Requisitos |
+|---|---|
+| II. Endpoints protegidos | FR-015, FR-016, FR-020 |
+| VI. No anunciar lo que no existe | FR-018 |
+| VII. Puntajes sin cambios en esta entrega | FR-018 |
+| VIII. Sin imágenes de jugadores ni de clubes | FR-001 a FR-003 |
+| IX. Solo los datos permitidos | FR-008, FR-017, FR-021 |
+| IX. Aceptación de los términos, con versión y fecha | FR-004 a FR-006 |
+| IX. Textos públicos y veraces | FR-011 a FR-014 |
+| IX. Sin datos en registros ni a la vista de otros | FR-009, FR-010, FR-015 |
+| IX. Ver, corregir y borrar | FR-009, FR-022 |
+| IX. Menores permitidos por ahora | FR-007 |
+
+El dato de lesión no está prohibido por la constitución: se quita por decisión del responsable.
 
 ## Assumptions
 
 - La edad se guarda en años, como la indica el usuario. No se verifica ni se actualiza sola.
-- «Imágenes de los clubes» incluye los escudos y los logos de ligas y torneos.
+- «Imágenes de los clubes» incluye los escudos, los estadios y los logos de ligas y torneos. Las banderas no
+  tienen el mismo problema, pero se quitan para no pedir imágenes al proveedor.
 - El ingreso sigue siendo solo con Google. El email viene de ahí y no se edita en Onceo.
 - El nombre también viene de Google, y el usuario lo puede cambiar. Un ingreso posterior no lo pisa.
 - Los textos legales de la web van en español, como el resto de la interfaz.
@@ -275,7 +311,8 @@ Para abrir el juego al público, además de esta especificación, hacen falta:
   padres, la inscripción de la base de datos y el alojamiento en el exterior.
 - **Confirmación de API-Football** de que su plan permite publicar los datos.
 - **Un mismo jugador en varios equipos**: hoy no puede estar en dos equipos de Onceo a la vez, aunque sean de
-  usuarios distintos. Con público abierto, eso impide jugar. Se resuelve en una especificación aparte.
+  usuarios distintos. Con público abierto, eso impide jugar. Se resuelve en la
+  [004](../004-shared-players/spec.md), que se publica junto con la [005](../005-matchday-calendar/spec.md).
 
 ## Out of Scope
 

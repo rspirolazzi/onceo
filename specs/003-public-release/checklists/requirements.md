@@ -35,3 +35,6 @@
   términos tienen que mencionar.
 - FR-020 menciona endpoints porque el principio II de la constitución exige documentar su protección.
 - Los datos del responsable y la revisión legal no bloquean el plan, pero sí la publicación.
+- **2026-12-11, revisión contra la constitución 1.4.0**: se agregaron FR-021, FR-022, SC-009, SC-010 y la
+  tabla de reglas. FR-021 y FR-022 están en su sección temática, por eso la numeración no es correlativa.
+  Todos los puntos siguen cumplidos.
