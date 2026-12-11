@@ -84,7 +84,7 @@ Pasar a la versión nueva, ejecutar el [comando de traslado](contracts/migration
 después levantar Onceo:
 
 ```powershell
-docker compose up -d --build
+docker compose up -d --build --remove-orphans
 ```
 
 **Esperado**: el informe muestra las mismas cantidades. Al ingresar se ven el mismo equipo, los mismos
@@ -112,3 +112,19 @@ python -m unittest discover tests
 
 **Esperado**: todo pasa. Si se agrega el nombre anterior en un archivo no permitido, el primer comando falla
 e indica cuál.
+
+## Resultados con datos de prueba
+
+2026-12-11, proyectos `onceo-check*` y secretos generados. La instalación de prueba tenía un usuario, un
+equipo con 14 jugadores y 11 titulares, y 372,8 puntos.
+
+| Prueba | Resultado |
+|---|---|
+| Instalación nueva | 28 equipos, 204 partidos, 5071 puntajes de 111 partidos; 8 colas con consumidor y en 0; ningún nombre anterior en bases, colas, contenedores ni logs |
+| Traslado | 11 colecciones con igual cantidad, huella e índices, en unos 9 segundos con la imagen ya descargada |
+| Repetición, interrupción, conflicto, origen en marcha, origen inexistente | Como indica la tabla del escenario 2 |
+| Volumen anterior | Igual huella de archivos antes y después del traslado |
+| Versión nueva sobre los datos trasladados | Mismo equipo, titulares y total, también después de `--recalcular` |
+| Volver a la versión anterior | 28 segundos, con el mismo equipo |
+
+**Sin probar**: el ingreso con Google y el traslado de la instalación real (escenario 4).

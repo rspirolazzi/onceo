@@ -131,9 +131,12 @@ docker compose up -d --build
 
 Then open <http://localhost:3000>. The initial data load takes about a minute.
 
+If you already had it installed under the project's former name, [move your data](docs/en/rename-migration.md) before running that command.
+
 ## Documentation
 
 - [Brand: logo, colors, typeface and voice](docs/en/brand.md)
 - [Run everything with Docker](docs/en/docker.md)
+- [Move the data from the former name](docs/en/rename-migration.md)
 - [Frontend](docs/en/frontend.md)
 - [Backend](docs/en/backend.md)

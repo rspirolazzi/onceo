@@ -38,8 +38,8 @@ código que los escribe, así que el contenido se puede copiar sin transformarlo
 
 ## R3. Cómo se protege el original
 
-- **Decision**: el volumen anterior se monta **solo para lectura**. Se copia a un volumen temporal y
-  MongoDB arranca sobre esa copia.
+- **Decision**: el volumen anterior se monta **solo para lectura**. `old-mongo` lo copia dentro de su
+  contenedor y enciende MongoDB sobre esa copia.
 - **Rationale**: MongoDB escribe en su carpeta aunque solo se lean datos. Así es imposible modificar el
   original, y si falta espacio falla la copia sin afectar nada.
 - **Alternatives considered**: arrancar MongoDB directo sobre el volumen original (escribe en él).
@@ -97,12 +97,23 @@ código que los escribe, así que el contenido se puede copiar sin transformarlo
 - **Rationale**: el segundo cubre el riesgo principal: un servicio con un nombre distinto deja de recibir
   mensajes sin mostrar un error.
 
-## Supuestos por comprobar
+## R11. Copia temporal y MongoDB en un solo servicio
 
-Docker estaba apagado al planificar. Estas pruebas van primero en la implementación:
+- **Decision**: un servicio copia y enciende MongoDB, en lugar de dos. El traslado lo apaga siempre al
+  terminar, y comparte su red porque MongoDB solo acepta esa orden desde `localhost`.
+- **Rationale**: cambió durante la implementación. `docker compose run` deja encendidos los servicios de los
+  que depende, así que al repetir el traslado se habría reemplazado la copia con MongoDB usándola. Además,
+  no muestra los mensajes de un servicio auxiliar que falla: por eso la comprobación de `mongod.lock` está
+  en el programa.
+- **Si el traslado se corta a la fuerza**, `old-mongo` puede quedar encendido con una copia vieja. Se detecta
+  comparando la hora en que arrancó con la última modificación del volumen anterior.
 
-| Supuesto | Si no se cumple |
+## Supuestos comprobados
+
+Probados el 2026-12-11 con datos de prueba, en Docker 24.0.6:
+
+| Supuesto | Resultado |
 |---|---|
-| `mongod.lock` queda vacío al apagar el contenedor con `docker compose down` | Detectar la base en marcha de otra forma |
-| `dbHash` da el mismo valor en dos servidores con iguales documentos | Comparar documento por documento |
-| Compose 2.22 combina los dos archivos y espera a que termine la copia | Separar el proceso en dos comandos |
+| `mongod.lock` queda vacío al apagar el contenedor con `docker compose down` | Se cumple: 2 bytes en marcha, 0 al apagar |
+| `dbHash` da el mismo valor en dos servidores con iguales documentos | Se cumple en las 11 colecciones, también con tipos especiales |
+| Compose 2.22 combina los dos archivos y espera a que termine la copia | Se cumple |
