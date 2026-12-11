@@ -23,10 +23,10 @@ que se puede hacer en paralelo.
 
 **Bloquea todas las historias**: los tests de rechazo necesitan el código real de cada respuesta.
 
-- [ ] T004 [P] Escribir `microservices/api/tests/test_gateway_proxy.py`: el gateway devuelve el código, el tipo de contenido y el cuerpo del servicio, también binarios y errores 4xx, y no escribe el cuerpo en su salida (R8)
-- [ ] T005 Hacer que `microservices/api/main.py` devuelva `Response` con el código, el contenido y el `Content-Type` reales, y quitar `print(body)`
-- [ ] T006 [P] Escribir `frontend/tests/proxy.test.ts`: `frontend/src/app/api/v1/[...slug]/route.ts` reenvía solo `Authorization`, `Content-Type` y `Accept`, agrega el token de la sesión del servidor si falta, y conserva código y contenido de la respuesta
-- [ ] T007 Reescribir `frontend/src/app/api/v1/[...slug]/route.ts` según T006, y quitar el `console.log` de `frontend/src/lib/backend.ts`
+- [X] T004 [P] Escribir `microservices/api/tests/test_gateway_proxy.py`: el gateway devuelve el código, el tipo de contenido y el cuerpo del servicio, también binarios y errores 4xx, y no escribe el cuerpo en su salida (R8)
+- [X] T005 Hacer que `microservices/api/main.py` devuelva `Response` con el código, el contenido y el `Content-Type` reales, y quitar `print(body)`
+- [X] T006 [P] Escribir `frontend/tests/proxy.test.ts`: `frontend/src/app/api/v1/[...slug]/route.ts` reenvía solo `Authorization`, `Content-Type` y `Accept`, agrega el token de la sesión del servidor si falta, y conserva código y contenido de la respuesta
+- [X] T007 Reescribir `frontend/src/app/api/v1/[...slug]/route.ts` según T006, y quitar el `console.log` de `frontend/src/lib/backend.ts`
 - [X] T008 [P] Crear `microservices/data_policy.py` con `STRIPPED_KEYS = {"photo", "logo", "flag", "image", "injured"}`, `strip(document)` recursivo y `clean_collection(collection)`, que reemplaza solo los documentos que cambian; agregar `COPY data_policy.py .` en `microservices/Dockerfile`
 - [X] T009 [P] Escribir `microservices/tests/test_data_policy.py`: quita esas claves en cualquier nivel, en listas y diccionarios, y no toca las demás
 
@@ -40,16 +40,16 @@ que se puede hacer en paralelo.
 
 ### Tests
 
-- [ ] T010 [P] [US5] Escribir `microservices/my_team_api/tests/test_ownership.py` con mongomock-motor: con dos usuarios, ver, reemplazar el plantel, cambiar titulares, renombrar y borrar el equipo del otro responden 404 y no cambian nada; `DELETE /teams` borra solo los equipos y planteles propios; las rutas quitadas de contracts/api.md responden 404 o 405
-- [ ] T011 [P] [US5] Escribir `microservices/league_api/tests/test_read_only.py`: `POST`, `PUT` y `DELETE` de `/teams`, `/players` y `/fixtures` responden 404 o 405
+- [X] T010 [P] [US5] Escribir `microservices/my_team_api/tests/test_ownership.py` con mongomock-motor: con dos usuarios, ver, reemplazar el plantel, cambiar titulares, renombrar y borrar el equipo del otro responden 404 y no cambian nada; `DELETE /teams` borra solo los equipos y planteles propios; las rutas quitadas de contracts/api.md responden 404 o 405
+- [X] T011 [P] [US5] Escribir `microservices/league_api/tests/test_read_only.py`: `POST`, `PUT` y `DELETE` de `/teams`, `/players` y `/fixtures` responden 404 o 405
 
 ### Implementation
 
-- [ ] T012 [US5] Agregar en `microservices/my_team_api/services/teams_service.py` `get_owned(team_id, user_id)` y `delete_all(user_id)`, que borra también los planteles de `my-players`
-- [ ] T013 [US5] Hacer que `microservices/my_team_api/controller/my_players.py` compruebe el equipo con `get_owned` en cada ruta y responda 404 si no es propio; quitar `GET /my-players/{player_id}`
-- [ ] T014 [US5] Agregar `DELETE /teams` en `microservices/my_team_api/controller/teams.py` y responder 404 en `GET`, `PUT` y `DELETE /teams/{id}` cuando no es propio
-- [ ] T015 [P] [US5] Quitar las rutas `POST`, `PUT` y `DELETE` de `microservices/my_team_api/controller/{players,fixtures}.py`
-- [ ] T016 [P] [US5] Quitar las rutas `POST`, `PUT` y `DELETE` de `microservices/league_api/controller/{teams,players,fixtures}.py`
+- [X] T012 [US5] Agregar en `microservices/my_team_api/services/teams_service.py` `get_owned(team_id, user_id)` y `delete_all(user_id)`, que borra también los planteles de `my-players`
+- [X] T013 [US5] Hacer que `microservices/my_team_api/controller/my_players.py` compruebe el equipo con `get_owned` en cada ruta y responda 404 si no es propio; quitar `GET /my-players/{player_id}`
+- [X] T014 [US5] Agregar `DELETE /teams` en `microservices/my_team_api/controller/teams.py` y responder 404 en `GET`, `PUT` y `DELETE /teams/{id}` cuando no es propio
+- [X] T015 [P] [US5] Quitar las rutas `POST`, `PUT` y `DELETE` de `microservices/my_team_api/controller/{players,fixtures}.py`
+- [X] T016 [P] [US5] Quitar las rutas `POST`, `PUT` y `DELETE` de `microservices/league_api/controller/{teams,players,fixtures}.py`
 
 **Checkpoint**: US5 funciona sola, con las cuentas actuales.
 
@@ -61,24 +61,24 @@ que se puede hacer en paralelo.
 
 ### Tests
 
-- [ ] T017 [P] [US1] Escribir `microservices/user_api/tests/test_account.py` con mongomock-motor: `GET /users/me` da 404 sin cuenta; `POST /users/me` crea la cuenta con edad "0 a 120" y nombre "1 a 60 caracteres", y responde 422 sin edad, con edad inválida o con una versión distinta de `legal.version`; completar una cuenta anterior conserva su `_id`; un ingreso posterior no pisa el nombre; `POST /users/me/acceptance` agrega a `acceptances`; las rutas quitadas responden 404; sin JWT o con otra firma, 401
-- [ ] T018 [P] [US1] Escribir `microservices/user_api/tests/test_cleanup.py`: al arrancar se quitan `image` y `password` de todas las cuentas
-- [ ] T019 [P] [US1] Agregar en `microservices/my_team_api/tests/test_auth.py` que un JWT sin `_id` o sin `accepted: true` no puede crear ni modificar equipos
+- [X] T017 [P] [US1] Escribir `microservices/user_api/tests/test_account.py` con mongomock-motor: `GET /users/me` da 404 sin cuenta; `POST /users/me` crea la cuenta con edad "0 a 120" y nombre "1 a 60 caracteres", y responde 422 sin edad, con edad inválida o con una versión distinta de `legal.version`; completar una cuenta anterior conserva su `_id`; un ingreso posterior no pisa el nombre; `POST /users/me/acceptance` agrega a `acceptances`; las rutas quitadas responden 404; sin JWT o con otra firma, 401
+- [X] T018 [P] [US1] Escribir `microservices/user_api/tests/test_cleanup.py`: al arrancar se quitan `image` y `password` de todas las cuentas
+- [X] T019 [P] [US1] Agregar en `microservices/my_team_api/tests/test_auth.py` que un JWT sin `_id` o sin `accepted: true` no puede crear ni modificar equipos
 - [X] T020 [P] [US1] Escribir `microservices/tests/test_legal_version.py`: la versión de `frontend/src/legal/version.ts` es igual a `legal.version` de `microservices/user_api/settings.yml`
-- [ ] T021 [P] [US1] Escribir `frontend/tests/register.test.tsx`: el formulario muestra nombre y email, la casilla sin marcar y los enlaces a los dos textos; no envía sin edad válida o sin aceptación; cancelar cierra la sesión
-- [ ] T022 [P] [US1] Escribir `frontend/tests/session.test.ts`: el token para el backend lleva `_id` y `accepted` solo con aceptación vigente, dura 1 hora y se renueva cada 10 minutos o al llamar `update()`; con sesión y sin aceptación, las pantallas privadas redirigen a `/auth/registro`
+- [X] T021 [P] [US1] Escribir `frontend/tests/register.test.tsx`: el formulario muestra nombre y email, la casilla sin marcar y los enlaces a los dos textos; no envía sin edad válida o sin aceptación; cancelar cierra la sesión
+- [X] T022 [P] [US1] Escribir `frontend/tests/session.test.ts`: el token para el backend lleva `_id` y `accepted` solo con aceptación vigente, dura 1 hora y se renueva cada 10 minutos o al llamar `update()`; con sesión y sin aceptación, las pantallas privadas redirigen a `/auth/registro`
 
 ### Implementation
 
-- [ ] T023 [US1] Reescribir `microservices/user_api/services/users_service.py` con `find_by_login`, `create_or_complete`, `update_profile`, `accept` y `delete`, según la Cuenta de `specs/003-public-release/data-model.md`, y quitar contraseñas, Facebook y `sync_oauth_user`
-- [ ] T024 [US1] Reescribir `microservices/user_api/controller/users.py` con `GET`, `POST` y `PATCH /me`, `POST /me/acceptance`, `DELETE /me` y `GET /legal`, y quitar las rutas de contracts/api.md; actualizar las rutas protegidas en `microservices/user_api/main.py`
-- [ ] T025 [US1] Limpiar `image` y `password` al arrancar en `microservices/user_api/mongo.py`, y crear un índice único sobre `provider` e `id`
-- [ ] T026 [US1] Exigir `_id` y `accepted: true` en `microservices/my_team_api/middleware/auth_middleware.py`
+- [X] T023 [US1] Reescribir `microservices/user_api/services/users_service.py` con `find_by_login`, `create_or_complete`, `update_profile`, `accept` y `delete`, según la Cuenta de `specs/003-public-release/data-model.md`, y quitar contraseñas, Facebook y `sync_oauth_user`
+- [X] T024 [US1] Reescribir `microservices/user_api/controller/users.py` con `GET`, `POST` y `PATCH /me`, `POST /me/acceptance`, `DELETE /me` y `GET /legal`, y quitar las rutas de contracts/api.md; actualizar las rutas protegidas en `microservices/user_api/main.py`
+- [X] T025 [US1] Limpiar `image` y `password` al arrancar en `microservices/user_api/mongo.py`, y crear un índice único sobre `provider` e `id`
+- [X] T026 [US1] Exigir `_id` y `accepted: true` en `microservices/my_team_api/middleware/auth_middleware.py`
 - [X] T027 [P] [US1] Crear `frontend/src/legal/version.ts` con `LEGAL_VERSION` y `LEGAL_DATE`
-- [ ] T028 [US1] Reescribir los callbacks de `frontend/src/app/api/auth/[...nextauth]/route.ts` según R1 y R2: sin llamadas a `/users/oauth`, consulta a `GET /users/me`, token de 1 hora renovado cada 10 minutos, y sin `console.log` de sesiones o perfiles
-- [ ] T029 [US1] Crear `frontend/src/app/auth/registro/page.tsx` y `frontend/src/components/RegisterForm.tsx`, con edad, casilla y enlaces; al enviar, `POST /users/me` y `update()` de la sesión; borrar `frontend/src/app/auth/register/page.tsx`
-- [ ] T030 [US1] Crear `frontend/src/components/AcceptanceGate.tsx`, que redirige a `/auth/registro` las pantallas privadas sin aceptación vigente, y usarlo en `frontend/src/app/layout.tsx`
-- [ ] T031 [US1] Actualizar los tipos de la sesión en `frontend/src/models/user.ts` y en las declaraciones de NextAuth, sin `image`
+- [X] T028 [US1] Reescribir los callbacks de `frontend/src/app/api/auth/[...nextauth]/route.ts` según R1 y R2: sin llamadas a `/users/oauth`, consulta a `GET /users/me`, token de 1 hora renovado cada 10 minutos, y sin `console.log` de sesiones o perfiles
+- [X] T029 [US1] Crear `frontend/src/app/auth/registro/page.tsx` y `frontend/src/components/RegisterForm.tsx`, con edad, casilla y enlaces; al enviar, `POST /users/me` y `update()` de la sesión; borrar `frontend/src/app/auth/register/page.tsx`
+- [X] T030 [US1] Crear `frontend/src/components/AcceptanceGate.tsx`, que redirige a `/auth/registro` las pantallas privadas sin aceptación vigente, y usarlo en `frontend/src/app/layout.tsx`
+- [X] T031 [US1] Actualizar los tipos de la sesión en `frontend/src/models/user.ts` y en las declaraciones de NextAuth, sin `image`
 
 **Checkpoint**: nadie juega sin aceptación, y los usuarios anteriores conservan sus equipos.
 

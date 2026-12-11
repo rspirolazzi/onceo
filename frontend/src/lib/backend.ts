@@ -1,19 +1,12 @@
 import axios from 'axios';
 
+// Server only: the browser never sees X_TOKEN
 const apiClient = axios.create({
-    baseURL: process.env.API_URL, // URL base desde .env
+    baseURL: process.env.API_URL,
     headers: {
-        'X-TOKEN': process.env.X_TOKEN || '', // Token desde .env
+        'X-TOKEN': process.env.X_TOKEN || '',
     },
 });
-
-// Interceptor para agregar el token de la sesión de Next.js
-apiClient.interceptors.request.use((config) => {
-    console.log('Interceptando la solicitud:', config);
-    return config;
-});
-
-apiClient.request
 
 export const apiBackend = {
     request: apiClient.request

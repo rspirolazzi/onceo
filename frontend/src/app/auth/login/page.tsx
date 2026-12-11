@@ -17,10 +17,10 @@ export default function LoginPage() {
 
     const handleLogin = async (provider: string) => {
         try {
-            await signIn(provider);
+            // Back from Google, the registration form asks for age and acceptance if needed
+            await signIn(provider, { callbackUrl: "/auth/registro" });
         } catch (e: any) {
             console.error("Error during login:", e);
-            debugger
         }
     };
 

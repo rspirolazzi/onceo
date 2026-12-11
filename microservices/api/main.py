@@ -1,5 +1,6 @@
 import asyncio  # Importar asyncio
 from fastapi import FastAPI, Request, HTTPException
+from fastapi.responses import JSONResponse, Response
 from contextlib import asynccontextmanager
 import httpx
 from asyncio import to_thread
@@ -29,32 +30,43 @@ db = get_database()
 VALID_TOKEN = config["secrets"]["X_TOKEN"]
 
 
+# Only these headers reach the services: cookies and other browser headers stay here
+FORWARDED_HEADERS = ("authorization", "content-type", "accept")
+
+
 @app.middleware("http")
 async def validate_token(request: Request, call_next):
-    x_token = request.headers.get("X-TOKEN")
-    if x_token != VALID_TOKEN:
-        raise HTTPException(status_code=401, detail="Invalid X-TOKEN")
+    if request.headers.get("X-TOKEN") != VALID_TOKEN:
+        return JSONResponse({"detail": "Invalid X-TOKEN"}, status_code=401)
     return await call_next(request)
+
 
 @app.api_route("/api/v1/{service}/{path:path}", methods=["GET", "POST", "PATCH", "PUT", "DELETE"])
 async def proxy_request(service: str, path: str, request: Request):
     service_info = db["gateway"].find_one({"code": service})
     if not service_info:
         raise HTTPException(status_code=404, detail=f"Service {service} not found")
-    
-    body = await request.body()
-    print(body)
 
-    url = f"{service_info['host']}/{path}"
-    async with httpx.AsyncClient() as client:
-        response = await client.request(
-            method=request.method,
-            url=url,
-            headers=request.headers.raw,
-            content=body,
-            params=request.query_params  # Include query parameters
-        )
-    return response.json()
+    headers = {name: value for name, value in request.headers.items() if name.lower() in FORWARDED_HEADERS}
+    try:
+        async with httpx.AsyncClient() as client:
+            response = await client.request(
+                method=request.method,
+                url=f"{service_info['host']}/{path}",
+                headers=headers,
+                content=await request.body(),
+                params=request.query_params,
+            )
+    except httpx.HTTPError:
+        logger.error("Service %s did not answer", service)
+        raise HTTPException(status_code=502, detail=f"Service {service} is not available")
+
+    # Same status, type and body as the service: a 403 or a 404 must not arrive as 200
+    return Response(
+        content=response.content,
+        status_code=response.status_code,
+        media_type=response.headers.get("content-type"),
+    )
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=config["api"]["port"], reload=True)

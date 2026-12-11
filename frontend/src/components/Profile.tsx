@@ -1,49 +1,44 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { getSession } from 'next-auth/react';
-import { Container, Row, Col, Image, Card } from 'react-bootstrap';
-import { User } from '@/models/user';
+import { Card } from 'react-bootstrap';
+import { apiFrontend } from '@/lib/frontend';
+import type { Account } from '@/models/user';
+import PlayerSymbol from './PlayerSymbol';
 
 export default function Profile() {
-    const [user, setUser] = useState<User | null>(null);
+    const [account, setAccount] = useState<Account | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        async function fetchUser() {
-            const session = await getSession();
-            if (session?.user) {
-                setUser(session.user as User);
+        async function fetchAccount() {
+            try {
+                setAccount((await apiFrontend.get<Account>('/users/me')).data);
+            } catch {
+                setAccount(null);
             }
             setLoading(false);
         }
-        fetchUser();
+        fetchAccount();
     }, []);
 
     if (loading) return <p className="pt-4">Cargando perfil…</p>;
 
-    if (!user) return <p className="pt-4">No iniciaste sesión.</p>;
+    if (!account) return <p className="pt-4">No iniciaste sesión.</p>;
 
     return (
-        <Container className="mt-5">
-            <Row className="justify-content-center">
-                <Col md={6}>
-                    <Card>
-                        <Card.Body className="text-center">
-                            {user.image && (
-                                <Image
-                                    src={user.image}
-                                    alt=""
-                                    roundedCircle
-                                    style={{ width: '150px', height: '150px' }}
-                                />
-                            )}
-                            <h1 className="h3 mt-3 mb-2">{user.name}</h1>
-                            <p className="mb-0">{user.email}</p>
-                        </Card.Body>
-                    </Card>
-                </Col>
-            </Row>
-        </Container>
+        <div style={{ maxWidth: "36rem" }}>
+            <h1>Tu perfil</h1>
+            <Card>
+                <Card.Body className="d-flex align-items-center gap-3">
+                    <PlayerSymbol />
+                    <div>
+                        <p className="h4 mb-1">{account.name}</p>
+                        <p className="mb-0">{account.email}</p>
+                        {account.age !== undefined && <p className="mb-0">{account.age} años</p>}
+                    </div>
+                </Card.Body>
+            </Card>
+        </div>
     );
 }

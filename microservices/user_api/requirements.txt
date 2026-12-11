@@ -3,9 +3,5 @@ motor
 aio_pika
 pyyaml
 uvicorn
-passlib
-bcrypt==4.0.1
-oauthlib
-requests
 PyJWT
 python-dotenv

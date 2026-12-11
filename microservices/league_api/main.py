@@ -43,7 +43,6 @@ app = FastAPI(lifespan=lifespan)
 
 app.include_router(teams.router)
 app.include_router(players.router)
-app.include_router(players.router)
 app.include_router(fixtures.router)
 
 

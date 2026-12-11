@@ -29,8 +29,9 @@ frontend/
 | `/fixtures/[season]` | Matches | `/league/fixtures/{season}` |
 | `/rules` | Rules (static text) | — |
 | `/auth/login` | Google login | — |
-| `/auth/register` | Non-working form: relies on an email provider that is not configured | — |
-| `/profile` | Session details | — |
+| `/auth/registro` | Age and acceptance of the terms: creates the account | `/users/me` |
+| `/legal/terminos`, `/legal/privacidad` | Terms and privacy policy | — |
+| `/profile` | Account data | `/users/me` |
 | `/my-team`, `/my-team/new` | List and create teams | `/my-team/teams` |
 | `/my-team/[id]/view` | Build the squad | `/my-team/players`, `/my-team/my-players/my-team/{id}` |
 | `/my-team/[id]/manage` | Pick starters and see points | `/my-team/my-players/my-team/{id}` |
@@ -69,12 +70,13 @@ The first part of the path names the service: `/api/v1/league/teams` reaches `le
 
 ### Authentication
 
-1. The user signs in with Google through NextAuth.
-2. The `signIn` callback signs a JWT (HS256, 24 hours) with `NEXTAUTH_SECRET` and calls `POST /users/oauth`, which creates or updates the user.
-3. The MongoDB `_id` goes into a second JWT, stored in `session.user.jwt`.
-4. `user_api` and `my_team_api` validate that JWT with the same `NEXTAUTH_SECRET`.
+1. The user signs in with Google through NextAuth. Signing in saves nothing in the backend.
+2. The `jwt` callback (`src/lib/session.ts`) calls `GET /users/me` and signs with `NEXTAUTH_SECRET` a 1-hour JWT for the backend, stored in `session.user.jwt`. It carries `provider`, `id` and `email`, plus `_id` and `accepted: true` if the account exists and accepted the current version.
+3. Without an account or without the current acceptance, the person goes to `/auth/registro`. Sending the form creates or completes the account, and the session is refreshed with `update()`.
+4. The account is checked again every 10 minutes: a new version of the terms is noticed within that time.
+5. `user_api` and `my_team_api` validate the JWT with the same `NEXTAUTH_SECRET`. `my_team_api` requires `_id` and `accepted`.
 
-If the sync with `user_api` fails, the login is rejected.
+`AcceptanceGate` sends to the form whoever opens `/my-team` without the current acceptance, or `/profile` without an account. The session has no Google photo.
 
 ## Running it in development
 

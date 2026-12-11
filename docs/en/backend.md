@@ -46,16 +46,25 @@ Paths are relative to `http://localhost:8000/api/v1` and all of them require `X-
 | `GET /league/teams/{id}/players` | No | Players of a team |
 | `GET /league/players/{id}` | No | Player with statistics |
 | `GET /league/fixtures/{season}` | No | Matches of a season |
-| `POST`, `PUT`, `DELETE /league/...` | No | Edit teams, players and matches |
 | `GET /my-team/players?position=` | No | Selectable players: `Goalkeeper`, `Defender`, `Midfielder`, `Attacker` |
-| `GET`, `POST /my-team/teams` | Yes | List and create own teams |
-| `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Yes | View, edit and delete a team |
-| `GET`, `PUT /my-team/my-players/my-team/{id}` | Yes | View and replace the squad |
-| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Yes | Set or remove a starter |
-| `POST`, `DELETE /users/oauth` | Yes | Sync or disconnect the user |
-| `POST /users/register`, `/users/login` | No | Email and password (unused by the website) |
+| `GET`, `POST /my-team/teams` | Account with acceptance | List and create own teams |
+| `DELETE /my-team/teams` | Account with acceptance | Delete every own team and its squad |
+| `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Account with acceptance | View, rename and delete an own team |
+| `GET`, `PUT /my-team/my-players/my-team/{id}` | Account with acceptance | View and replace an own team's squad |
+| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Account with acceptance | Set or remove a starter |
+| `GET /users/legal` | No | Current version of the terms |
+| `GET /users/me` | Sign-in | Own account; 404 if it does not exist yet |
+| `POST /users/me` | Sign-in | Create the account, or complete an older one: `{name, age, accepted_version}` |
+| `PATCH /users/me` | Sign-in | Change `name` or `age` |
+| `POST /users/me/acceptance` | Sign-in | Accept a new version: `{version}` |
+| `DELETE /users/me` | Sign-in | Delete the account and its photo. Teams must be deleted first |
 
-`POST /users/recover-password` and `DELETE /users/oauth` are declared, but their service function is missing and they fail.
+The website signs the JWT with `NEXTAUTH_SECRET`; it lasts 1 hour:
+
+- **Sign-in**: carries `provider`, `id` and `email` from the Google sign-in. Without them, 401.
+- **Account with acceptance**: also carries the account `_id` and `accepted: true`. Without `_id`, 401; without `accepted`, 403.
+
+Another user's team answers 404, as if it did not exist. League data arrives through RabbitMQ and cannot be changed through the API. The gateway returns each service's status, type and body, and only passes on the `Authorization`, `Content-Type` and `Accept` headers.
 
 Each API serves interactive documentation at `/docs`; for example, <http://localhost:8001/docs>.
 
@@ -214,11 +223,8 @@ That last one fails if:
 
 **Security**
 - The `config.yml`, `request.http` and `frontend/.env` files of earlier installations hold real credentials. They are no longer used and git ignores them: [migrate and delete them](docker.md#moving-from-the-previous-configuration).
-- `league_api` edit routes do not require a user. Since the frontend proxy adds `X-TOKEN`, anyone who can reach the website can change or delete data.
-- `my-players` routes do not check that the team belongs to the user.
 
 **Behaviour**
-- The gateway responds 200 even when the service returns an error; check the `detail` field. With an invalid `X-TOKEN` it responds 500 instead of 401.
 - The same player cannot be in two teams: it is stored with the same `_id`, and the second insert fails after the previous squad has already been deleted.
 - Own goals do not cost points: the API does not say who scored them in the per-player statistics.
 - `goals.conceded` only has data for goalkeepers. For everyone else it is always 0, even if the team conceded.

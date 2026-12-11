@@ -37,21 +37,17 @@ export default function Header() {
                     // Menú desplegable para usuarios logueados
                     <NavDropdown
                         align="end"
-                        title={
-                            session.user?.image ? (
-                                <img
-                                    src={session.user.image}
-                                    alt="Tu cuenta"
-                                    style={{ width: "30px", height: "30px", borderRadius: "50%" }}
-                                />
-                            ) : "Tu cuenta"
-                        }
+                        title="Tu cuenta"
                         id="user-menu"
                     >
-                        <NavDropdown.Item as={Link} href="/my-team">Mis equipos</NavDropdown.Item>
-                        <NavDropdown.Item as={Link} href="/profile">Perfil</NavDropdown.Item>
+                        {session.user.accepted ? (
+                            <NavDropdown.Item as={Link} href="/my-team">Mis equipos</NavDropdown.Item>
+                        ) : (
+                            <NavDropdown.Item as={Link} href="/auth/registro">Completá tu registro</NavDropdown.Item>
+                        )}
+                        {session.user.registered && <NavDropdown.Item as={Link} href="/profile">Perfil</NavDropdown.Item>}
                         <NavDropdown.Divider />
-                        <NavDropdown.Item onClick={() => signOut()}>Salir</NavDropdown.Item>
+                        <NavDropdown.Item onClick={() => signOut({ callbackUrl: "/" })}>Salir</NavDropdown.Item>
                     </NavDropdown>
                 ) : (
                     // Opción de login para usuarios no logueados

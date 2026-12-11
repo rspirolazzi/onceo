@@ -18,6 +18,11 @@ class MongoDB:
     @classmethod
     async def create_indexes(cls):
         db = cls.get_database()
+        # One account per Google login. Old accounts made with a password have no provider.
+        await db["users"].create_index(
+            [("provider", 1), ("id", 1)], unique=True,
+            partialFilterExpression={"provider": {"$type": "string"}, "id": {"$type": "string"}},
+        )
         # Crear índice único para la colección "teams"
         #await db["my_teams"].create_index("id", unique=True)
         # Crear índice único para la colección "players"
@@ -34,6 +39,11 @@ class MongoDB:
     @classmethod
     async def initialize_database(cls):
         db = cls.get_database()
+        # Accounts no longer keep the Google photo or passwords (FR-008, FR-021)
+        await db["users"].update_many(
+            {"$or": [{"image": {"$exists": True}}, {"password": {"$exists": True}}]},
+            {"$unset": {"image": "", "password": ""}},
+        )
         # Verificar y crear la colección "teams" si no existe
         #if "my_teams" not in await db.list_collection_names():
             #await db.create_collection("my_teams")

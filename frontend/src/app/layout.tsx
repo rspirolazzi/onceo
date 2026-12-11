@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ClientProvider from "@/components/ClientProvider";
+import AcceptanceGate from "@/components/AcceptanceGate";
 moment.locale("es");
 
 const archivo = Archivo({
@@ -32,6 +33,7 @@ export default function RootLayout({
       </head>
       <body>
         <ClientProvider>
+          <AcceptanceGate />
           <Container className="flex-grow-1">
             <Header />
             {esPortada ? children : <main className="interior">{children}</main>}
