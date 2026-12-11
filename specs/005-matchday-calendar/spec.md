@@ -66,23 +66,27 @@ cambios se cierran.
 
 ### User Story 3 - Armar el equipo en el período de armado (Priority: P1)
 
-El usuario crea su equipo y elige su plantel dentro del período de armado de la liga.
+El usuario crea sus equipos dentro del período de armado de la liga. Quien llega con la liga empezada puede
+armar su primer equipo entre fechas y sumar desde la siguiente.
 
-**Why this priority**: es la otra regla pedida y pone a todos en igualdad.
+**Why this priority**: es la otra regla pedida, y con público abierto va a llegar gente durante toda la temporada.
 
-**Independent Test**: crear un equipo dentro y fuera del período.
+**Independent Test**: con el período cerrado, crear un equipo con un usuario que no tiene ninguno y con otro que ya
+tiene uno.
 
 **Acceptance Scenarios**:
 
 1. **Given** el período de armado abierto, **When** creo un equipo y elijo el plantel, **Then** se guarda.
-2. **Given** el período cerrado, **When** intento crear un equipo, **Then** se rechaza y se me dice cuándo abre el
-   próximo, o que todavía no hay uno definido.
+2. **Given** el período cerrado y un equipo mío en esa liga, **When** intento crear otro, **Then** se rechaza y se me
+   dice cuándo abre el próximo, o que todavía no hay uno definido.
 3. **Given** un equipo creado dentro del período, **When** el período termina, **Then** lo puedo seguir cambiando
    hasta el comienzo de cada fecha.
 4. **Given** un equipo creado sin completar, **When** el período termina, **Then** participa con los jugadores que
    tenga y se puede completar entre fechas.
-5. **Given** una persona que se registra con el período cerrado, **When** ingresa, **Then** puede usar su cuenta y
-   recorrer la liga, y ve cuándo va a poder armar su equipo.
+5. **Given** el período cerrado y ningún equipo mío en esa liga, **When** creo el primero entre fechas, **Then** se
+   guarda, empieza en 0 y suma desde la fecha siguiente.
+6. **Given** una fecha en juego y ningún equipo mío, **When** intento crear el primero, **Then** se rechaza y se me
+   dice cuándo se van a abrir los cambios.
 
 ---
 
@@ -133,6 +137,7 @@ Quien administra Onceo define los períodos de armado en la configuración de ca
 - **Una fecha termina poco antes de que empiece la siguiente**: los cambios se abren igual, aunque sea por pocas
   horas.
 - **Un equipo sin titulares al comenzar la fecha**: suma 0 en esa fecha.
+- **Alguien borra su único equipo y crea otro entre fechas**: se permite, y el nuevo empieza en 0.
 - **Un jugador cambia de club durante la temporada**: suma por los partidos que juega, con cualquiera.
 - **Liga sin partidos futuros cargados**: no hay cierre que informar, y se dice así.
 - **Cambia el horario legal o el usuario está en otro país**: el cierre es el mismo instante para todos, y se
@@ -153,7 +158,9 @@ Quien administra Onceo define los períodos de armado en la configuración de ca
 
 **Armado y cambios**
 
-- **FR-004**: Crear un equipo MUST permitirse solo dentro de un período de armado.
+- **FR-004**: Crear un equipo MUST permitirse solo dentro de un período de armado. Como excepción, quien no tiene
+  ningún equipo en esa liga MUST poder crear el primero entre fechas, y MUST NOT recibir puntos de fechas ya
+  comenzadas.
 - **FR-005**: Cambiar el plantel o los titulares MUST permitirse dentro del período de armado y entre fechas, y
   MUST rechazarse mientras se juega una fecha.
 - **FR-006**: El control MUST hacerlo el servidor con su propia hora, sin depender de la pantalla ni de la hora del
@@ -208,8 +215,9 @@ Quien administra Onceo define los períodos de armado en la configuración de ca
 ## Assumptions
 
 - «Cambios» incluye los titulares y los jugadores del plantel, sin límite de cantidad.
-- Quien se registra con la liga empezada espera al próximo período de armado, como dice la constitución. Para
-  acortar esa espera se pueden configurar varios períodos, por ejemplo en los recesos.
+- La excepción para quien llega con la liga empezada depende de no tener equipo, no de la fecha de registro. Así
+  también alcanza a quien se registró a tiempo y no llegó a armarlo.
+- Una liga puede tener varios períodos de armado, por ejemplo en los recesos.
 - Los horarios salen de los partidos importados. Que el cierre sea correcto depende de importarlos a tiempo.
 - El juego sigue usando una sola liga a la vez, aunque la configuración es por liga.
 - Los puntos de la temporada de cada jugador se siguen mostrando como información para elegirlo.

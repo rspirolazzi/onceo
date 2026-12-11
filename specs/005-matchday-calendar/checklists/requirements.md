@@ -32,6 +32,5 @@
 ## Notes
 
 - FR-016 mantiene el total actual de los equipos existentes, porque no hay registro de sus onces anteriores.
-- La espera de quien se registra con la liga empezada sale de la regla de la constitución. Cambiarla exige una
-  enmienda.
+- La excepción de FR-004 para el primer equipo está en el principio VII de la constitución, desde la 1.4.0.
 - API-Football se nombra porque el calendario depende de los horarios que entrega.
