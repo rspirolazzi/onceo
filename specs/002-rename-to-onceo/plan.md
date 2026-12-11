@@ -98,7 +98,7 @@ el nombre anterior, se borran esas dos carpetas y la guía.
 
 ## Orden de implementación
 
-1. **Comprobar los tres supuestos** de [research.md](research.md#supuestos-por-comprobar) con datos de prueba.
+1. **Comprobar los tres supuestos** de [research.md](research.md#supuestos-comprobados) con datos de prueba.
 2. **US1**: proceso de traslado y sus tests, antes de renombrar nada.
 3. **US2**: todos los nombres en un solo commit, con el test de mensajería.
 4. **US3**: test del nombre anterior y documentación en los dos idiomas.

@@ -2,6 +2,8 @@
 
 # Levantar Onceo con Docker
 
+> **¿Ya tenías el proyecto instalado con su nombre anterior?** [Pasá los datos](migracion-nombre.md) antes de levantar esta versión.
+
 ## Requisitos
 
 - Docker Desktop encendido, con Compose v2.
@@ -53,7 +55,7 @@ Antes, los secretos estaban en `frontend/.env` y en los `config.yml`. Esos archi
 | `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` en `frontend/.env` | Iguales |
 | `api.rapidapi_key` en `microservices/fetch_rapidapi/config.yml` | `RAPIDAPI_KEY` |
 
-3. Reconstruí todo con `docker compose up -d --build`. Los usuarios, equipos y puntajes no se tocan.
+3. Si la instalación usa el nombre anterior del proyecto, [pasá los datos](migracion-nombre.md). Después reconstruí todo con `docker compose up -d --build`. Los usuarios, equipos y puntajes no se tocan.
 4. Comprobá que podés ingresar y ver tus equipos.
 5. Recién entonces, borrá `frontend/.env` y los `config.yml`.
 
@@ -163,6 +165,7 @@ Los logs del frontend incluyen tokens y datos del usuario. No los compartas sin 
 |---|---|
 | `error during connect` | Docker Desktop no está encendido |
 | `port is already allocated` | Otro programa usa el puerto; cerralo o cambiá el puerto izquierdo en `docker-compose.yml` |
+| Faltan tus usuarios y equipos después de actualizar | Los datos siguen en el volumen anterior: [cómo pasarlos](migracion-nombre.md#si-algo-no-sale-bien) |
 | Listas vacías | `docker compose logs seed`: la carga puede seguir en curso |
 | Un servicio figura como `Restarting` | `docker compose logs api` (o el que sea): si dice `Configuration error`, completá en `.env` los valores que nombra |
 | Error 500 en todas las llamadas | El gateway y la web tienen distinto `X_TOKEN`: ejecutá `docker compose up -d` después de cambiar `.env` |

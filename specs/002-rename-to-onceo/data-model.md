@@ -51,6 +51,7 @@ Un documento en `onceo.migrations`:
 | Origen | Destino | Acción | Código |
 |---|---|---|---|
 | En marcha o mal cerrado | Cualquiera | Se detiene y pide apagarlo | 1 |
+| Usado después de la copia temporal | Cualquiera | Se detiene y pide repetir | 1 |
 | Sin datos | Cualquiera | Informa que no hay nada que trasladar | 0 |
 | Con datos | Sin documentos ni marca | Traslada y comprueba | 0 |
 | Con datos | Marca `running` | Agrega lo que falta y comprueba | 0 |

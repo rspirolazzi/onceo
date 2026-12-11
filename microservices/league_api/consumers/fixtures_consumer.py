@@ -8,7 +8,7 @@ service = FixturesService()
 
 async def consume_fixtures():
     channel = await RabbitMQ.get_channel()
-    queue = await channel.declare_queue("fuchibol.fixtures", durable=True)
+    queue = await channel.declare_queue("onceo.fixtures", durable=True)
 
     async for message in queue:
         async with message.process():
@@ -22,8 +22,8 @@ async def consume_fixtures():
 
 async def consume_fixtures_players_statistics():
     channel = await RabbitMQ.get_channel()
-    queue = await channel.declare_queue("fuchibol.fixtures_players_statistics", durable=True)
-    await queue.bind(exchange="fuchibol.fixtures", routing_key="players_statistics")
+    queue = await channel.declare_queue("onceo.fixtures_players_statistics", durable=True)
+    await queue.bind(exchange="onceo.fixtures", routing_key="players_statistics")
 
     async for message in queue:
         async with message.process():

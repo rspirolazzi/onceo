@@ -8,7 +8,7 @@ service = PlayersService()
 
 async def consume_players():
     channel = await RabbitMQ.get_channel()
-    queue = await channel.declare_queue("fuchibol.players", durable=True)
+    queue = await channel.declare_queue("onceo.players", durable=True)
 
     async for message in queue:
         async with message.process():

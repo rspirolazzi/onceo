@@ -129,9 +129,12 @@ docker compose up -d --build
 
 Después abrí <http://localhost:3000>. La carga inicial de datos tarda alrededor de un minuto.
 
+Si ya lo tenías instalado con el nombre anterior del proyecto, [pasá tus datos](docs/es/migracion-nombre.md) antes de ejecutar ese comando.
+
 ## Documentación
 
 - [Marca: logo, colores, tipografía y tono](docs/es/marca.md)
 - [Levantar todo con Docker](docs/es/docker.md)
+- [Pasar los datos desde el nombre anterior](docs/es/migracion-nombre.md)
 - [Frontend](docs/es/frontend.md)
 - [Backend](docs/es/backend.md)

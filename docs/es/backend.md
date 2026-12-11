@@ -5,14 +5,14 @@
 Microservicios en **Python 3.13** con FastAPI, **MongoDB** como base de datos y **RabbitMQ** para la comunicación entre servicios.
 
 ```
-                  ┌─▶ league_api  :8001 ─▶ Mongo fuchibol
-Next.js ─▶ api ───┼─▶ my_team_api :8002 ─▶ Mongo my_fuchibol
-          :8000   └─▶ user_api    :8003 ─▶ Mongo users_fuchibol
+                  ┌─▶ league_api  :8001 ─▶ Mongo onceo
+Next.js ─▶ api ───┼─▶ my_team_api :8002 ─▶ Mongo my_onceo
+          :8000   └─▶ user_api    :8003 ─▶ Mongo users_onceo
 
 fetch_rapidapi ─▶ RabbitMQ ─┬─▶ league_api
                             ├─▶ my_team_api ◀── puntajes ──┐
                             └─▶ rules_api ─────────────────┘
-                                    └─▶ Mongo rules_fuchibol
+                                    └─▶ Mongo rules_onceo
 ```
 
 ## Servicios
@@ -34,7 +34,7 @@ Estructura habitual: `controller/` (rutas), `services/` (lógica y Mongo), `cons
 
 ### Registro en el gateway
 
-Al arrancar, cada API publica su nombre, código y dirección en `fuchibol.gateway`. El gateway guarda esos datos en la colección `gateway` y los usa para resolver `{servicio}`. Los códigos son `league`, `my-team` y `users`.
+Al arrancar, cada API publica su nombre, código y dirección en `onceo.gateway`. El gateway guarda esos datos en la colección `gateway` y los usa para resolver `{servicio}`. Los códigos son `league`, `my-team` y `users`.
 
 ## Endpoints
 
@@ -65,28 +65,28 @@ Todos los exchanges son de tipo `topic`.
 
 | Exchange | Routing key | Cola | Consumidor |
 |---|---|---|---|
-| `fuchibol.gateway` | (vacía) | `fuchibol.gateway` | `api` |
-| `fuchibol.teams` | `sync` | `fuchibol.teams` | `league_api` |
-| `fuchibol.players` | `sync` | `fuchibol.players` | `league_api` |
-| `fuchibol.players` | `sync` | `fuchibol.my-players` | `my_team_api` |
-| `fuchibol.fixtures` | `sync` | `fuchibol.fixtures` | `league_api` |
-| `fuchibol.fixtures` | `players_statistics` | `fuchibol.fixtures_players_statistics` | `league_api` |
-| `fuchibol.fixtures` | `players_statistics` | `fuchibol.rules.fixtures_players_statistics` | `rules_api` |
-| `fuchibol.rules` | `players_statistics` | `fuchibol.my_fixtures_rule_players_statistics` | `my_team_api` |
+| `onceo.gateway` | (vacía) | `onceo.gateway` | `api` |
+| `onceo.teams` | `sync` | `onceo.teams` | `league_api` |
+| `onceo.players` | `sync` | `onceo.players` | `league_api` |
+| `onceo.players` | `sync` | `onceo.my-players` | `my_team_api` |
+| `onceo.fixtures` | `sync` | `onceo.fixtures` | `league_api` |
+| `onceo.fixtures` | `players_statistics` | `onceo.fixtures_players_statistics` | `league_api` |
+| `onceo.fixtures` | `players_statistics` | `onceo.rules.fixtures_players_statistics` | `rules_api` |
+| `onceo.rules` | `players_statistics` | `onceo.my_fixtures_rule_players_statistics` | `my_team_api` |
 
-El código no crea los bindings de `fuchibol.teams`, `fuchibol.players` y `fuchibol.fixtures`. Están en `docker/rabbitmq/definitions.json`; con un RabbitMQ propio hay que importar ese archivo.
+El código no crea los bindings de `onceo.teams`, `onceo.players` y `onceo.fixtures`. Están en `docker/rabbitmq/definitions.json`; con un RabbitMQ propio hay que importar ese archivo.
 
 ## Bases de datos
 
-Las bases, colas y exchanges conservan el prefijo `fuchibol`, el nombre anterior del proyecto. Es solo interno.
+Si tu instalación todavía usa el nombre anterior del proyecto, [pasá los datos](migracion-nombre.md) antes de levantar esta versión.
 
 | Base | Colecciones principales |
 |---|---|
-| `fuchibol` | `teams`, `players`, `fixtures` (con `players_statistics`), `gateway` |
-| `my_fuchibol` | `teams` (de usuarios), `players`, `my-players` (planteles) |
-| `users_fuchibol` | `users` |
-| `rules_fuchibol` | `players_score_by_fixtures`, `players_by_score` (acumulado) |
-| `fetch_fuchibol` | Caché de `fetch_rapidapi` |
+| `onceo` | `teams`, `players`, `fixtures` (con `players_statistics`), `gateway` |
+| `my_onceo` | `teams` (de usuarios), `players`, `my-players` (planteles) |
+| `users_onceo` | `users` |
+| `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (acumulado) |
+| `fetch_onceo` | Caché de `fetch_rapidapi` |
 
 ## Cálculo de puntajes
 
@@ -177,13 +177,18 @@ Desde la carpeta de cada servicio que tiene `tests/`:
 .venv\Scripts\python -m unittest discover tests
 ```
 
-La configuración compartida se prueba desde la carpeta de cualquier servicio:
+La configuración, los nombres de colas y el nombre del proyecto se prueban desde la carpeta de cualquier servicio:
 
 ```powershell
 .venv\Scripts\python -m unittest discover -s ../tests
 ```
 
-Esta última falla si el código usa una variable que no está en `.env.example`, o si un `settings.yml` tiene una clave de secreto.
+Esta última falla si:
+
+- El código usa una variable que no está en `.env.example`.
+- Un `settings.yml` tiene una clave de secreto.
+- Un servicio usa una cola o un exchange que no está en `definitions.json`.
+- El nombre anterior del proyecto aparece donde no corresponde.
 
 ### Cargar datos
 

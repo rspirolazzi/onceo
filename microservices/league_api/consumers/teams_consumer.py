@@ -8,7 +8,7 @@ service = TeamsService()
 
 async def consume_teams():
     channel = await RabbitMQ.get_channel()
-    queue = await channel.declare_queue("fuchibol.teams", durable=True)
+    queue = await channel.declare_queue("onceo.teams", durable=True)
 
     async for message in queue:
         async with message.process():
