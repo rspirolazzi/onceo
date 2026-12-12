@@ -16,15 +16,17 @@ api:
   name: My Team
   code: my-team
 
-# The league in play and its calendar (spec 005). Times in the league's time zone.
-# Building periods cannot fall on matchdays: see docs/en/backend.md, "League calendar".
+# The first league in play, saved in my_onceo.leagues when it is empty (spec 006). After that the league is
+# changed with league_admin.py: see docs/en/backend.md, "League in play". Times in the league's time zone.
 game:
-  league: 1032
-  leagues:
-    1032:
-      season: 2023
-      timezone: America/Argentina/Buenos_Aires
-      match_minutes: 120
-      building_periods:
-        - { start: "2023-07-01 00:00", end: "2023-08-17 18:00" }
-        - { start: "2023-11-15 00:00", end: "2023-11-24 12:00" }
+  initial_league:
+    league_id: 1032
+    season: 2023
+    timezone: America/Argentina/Buenos_Aires
+    starts_at: "2023-08-17 19:30"
+    ends_at: "2023-12-16 23:00"
+    squad_lock_days: 0
+    starters_lock_hours: 0
+    match_minutes: 120
+    breaks:
+      - { start: "2023-11-15 00:00", end: "2023-11-24 12:00" }

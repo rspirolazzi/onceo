@@ -47,3 +47,19 @@ Copiar planteles con el formato de la 005 (con `lineups`) antes de arrancar `my_
 
 - **Backend:** `my_team_api`, `rules_api` y los compartidos.
 - **Frontend:** `npx vitest run`.
+
+## Resultados (2026-12-12)
+
+Instalación aparte `onceo-check-006` con los datos de ejemplo, días = 2 y horas = 2:
+
+| Escenarios | Resultado |
+|---|---|
+| 1–9: plantel, titulares, primer equipo tardío, receso y totales | 21 de 21 |
+| 10: recálculo de puntajes y reconstrucción del historial al arrancar | 27 documentos iguales, totales iguales |
+| 11–12: ligas inválidas | Salen con 2 y no cambian nada |
+| 13: mejor equipo de la Fecha 1 | Coincide con la pantalla |
+
+- El equipo tardío tiene historial solo de los partidos posteriores a su creación (10 de 17).
+- En la web, durante la Fecha 3, los dos avisos aparecen, los titulares y «Guardar plantel» están desactivados, y «Mis equipos» muestra el total.
+- El historial de equipos existentes se probó vaciándolo y reiniciando: se rearma igual. No se probó con una copia de planteles reales de la 005.
+- Tests: api 7, user_api 23, my_team_api 83, league_api 5, fetch_rapidapi 18, rules_api 16, rename_migration 15, compartidos 28 (1 salteado); frontend 91.

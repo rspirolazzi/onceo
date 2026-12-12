@@ -150,20 +150,27 @@ Borra los puntajes calculados (no los usuarios ni los equipos) y los genera de n
 
 ### Fecha simulada
 
-Los datos de ejemplo son de 2023 y todas sus fechas ya terminaron. Para probar el período de armado, el cierre de cambios y los puntos por fecha, fijá la hora del juego en el `.env` de la raíz, en hora argentina:
+Los datos de ejemplo son de 2023 y todas sus fechas ya terminaron. Para probar los cierres y los puntos por fecha, fijá la hora del juego en el `.env` de la raíz, en hora argentina:
 
 ```dotenv
 SIMULATED_NOW=2023-08-10 12:00
 ```
 
-Después ejecutá `docker compose up -d my_team_api`. La hora queda fija: para avanzar, cambiala y volvé a ejecutarlo. Algunos momentos útiles:
+Después ejecutá `docker compose up -d my_team_api`. La hora queda fija: para avanzar, cambiala y volvé a ejecutarlo. La liga de ejemplo cierra el plantel y los titulares justo al empezar. Para ver los avisos con anticipación, poné días y horas de cierre ([Liga en juego](backend.md#liga-en-juego)):
+
+```powershell
+docker compose exec my_team_api python league_admin.py set --league 1032 --season 2023 --squad-lock-days 2 --starters-lock-hours 2
+```
+
+Con esos valores, algunos momentos útiles:
 
 | `SIMULATED_NOW` | Qué pasa |
 |---|---|
-| `2023-08-10 12:00` | Período de armado: se crean equipos y se arman planteles |
-| `2023-09-02 20:00` | Se juega la Fecha 3: los cambios están cerrados |
+| `2023-08-10 12:00` | Antes de la liga: se crean equipos y se arman planteles |
+| `2023-08-16 12:00` | El plantel ya está cerrado; los titulares, abiertos |
+| `2023-09-02 20:00` | Se juega la Fecha 3: plantel y titulares cerrados |
 | `2023-09-06 12:00` | Entre fechas: se cambian titulares; solo crea equipo quien no tiene ninguno |
-| `2023-11-20 12:00` | Receso con período de armado |
+| `2023-11-20 12:00` | Receso: el plantel se puede cambiar |
 
 Solo funciona si `NEXTAUTH_URL` apunta a `localhost` o `127.0.0.1`: en otra dirección, `my_team_api` no arranca. Borrá la línea para volver a la hora real.
 

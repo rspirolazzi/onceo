@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from services.teams_service import TeamsService
 from controller.ownership import current_user, owned_team
 from services.calendar_service import CalendarService
+from services.league_service import naive
 
 router = APIRouter()
 service = TeamsService()
@@ -22,18 +23,23 @@ async def create_team(team: dict, request: Request):
     if not str(data.get("name", "")).strip():
         raise HTTPException(status_code=422, detail="El equipo necesita un nombre")
     user = current_user(request)
-    # Inside a building period, or the first team between matchdays (FR-004)
+    # With the squad open, or the first team between matchdays (spec 006, FR-008)
     calendar = await calendar_service.calendar()
     problem = calendar.create_problem(await calendar_service.has_teams(user))
     if problem:
         raise HTTPException(status_code=423, detail=problem)
-    await service.create_team({**data, "user_id": user, "league_id": calendar.league.id})
+    team = {**data, "user_id": user, "league_id": calendar.league.id if calendar.league else None}
+    if calendar.squad_closed():
+        # A team that arrives late chooses its squad until its first matchday (research R4)
+        team["squad_open_until"] = naive(calendar.late_squad_until())
+    await service.create_team(team)
     return {"message": "El equipo fue creado correctamente"}
 
 
 @router.get("/teams")
 async def list_teams(request: Request):
-    return await service.list_teams(current_user(request))
+    """The user's teams, each with its total: the sum of its history (spec 006, FR-018)."""
+    return await service.list_teams(current_user(request), await calendar_service.calendar())
 
 
 @router.delete("/teams", status_code=204)

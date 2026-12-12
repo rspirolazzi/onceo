@@ -58,10 +58,18 @@ class SquadService(Service):
         self.db = MongoDB.get_database()
         self.calendar = CalendarService()
 
-    async def ensure_open(self):
-        """Changes close while a matchday is played, also for requests that skip the screen."""
+    async def ensure_squad_open(self, team: dict):
+        """The squad stays fixed while the league is played (spec 006), also for requests that skip the screen."""
         calendar = await self.calendar.calendar()
-        problem = calendar.change_problem()
+        problem = calendar.squad_problem(team)
+        if problem:
+            raise SquadError(423, problem)
+        return calendar.now
+
+    async def ensure_starters_open(self):
+        """Starters close some hours before each matchday until it ends (spec 006)."""
+        calendar = await self.calendar.calendar()
+        problem = calendar.starters_problem()
         if problem:
             raise SquadError(423, problem)
         return calendar.now
@@ -91,7 +99,11 @@ class SquadService(Service):
     async def save(self, team: dict, body) -> dict:
         """Replaces the whole squad with one write. Starters that stay keep being starters."""
         ids = player_ids(body)
-        now = await self.ensure_open()
+        current = [place["player_id"] for place in team.get("squad") or []]
+        if sorted(ids) == sorted(current):
+            # Same players: nothing changes, even with everything closed (research R6)
+            return team
+        now = await self.ensure_squad_open(team)
         if len(ids) != len(set(ids)):
             raise SquadError(422, "Un jugador está repetido en el plantel")
         if len(ids) > MAX_SQUAD:
@@ -112,7 +124,7 @@ class SquadService(Service):
         return await self.db["teams"].find_one({"_id": ObjectId(team["_id"])})
 
     async def set_starter(self, team: dict, player_id: int, starter: bool) -> dict:
-        now = await self.ensure_open()
+        now = await self.ensure_starters_open()
         squad = [dict(place) for place in team.get("squad") or []]
         place = next((p for p in squad if p["player_id"] == player_id), None)
         if place is None:

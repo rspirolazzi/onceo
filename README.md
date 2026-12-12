@@ -27,7 +27,7 @@ Los datos incluidos son de la **Copa de la Liga Profesional 2023**: 28 equipos, 
 2. En el menú de tu foto, elegí **Mis equipos** y después **Crear equipo**. Ponele un nombre (letras sin tilde, números y espacios).
 3. Con el botón **Armar plantel**, elegí tus jugadores: hasta 3 arqueros, 4 defensores, 4 mediocampistas y 4 delanteros. Presioná **Guardar plantel**.
 4. Con el botón **Titulares y puntos**, elegí los 11 titulares: hasta 1 arquero, 4 defensores, 4 mediocampistas y 4 delanteros. Los vas a ver ubicados en la cancha.
-5. En esa misma pantalla ves si podés hacer cambios y hasta cuándo, los puntos de la temporada de cada jugador y los puntos de tu equipo en cada fecha.
+5. En esa misma pantalla ves hasta cuándo podés cambiar el plantel y los titulares, los puntos de la temporada de cada jugador y los puntos de tu equipo en cada fecha. En **Mis equipos** ves el total de cada equipo.
 
 Los puntos de la temporada de cada jugador sirven para elegirlo: tu equipo suma solo lo que hacen tus titulares desde que los elegís, fecha por fecha.
 
@@ -38,10 +38,10 @@ Estas son las reglas que el sistema aplica hoy.
 ### Calendario
 
 - **Fecha** es una ronda de partidos de la liga. Empieza con su primer partido y termina con el último.
-- Los equipos se crean en el **período de armado** de la liga, que cae en días sin partidos.
-- Si todavía no tenés ningún equipo y la liga ya empezó, podés crear el primero **entre fechas**. Suma desde la fecha siguiente, sin los puntos de las anteriores.
-- El plantel y los titulares se cambian hasta que empieza cada fecha. **Mientras se juega una fecha, los cambios están cerrados**: se abren de nuevo cuando termina. La pantalla de tu equipo dice qué fecha sigue y hasta cuándo podés cambiar, en hora argentina.
-- Un partido postergado no mantiene cerrados los cambios: suma en su fecha, con los titulares que había cuando esa fecha empezó. Un partido adelantado suma con los titulares que había cuando empezó ese partido.
+- **El plantel queda fijo mientras se juega la liga.** Desde unos días antes del inicio hasta el final no podés agregar ni quitar jugadores, salvo en los **recesos** de la liga. Los días y los recesos los define quien administra Onceo.
+- Los equipos se crean cuando el plantel está abierto. Si todavía no tenés ningún equipo y la liga ya empezó, podés crear el primero **entre fechas** y elegir su plantel. Suma desde la fecha siguiente, sin los puntos de las anteriores, y después su plantel queda fijo.
+- **Los titulares se cambian hasta unas horas antes de cada fecha.** Desde ese momento y mientras se juega, están cerrados; se abren cuando termina la fecha. La pantalla de tu equipo dice hasta cuándo podés cambiar el plantel y los titulares, en hora argentina.
+- Un partido postergado no mantiene cerrados los titulares: suma en su fecha, con los titulares de esa fecha. Un partido adelantado suma con los titulares que había cuando empezó ese partido.
 - Cambiar el nombre de un equipo o borrarlo se puede siempre.
 
 ### Equipo y plantel
@@ -63,9 +63,9 @@ Estas son las reglas que el sistema aplica hoy.
 ### Titulares
 
 - Con esos máximos podés armar, por ejemplo, un 4-4-2, un 4-3-3 o un 3-4-3.
-- **Cada fecha suma solo a quienes eran titulares cuando empezó.** Los puntos de los suplentes se ven, pero no cuentan.
-- Un cambio cuenta desde la fecha siguiente: nunca cambia los puntos de una fecha que ya empezó.
-- El total del equipo es la suma de sus fechas.
+- **Cada fecha suma solo a quienes eran titulares cuando se cerraron los titulares.** Los puntos de los suplentes se ven, pero no cuentan.
+- Un cambio cuenta desde la fecha siguiente: nunca cambia los puntos de una fecha ya cerrada.
+- Onceo guarda lo que sumó tu equipo en cada partido. El total del equipo es la suma de ese historial.
 - Entre fechas podés cambiar titulares sin límite.
 - **Vos respondés por tus titulares.** Onceo no informa lesiones, suspensiones ni convocatorias: revisá quién juega antes de cada fecha.
 
