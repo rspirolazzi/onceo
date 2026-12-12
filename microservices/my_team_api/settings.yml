@@ -15,3 +15,16 @@ api:
   port: 8002
   name: My Team
   code: my-team
+
+# The league in play and its calendar (spec 005). Times in the league's time zone.
+# Building periods cannot fall on matchdays: see docs/en/backend.md, "League calendar".
+game:
+  league: 1032
+  leagues:
+    1032:
+      season: 2023
+      timezone: America/Argentina/Buenos_Aires
+      match_minutes: 120
+      building_periods:
+        - { start: "2023-07-01 00:00", end: "2023-08-17 18:00" }
+        - { start: "2023-11-15 00:00", end: "2023-11-24 12:00" }

@@ -140,13 +140,32 @@ Los puertos se publican solo en `127.0.0.1`: no son accesibles desde otras compu
 
 Volver a ejecutar `docker compose up -d` agrega solo lo que falte, sin duplicar puntajes ni tocar usuarios o equipos. Si están completos, o si importaste datos reales, no carga nada.
 
-Los puntos son de cada jugador: un equipo creado después ve los que sus jugadores ya tienen. Para calcular todo de nuevo, por ejemplo después de cambiar una regla:
+Para calcular todo de nuevo, por ejemplo después de cambiar una regla:
 
 ```powershell
 docker compose run --rm seed python seed_dummy.py --recalcular
 ```
 
 Borra los puntajes calculados (no los usuarios ni los equipos) y los genera de nuevo. Tarda unos 40 segundos. No ejecutes dos a la vez: los puntajes se sumarían dobles. Si pasa, volvé a ejecutarlo una vez.
+
+### Fecha simulada
+
+Los datos de ejemplo son de 2023 y todas sus fechas ya terminaron. Para probar el período de armado, el cierre de cambios y los puntos por fecha, fijá la hora del juego en el `.env` de la raíz, en hora argentina:
+
+```dotenv
+SIMULATED_NOW=2023-08-10 12:00
+```
+
+Después ejecutá `docker compose up -d my_team_api`. La hora queda fija: para avanzar, cambiala y volvé a ejecutarlo. Algunos momentos útiles:
+
+| `SIMULATED_NOW` | Qué pasa |
+|---|---|
+| `2023-08-10 12:00` | Período de armado: se crean equipos y se arman planteles |
+| `2023-09-02 20:00` | Se juega la Fecha 3: los cambios están cerrados |
+| `2023-09-06 12:00` | Entre fechas: se cambian titulares; solo crea equipo quien no tiene ninguno |
+| `2023-11-20 12:00` | Receso con período de armado |
+
+Solo funciona si `NEXTAUTH_URL` apunta a `localhost` o `127.0.0.1`: en otra dirección, `my_team_api` no arranca. Borrá la línea para volver a la hora real.
 
 ## Logs
 

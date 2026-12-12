@@ -19,6 +19,7 @@ from fastapi.testclient import TestClient
 from mongomock_motor import AsyncMongoMockClient
 
 import main
+from support import use_database
 from contextlib import asynccontextmanager
 from controller import my_players, ownership, teams
 
@@ -47,9 +48,7 @@ class OwnershipTest(unittest.TestCase):
         cls.client.__enter__()
         cls.db = AsyncMongoMockClient()["my_onceo"]
         # Other test modules may have imported the services with the real database first
-        for service in (teams.service, ownership.teams_service):
-            service.db, service.collection = cls.db, cls.db["teams"]
-        my_players.service.db = cls.db
+        use_database(cls.db)
 
     @classmethod
     def tearDownClass(cls):

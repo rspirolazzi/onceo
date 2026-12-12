@@ -59,7 +59,8 @@ class CumulativeScoreTest(unittest.IsolatedAsyncioTestCase):
         await self.save(1, 5)
         await self.save(2, 1)
         first, second = self.sent
-        self.assertEqual(set(second), {"player_id", "current_score", "games_played", "current_fixture_id", "updated_at"})
+        self.assertEqual(set(second), {"player_id", "current_score", "games_played", "current_fixture_id", "updated_at", "fixtures"})
+        self.assertEqual(second["fixtures"], [{"fixture_id": 1, "score": 5}, {"fixture_id": 2, "score": 1}])
         self.assertEqual((second["player_id"], second["current_score"], second["games_played"]), (7, 6, 2))
         self.assertLessEqual(datetime.fromisoformat(first["updated_at"]), datetime.fromisoformat(second["updated_at"]))
         self.assertTrue(second["updated_at"].endswith("+00:00"))
@@ -73,6 +74,18 @@ class CumulativeScoreTest(unittest.IsolatedAsyncioTestCase):
         await self.service.refresh_old_totals()
         messages = [m async for m in self.service.all_scores()]
         self.assertEqual([(m["player_id"], m["current_score"], m["games_played"]) for m in messages], [(3, 8, 2)])
+
+    async def test_totals_without_points_by_match_are_completed(self):
+        await self.service.collection.insert_many([
+            {"player_id": 4, "fixture_id": 1, "score": 2}, {"player_id": 4, "fixture_id": 3, "score": 6},
+        ])
+        # Saved by spec 004, without points by match
+        await self.service.db["players_by_score"].insert_one(
+            {"player_id": 4, "current_score": 8, "games_played": 2, "updated_at": datetime(2026, 1, 1)})
+        await self.service.refresh_old_totals()
+        message = [m async for m in self.service.all_scores()][0]
+        self.assertEqual(message["fixtures"], [{"fixture_id": 1, "score": 2}, {"fixture_id": 3, "score": 6}])
+        self.assertGreater(datetime.fromisoformat(message["updated_at"]).replace(tzinfo=None), datetime(2026, 1, 1))
 
 
 if __name__ == "__main__":

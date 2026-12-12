@@ -97,6 +97,10 @@ class SampleData:
     def has_fixtures(self):
         return self.has_all(self.league["fixtures"], "fixture.id", self.fixture_ids)
 
+    def has_my_team_fixtures(self):
+        """my_team_api keeps the calendar (spec 005)."""
+        return self.has_all(self.my_team["fixtures"], "fixture.id", self.fixture_ids)
+
     def count_statistics(self):
         return self.league["fixtures"].count_documents(
             {"fixture.id": {"$in": list(self.statistics_ids)}, "players_statistics": {"$exists": True}}
@@ -178,12 +182,13 @@ def main():
         wait_for("los jugadores", "league_api", data.has_league_players)
         wait_for("los jugadores", "my_team_api", data.has_my_team_players)
 
-    if not data.has_fixtures():
+    if not (data.has_fixtures() and data.has_my_team_fixtures()):
         complete = False
         publish_fixtures_to_rabbitmq(data.fixtures)
         print(f"{len(data.fixtures)} partidos publicados.")
         # league_api saves the statistics inside the match: it has to exist first
         wait_for("los partidos", "league_api", data.has_fixtures)
+        wait_for("los partidos", "my_team_api", data.has_my_team_fixtures)
 
     if not data.has_scores():
         complete = False
