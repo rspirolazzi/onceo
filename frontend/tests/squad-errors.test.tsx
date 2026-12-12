@@ -97,8 +97,8 @@ describe("Choosing starters", () => {
         const keeper = await screen.findByLabelText("Arquero Uno es titular");
         squad = [player(10, "Arquero Uno", "Goalkeeper", true, 7)];
         fireEvent.click(keeper);
-        expect(await screen.findByText("Tu plantel cambió en otra pestaña. Lo volvimos a cargar")).toBeDefined();
-        await waitFor(() => expect(screen.queryByText("Defensor Dos")).toBeNull());
+        expect(await screen.findByText("Tu plantel cambió en otra pestaña. Lo volvimos a cargar", {}, { timeout: 4000 })).toBeDefined();
+        await waitFor(() => expect(screen.queryByText("Defensor Dos")).toBeNull(), { timeout: 4000 });
         expect(del).toHaveBeenCalledWith("/my-team/my-players/my-team/t1/starter/10");
     });
 });

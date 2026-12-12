@@ -64,5 +64,6 @@ This setup is for local development. Production needs:
 
 ## 7. Before opening
 
-- The same player cannot be in two Onceo teams at once, even for different users. With the public in, that blocks playing: it is fixed in [spec 004](../../specs/004-shared-players/spec.md), released together with [005](../../specs/005-matchday-calendar/spec.md).
+- Set the building periods of the current season: [League calendar](backend.md#league-calendar). Without that season's matches there are no matchdays and nothing closes.
+- `SIMULATED_NOW` does not belong in a public installation: with a public `NEXTAUTH_URL`, `my_team_api` does not start if it is set.
 - Run the scenarios in [quickstart.md](../../specs/003-public-release/quickstart.md) on a separate installation.

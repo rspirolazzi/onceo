@@ -75,9 +75,10 @@ class MyFixturesService(Service):
         try:
             totals = await self.collection.aggregate([
                 {"$match": {"player_id": player_id}},
-                {"$group": {"_id": None, "total": {"$sum": "$score"}, "games": {"$sum": 1}}},
+                {"$group": {"_id": None, "total": {"$sum": "$score"}, "games": {"$sum": 1},
+                            "fixtures": {"$push": {"fixture_id": "$fixture_id", "score": "$score"}}}},
             ]).to_list(None)
-            total = totals[0] if totals else {"total": 0, "games": 0}
+            total = totals[0] if totals else {"total": 0, "games": 0, "fixtures": []}
             updated = await self.db["players_by_score"].find_one_and_update(
                 {"player_id": player_id},
                 {"$set": {
@@ -86,6 +87,7 @@ class MyFixturesService(Service):
                     "current_score": total["total"],
                     "current_scores": current_scores,
                     "games_played": total["games"],
+                    "fixtures": by_match(total["fixtures"]),
                     "updated_at": datetime.now(timezone.utc).replace(tzinfo=None),
                 }},
                 upsert=True,
@@ -97,16 +99,20 @@ class MyFixturesService(Service):
             return None
 
     async def refresh_old_totals(self):
-        """Totals saved before spec 004 were added up one by one: they are calculated again."""
-        old = {p["player_id"] async for p in self.db["players_by_score"].find({"updated_at": {"$exists": False}}, {"player_id": 1})}
+        """Totals saved before spec 004 were added up one by one, and before spec 005 had no points by
+        match: they are calculated again."""
+        old = {p["player_id"] async for p in self.db["players_by_score"].find(
+            {"$or": [{"updated_at": {"$exists": False}}, {"fixtures": {"$exists": False}}]}, {"player_id": 1})}
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         async for total in self.collection.aggregate([
             {"$match": {"player_id": {"$in": list(old)}}},
-            {"$group": {"_id": "$player_id", "total": {"$sum": "$score"}, "games": {"$sum": 1}}},
+            {"$group": {"_id": "$player_id", "total": {"$sum": "$score"}, "games": {"$sum": 1},
+                        "fixtures": {"$push": {"fixture_id": "$fixture_id", "score": "$score"}}}},
         ]):
             await self.db["players_by_score"].update_one(
                 {"player_id": total["_id"]},
-                {"$set": {"current_score": total["total"], "games_played": total["games"], "updated_at": now}},
+                {"$set": {"current_score": total["total"], "games_played": total["games"],
+                          "fixtures": by_match(total["fixtures"]), "updated_at": now}},
             )
         return len(old)
 
@@ -116,6 +122,10 @@ class MyFixturesService(Service):
             yield score_message(player)
 
 
+def by_match(fixtures: list) -> list:
+    return sorted(({"fixture_id": f["fixture_id"], "score": f["score"]} for f in fixtures), key=lambda f: f["fixture_id"])
+
+
 def score_message(player: dict) -> dict:
     """What my_team_api receives: the total and when it was calculated."""
     return {
@@ -123,5 +133,7 @@ def score_message(player: dict) -> dict:
         "current_score": player.get("current_score", 0),
         "games_played": player.get("games_played", 0),
         "current_fixture_id": player.get("current_fixture_id"),
+        # Points in each match, for the points by matchday (spec 005)
+        "fixtures": player.get("fixtures", []),
         "updated_at": player["updated_at"].replace(tzinfo=timezone.utc).isoformat(),
     }

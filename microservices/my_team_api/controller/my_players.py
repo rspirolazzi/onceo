@@ -1,10 +1,12 @@
 from fastapi import APIRouter, Body, HTTPException, Request
 
 from controller.ownership import owned_team
+from services.matchday_service import MatchdayService
 from services.squad_service import SquadError, SquadService
 
 router = APIRouter()
 service = SquadService()
+matchday_service = MatchdayService()
 
 
 async def answer(action):
@@ -37,3 +39,12 @@ async def add_starter(my_team_id: str, player_id: int, request: Request):
 async def remove_starter(my_team_id: str, player_id: int, request: Request):
     team = await owned_team(my_team_id, request)
     return await answer(service.set_starter(team, player_id, False))
+
+
+@router.get("/my-players/my-team/{my_team_id}/matchdays")
+async def get_matchdays(my_team_id: str, request: Request):
+    """Points of each matchday already started, with the starters of that moment (spec 005)."""
+    from bson import ObjectId
+    await owned_team(my_team_id, request)
+    team = await service.db["teams"].find_one({"_id": ObjectId(my_team_id)})
+    return await matchday_service.points(team, await service.calendar.calendar())

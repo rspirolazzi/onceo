@@ -47,11 +47,13 @@ Paths are relative to `http://localhost:8000/api/v1` and all of them require `X-
 | `GET /league/players/{id}` | No | Player with statistics |
 | `GET /league/fixtures/{season}` | No | Matches of a season |
 | `GET /my-team/players?position=` | No | Selectable players: `Goalkeeper`, `Defender`, `Midfielder`, `Attacker` |
-| `GET`, `POST /my-team/teams` | Account with acceptance | List and create own teams |
+| `GET`, `POST /my-team/teams` | Account with acceptance | List and create own teams. Creating outside the building period: 423, except the first one between matchdays |
 | `DELETE /my-team/teams` | Account with acceptance | Delete every own team and its squad |
 | `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Account with acceptance | View, rename and delete an own team |
-| `GET`, `PUT /my-team/my-players/my-team/{id}` | Account with acceptance | View and replace an own team's squad. `PUT` takes a list of player ids (or of players, of which only `id` is used). 422 with the reason if a rule is broken |
+| `GET`, `PUT /my-team/my-players/my-team/{id}` | Account with acceptance | View and replace an own team's squad. `PUT` takes a list of player ids (or of players, of which only `id` is used). 422 with the reason if a rule is broken; 423 while a matchday is played |
 | `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Account with acceptance | Set or remove a starter, by the player's numeric `id`. 422 over the limits, 409 if the squad changed meanwhile |
+| `GET /my-team/my-players/my-team/{id}/matchdays` | Account with acceptance | Points of each matchday already started, with that moment's lineup, and the total |
+| `GET /my-team/calendar` | Account with acceptance | Whether changes are open, until when, and whether the account can create a team |
 | `GET /users/legal` | No | Current version of the terms |
 | `GET /users/me` | Sign-in | Own account; 404 if it does not exist yet |
 | `POST /users/me` | Sign-in | Create the account, or complete an older one: `{name, age, accepted_version}` |
@@ -123,6 +125,38 @@ The rules must match the **Reglas** page (`frontend/src/app/rules/page.tsx`). If
 ```powershell
 python -m unittest discover tests
 ```
+
+## League calendar
+
+`my_team_api` closes changes while a matchday is played and calculates each team's points by matchday (spec 005).
+
+- **Matches:** it keeps a copy of each match (round, time and status) in `my_onceo.fixtures`. They arrive through the `onceo.my-fixtures` queue. The sample data load publishes them if they are missing. If you imported real matches before this version, process them again from the `fetch_rapidapi` menu.
+- **Matchdays:** grouped by `league.round`. A matchday starts with its first match and ends with its last plus `match_minutes`. A postponed match (after the middle of the next matchday) or one played early (before the middle of the previous one) neither opens nor closes changes.
+- **Lineups:** each change of squad or starters saves an entry in `teams.lineups`, with the server's time. Each match counts with the lineup in place when its matchday started, or when the match started if it was played early.
+- **Points:** `rules_api` sends each player's points in each match; `my_team_api` stores them in `player_scores.by_fixture`.
+
+### Setting the building periods
+
+They go in `microservices/my_team_api/settings.yml`, with times in the league's time zone:
+
+```yaml
+game:
+  league: 1032            # the league in play
+  leagues:
+    1032:
+      season: 2023
+      timezone: America/Argentina/Buenos_Aires
+      match_minutes: 120  # length of a match, to know when the matchday ends
+      building_periods:
+        - { start: "2023-07-01 00:00", end: "2023-08-17 18:00" }
+        - { start: "2023-11-15 00:00", end: "2023-11-24 12:00" }
+```
+
+1. Look at the season's match times in `GET /league/fixtures/{season}`.
+2. Pick days without matches: before the first matchday, or during a break.
+3. Restart `my_team_api` and open `GET /my-team/calendar` with an account.
+
+If a period ends before it starts, overlaps another one, or the time zone does not exist, `my_team_api` does not start and `docker compose logs my_team_api` says why. If a period falls on a matchday, it is dropped: the log and `warnings` in `GET /my-team/calendar` say which one.
 
 ## Running it
 

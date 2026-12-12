@@ -11,7 +11,8 @@ from fastapi.testclient import TestClient
 from mongomock_motor import AsyncMongoMockClient
 
 from test_ownership import ANA, BRUNO, bearer, main  # noqa: F401  (main has no RabbitMQ there)
-from controller import my_players, ownership, teams
+from controller import my_players
+from support import use_database
 from services.squad_service import SquadError
 
 POSITIONS = ["Goalkeeper"] * 4 + ["Defender"] * 5 + ["Midfielder"] * 5 + ["Attacker"] * 5
@@ -25,9 +26,7 @@ class SquadTest(unittest.TestCase):
         cls.client = TestClient(main.app)
         cls.client.__enter__()
         cls.db = AsyncMongoMockClient()["my_onceo"]
-        for service in (teams.service, ownership.teams_service):
-            service.db, service.collection = cls.db, cls.db["teams"]
-        my_players.service.db = cls.db
+        use_database(cls.db)
 
     @classmethod
     def tearDownClass(cls):

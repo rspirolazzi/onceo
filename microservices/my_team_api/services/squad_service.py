@@ -7,6 +7,7 @@ from bson import ObjectId
 
 from mongo import MongoDB
 from .base_service import Service
+from .calendar_service import CalendarService
 
 MAX_SQUAD = 15
 MAX_STARTERS = 11
@@ -46,9 +47,24 @@ def player_ids(body) -> list[int]:
     return ids
 
 
+def lineup(squad: list, at) -> dict:
+    """The team at a moment: its starters and squad (spec 005, research R3)."""
+    return {"at": at.replace(tzinfo=None), "starters": [p["player_id"] for p in squad if p.get("starter")],
+            "squad": [p["player_id"] for p in squad]}
+
+
 class SquadService(Service):
     def __init__(self):
         self.db = MongoDB.get_database()
+        self.calendar = CalendarService()
+
+    async def ensure_open(self):
+        """Changes close while a matchday is played, also for requests that skip the screen."""
+        calendar = await self.calendar.calendar()
+        problem = calendar.change_problem()
+        if problem:
+            raise SquadError(423, problem)
+        return calendar.now
 
     async def players_by_id(self, ids):
         return {player["id"]: player async for player in self.db["players"].find({"id": {"$in": list(ids)}})}
@@ -75,6 +91,7 @@ class SquadService(Service):
     async def save(self, team: dict, body) -> dict:
         """Replaces the whole squad with one write. Starters that stay keep being starters."""
         ids = player_ids(body)
+        now = await self.ensure_open()
         if len(ids) != len(set(ids)):
             raise SquadError(422, "Un jugador está repetido en el plantel")
         if len(ids) > MAX_SQUAD:
@@ -89,11 +106,13 @@ class SquadService(Service):
         starters = {place["player_id"] for place in team.get("squad") or [] if place.get("starter")}
         squad = [{"player_id": i, "starter": i in starters} for i in ids]
         await self.db["teams"].update_one(
-            {"_id": ObjectId(team["_id"])}, {"$set": {"squad": squad}, "$inc": {"squad_version": 1}}
+            {"_id": ObjectId(team["_id"])},
+            {"$set": {"squad": squad}, "$inc": {"squad_version": 1}, "$push": {"lineups": lineup(squad, now)}},
         )
         return await self.db["teams"].find_one({"_id": ObjectId(team["_id"])})
 
     async def set_starter(self, team: dict, player_id: int, starter: bool) -> dict:
+        now = await self.ensure_open()
         squad = [dict(place) for place in team.get("squad") or []]
         place = next((p for p in squad if p["player_id"] == player_id), None)
         if place is None:
@@ -113,7 +132,8 @@ class SquadService(Service):
         # Only if nobody changed the squad meanwhile (research R5)
         version = {"squad_version": team["squad_version"]} if "squad_version" in team else {"squad_version": {"$exists": False}}
         result = await self.db["teams"].update_one(
-            {"_id": ObjectId(team["_id"]), **version}, {"$set": {"squad": squad}, "$inc": {"squad_version": 1}}
+            {"_id": ObjectId(team["_id"]), **version},
+            {"$set": {"squad": squad}, "$inc": {"squad_version": 1}, "$push": {"lineups": lineup(squad, now)}},
         )
         if not result.matched_count:
             raise SquadError(409, "Tu plantel cambió en otra pestaña. Lo volvimos a cargar")

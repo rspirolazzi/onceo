@@ -32,6 +32,9 @@ class PlayerScoresService:
             "current_fixture_id": message.get("current_fixture_id"),
             "updated_at": updated_at,
         }
+        if isinstance(message.get("fixtures"), list):
+            # Points in each match, for the points by matchday (spec 005)
+            values["by_fixture"] = {str(int(f["fixture_id"])): f.get("score", 0) for f in message["fixtures"]}
         collection = self.db["player_scores"]
         try:
             result = await collection.update_one(

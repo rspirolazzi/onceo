@@ -41,3 +41,17 @@ async def migrate_squads(db) -> int:
     await db["my-players"].drop()
     logger.info("Moved %s squads into their teams", moved)
     return moved
+
+
+async def add_first_lineups(db) -> int:
+    """Teams from before spec 005 count every matchday already played with their current starters (R10)."""
+    added = 0
+    async for team in db["teams"].find({"lineups": {"$exists": False}, "squad": {"$exists": True}}, {"squad": 1}):
+        squad = team.get("squad") or []
+        first = {"at": OLD, "starters": [p["player_id"] for p in squad if p.get("starter")],
+                 "squad": [p["player_id"] for p in squad]}
+        result = await db["teams"].update_one({"_id": team["_id"], "lineups": {"$exists": False}}, {"$set": {"lineups": [first]}})
+        added += result.modified_count
+    if added:
+        logger.info("Added the first lineup of %s teams", added)
+    return added
