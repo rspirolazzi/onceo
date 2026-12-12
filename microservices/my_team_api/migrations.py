@@ -15,6 +15,7 @@ async def migrate_squads(db) -> int:
     if "my-players" not in await db.list_collection_names():
         return 0
     places: dict[str, list] = {}
+    scores: dict[int, dict] = {}
     async for row in db["my-players"].find({}, {"id": 1, "my_team_id": 1, "starter": 1, "current_score": 1,
                                                  "games_played": 1, "current_fixture_id": 1}):
         if not isinstance(row.get("id"), int) or not ObjectId.is_valid(str(row.get("my_team_id", ""))):
@@ -22,14 +23,14 @@ async def migrate_squads(db) -> int:
         team_places = places.setdefault(row["my_team_id"], [])
         if all(place["player_id"] != row["id"] for place in team_places):
             team_places.append({"player_id": row["id"], "starter": bool(row.get("starter"))})
-        if "current_score" in row:
-            await db["player_scores"].update_one(
-                {"_id": row["id"]},
-                {"$max": {"games_played": row.get("games_played", 0)},
-                 "$setOnInsert": {"current_score": row["current_score"],
-                                  "current_fixture_id": row.get("current_fixture_id"), "updated_at": OLD}},
-                upsert=True,
-            )
+        # The copy with the most matches is the most recent one
+        if "current_score" in row and row.get("games_played", 0) >= scores.get(row["id"], {}).get("games_played", -1):
+            scores[row["id"]] = {"current_score": row["current_score"], "games_played": row.get("games_played", 0),
+                                 "current_fixture_id": row.get("current_fixture_id"), "updated_at": OLD}
+
+    for player_id, score in scores.items():
+        # A score calculated by rules_api is never replaced
+        await db["player_scores"].update_one({"_id": player_id}, {"$setOnInsert": score}, upsert=True)
 
     moved = 0
     for team_id, squad in places.items():

@@ -13,7 +13,7 @@ Everything lives in the `users_onceo` database of the project's MongoDB. It is n
 | `users` | Name, age, email, Google sign-in provider and identifier, accepted versions of the terms with their date | The `/auth/registro` form is sent. Signing in with Google saves nothing by itself |
 | `photos` | The photo the person uploaded, as WebP of 512 px at most, without metadata | Only if they upload one from their profile |
 
-Teams are in `my_onceo.teams` and `my_onceo.my-players`, with the account `_id` in `user_id`. They hold no personal data.
+Teams, with their squads, are in `my_onceo.teams`, with the account `_id` in `user_id`. They hold no personal data.
 
 Google's photo, passwords and payment data are not stored. On startup, `user_api` removes `image` and `password` from accounts created by earlier versions.
 
@@ -42,8 +42,6 @@ docker compose exec mongo mongosh --quiet --eval '
 const email = ''person@example.com'';
 const user = db.getSiblingDB(''users_onceo'').users.findOne({email});
 if (!user) { print(''No account with that email''); quit(); }
-const teams = db.getSiblingDB(''my_onceo'').teams.find({user_id: user._id}).toArray().map(t => t._id.toString());
-print(''squads'', db.getSiblingDB(''my_onceo'')[''my-players''].deleteMany({my_team_id: {$in: teams}}).deletedCount);
 print(''teams'', db.getSiblingDB(''my_onceo'').teams.deleteMany({user_id: user._id}).deletedCount);
 print(''photo'', db.getSiblingDB(''users_onceo'').photos.deleteOne({_id: user._id}).deletedCount);
 print(''account'', db.getSiblingDB(''users_onceo'').users.deleteOne({_id: user._id}).deletedCount);'

@@ -13,7 +13,7 @@ Todo queda en la base `users_onceo` del MongoDB del proyecto. No se manda a ning
 | `users` | Nombre, edad, email, proveedor e identificador del ingreso con Google, versiones aceptadas de los términos con su fecha | Al enviar el formulario de `/auth/registro`. Entrar con Google no guarda nada por sí solo |
 | `photos` | La foto que subió la persona, en WebP de 512 px como máximo y sin metadatos | Solo si la sube desde su perfil |
 
-Los equipos están en `my_onceo.teams` y `my_onceo.my-players`, con el `_id` de la cuenta en `user_id`. No tienen datos personales.
+Los equipos, con su plantel, están en `my_onceo.teams`, con el `_id` de la cuenta en `user_id`. No tienen datos personales.
 
 No se guardan la foto de Google, contraseñas ni datos de pago. Al arrancar, `user_api` borra `image` y `password` de las cuentas creadas por versiones anteriores.
 
@@ -42,8 +42,6 @@ docker compose exec mongo mongosh --quiet --eval '
 const email = ''persona@example.com'';
 const user = db.getSiblingDB(''users_onceo'').users.findOne({email});
 if (!user) { print(''No hay una cuenta con ese email''); quit(); }
-const teams = db.getSiblingDB(''my_onceo'').teams.find({user_id: user._id}).toArray().map(t => t._id.toString());
-print(''planteles'', db.getSiblingDB(''my_onceo'')[''my-players''].deleteMany({my_team_id: {$in: teams}}).deletedCount);
 print(''equipos'', db.getSiblingDB(''my_onceo'').teams.deleteMany({user_id: user._id}).deletedCount);
 print(''foto'', db.getSiblingDB(''users_onceo'').photos.deleteOne({_id: user._id}).deletedCount);
 print(''cuenta'', db.getSiblingDB(''users_onceo'').users.deleteOne({_id: user._id}).deletedCount);'

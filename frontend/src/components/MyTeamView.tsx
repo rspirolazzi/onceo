@@ -6,6 +6,7 @@ import { apiFrontend } from "@/lib/frontend";
 import { MyTeam } from "../../models/MyTeams";
 import MyTeamPlayerSelect from "./MyTeamPlayerSelect";
 import { Player } from "@/models/players";
+import { serverMessage } from "@/lib/errors";
 
 type MyTeamViewProps = {
     teamId: string;
@@ -16,6 +17,7 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
     const [players, setPlayers] = useState<Player[]>([]);
     const [loading, setLoading] = useState(true);
     const [resultado, setResultado] = useState<"guardado" | "error" | null>(null);
+    const [error, setError] = useState("");
 
     useEffect(() => {
         async function fetchTeam() {
@@ -33,11 +35,12 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
 
     const handleSave = async () => {
         try {
-            const { data } = await apiFrontend.put(`/my-team/my-players/my-team/${teamId}`, players);
-            // El gateway responde 200 con { detail } cuando hay un error
-            setResultado((data as any)?.detail ? "error" : "guardado");
+            // Only the ids: the server knows each player's position and points
+            await apiFrontend.put(`/my-team/my-players/my-team/${teamId}`, players.map((player) => player.id));
+            setResultado("guardado");
         } catch (error) {
-            console.error("Error saving team");
+            // The squad on screen stays as it is, so it can be fixed and saved again
+            setError(serverMessage(error, "No pudimos guardar el plantel. Probá de nuevo."));
             setResultado("error");
         }
     };
@@ -68,7 +71,7 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
                 <Link href={`/my-team/${teamId}/manage`}>Elegir titulares</Link>
             </div>
             {resultado === "guardado" && <Alert variant="success" className="mt-3">Plantel guardado.</Alert>}
-            {resultado === "error" && <Alert variant="danger" className="mt-3">No pudimos guardar el plantel. Probá de nuevo.</Alert>}
+            {resultado === "error" && <Alert variant="danger" className="mt-3">{error}</Alert>}
         </>
     );
 }

@@ -31,7 +31,7 @@ The web interface is in Spanish. This guide uses the labels as they appear on sc
 4. Use the **Titulares y puntos** (starters and points) button to pick the 11 starters: up to 1 goalkeeper, 4 defenders, 4 midfielders and 4 attackers. They appear on the pitch.
 5. The same screen shows each player's points and the total. The total counts only the starters: if you change one, the total updates.
 
-Points arrive when matches are processed. If you build your team after that, you will see 0 until the administrator [recalculates the scores](docs/en/docker.md#sample-data-and-scores).
+Points belong to each player and arrive when their matches are processed. If you add a player later, you see the points they already have.
 
 ## Game rules
 
@@ -42,7 +42,8 @@ These are the rules the system applies today.
 - You can create several teams. The name needs at least 3 characters: unaccented letters, numbers and spaces.
 - A squad has up to **15 players**. You can save it before it is full.
 - There is no budget and no limit on players from the same club.
-- A player cannot appear twice in a squad. Because of a technical limitation, they cannot be in two Onceo teams at once either, even if the teams belong to different users.
+- A player cannot appear twice in a squad, but can be in every Onceo team that picks them. All of them see the same points.
+- The server checks the rules too: if one is broken, the squad does not change and the screen says why.
 
 | Position | Squad (maximum) | Starters (maximum) |
 |---|---|---|

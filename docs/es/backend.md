@@ -50,8 +50,8 @@ Las rutas son relativas a `http://localhost:8000/api/v1` y todas requieren `X-TO
 | `GET`, `POST /my-team/teams` | Cuenta con aceptación | Listar y crear equipos propios |
 | `DELETE /my-team/teams` | Cuenta con aceptación | Borrar todos los equipos propios y sus planteles |
 | `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Cuenta con aceptación | Ver, renombrar y borrar un equipo propio |
-| `GET`, `PUT /my-team/my-players/my-team/{id}` | Cuenta con aceptación | Ver y reemplazar el plantel de un equipo propio |
-| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Cuenta con aceptación | Marcar o quitar un titular |
+| `GET`, `PUT /my-team/my-players/my-team/{id}` | Cuenta con aceptación | Ver y reemplazar el plantel de un equipo propio. `PUT` recibe una lista de ids de jugadores (o de jugadores, de los que solo se usa `id`). 422 con el motivo si no cumple una regla |
+| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Cuenta con aceptación | Marcar o quitar un titular, por el `id` numérico del jugador. 422 si supera los límites, 409 si el plantel cambió mientras tanto |
 | `GET /users/legal` | No | Versión vigente de los términos |
 | `GET /users/me` | Ingreso | La cuenta propia; 404 si todavía no existe |
 | `POST /users/me` | Ingreso | Crear la cuenta, o completar una anterior: `{name, age, accepted_version}` |
@@ -96,7 +96,7 @@ Si tu instalación todavía usa el nombre anterior del proyecto, [pasá los dato
 | Base | Colecciones principales |
 |---|---|
 | `onceo` | `teams`, `players`, `fixtures` (con `players_statistics`), `gateway` |
-| `my_onceo` | `teams` (de usuarios), `players`, `my-players` (planteles) |
+| `my_onceo` | `teams` (de usuarios, con su plantel), `players`, `player_scores` (puntos de cada jugador) |
 | `users_onceo` | `users` (nombre, edad, email, aceptaciones), `photos` (foto propia en WebP) |
 | `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (acumulado) |
 | `fetch_onceo` | Caché de `fetch_rapidapi` |
@@ -113,10 +113,10 @@ Los archivos de `fetch_rapidapi/dummy/` ya están limpios. Docker copia `data_po
 
 1. Llegan las estadísticas de un partido a `rules_api`.
 2. `services/rule_service.py` calcula el puntaje de cada jugador. Recibe el partido completo, porque la figura y la valla invicta dependen de los demás jugadores.
-3. Se guarda el puntaje del partido y se **suma** al acumulado del jugador.
-4. El acumulado se publica y `my_team_api` lo copia al jugador en `my-players`.
+3. Se guarda el puntaje del partido (uno por jugador y partido) y el acumulado pasa a ser la **suma** de sus partidos, con la fecha del cálculo en `updated_at`.
+4. El acumulado se publica y `my_team_api` lo guarda en `player_scores`, uno por jugador, salvo que ya tenga uno más nuevo. Todos los equipos que tienen al jugador leen ese mismo puntaje.
 
-Como es acumulativo, reprocesar partidos suma de nuevo. Solo se ignora el último partido procesado de cada jugador. Para regenerar todo, usá [`--recalcular`](docker.md#datos-de-ejemplo-y-puntajes).
+Procesar dos veces el mismo partido no cambia nada. Al arrancar, `rules_api` vuelve a publicar todos los acumulados, por si `my_team_api` estuvo detenido. Para regenerar todo, usá [`--recalcular`](docker.md#datos-de-ejemplo-y-puntajes).
 
 Las reglas tienen que coincidir con la página **Reglas** (`frontend/src/app/rules/page.tsx`). Si cambiás un valor, actualizá los dos lugares, recalculá y corré las pruebas desde `microservices/rules_api`:
 
@@ -229,7 +229,6 @@ Esta última falla si:
 - Los `config.yml`, los `request.http` y `frontend/.env` de instalaciones anteriores tienen credenciales reales. Ya no se usan y git los ignora: [migralos y borralos](docker.md#pasar-desde-la-configuración-anterior).
 
 **Comportamiento**
-- Un mismo jugador no puede estar en dos equipos: se guarda con el mismo `_id` y la segunda inserción falla, después de haber borrado el plantel anterior.
 - Los goles en contra no restan puntos: la API no informa quién los hizo en las estadísticas por jugador.
 - `goals.conceded` solo trae datos en los arqueros. En los demás jugadores siempre es 0, aunque el equipo haya recibido goles.
 - `games_played` cuenta también los partidos en los que el jugador estuvo en el banco y no entró.

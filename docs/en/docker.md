@@ -140,7 +140,7 @@ Ports are published on `127.0.0.1` only: other computers cannot reach them.
 
 Running `docker compose up -d` again adds only what is missing, without duplicating scores or touching users or teams. If the data is complete, or if you imported real data, it loads nothing.
 
-Points go to players who are already in a team when the statistics are processed. To give a team created later its points:
+Points belong to each player: a team created later sees the points its players already have. To calculate everything again, for example after changing a rule:
 
 ```powershell
 docker compose run --rm seed python seed_dummy.py --recalcular
