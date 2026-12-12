@@ -1,23 +1,16 @@
-from mongo import MongoDB
-from .base_service import Service
 from logger import get_logger
-from .my_players_service import MyPlayersService
+from .player_scores_service import PlayerScoresService
 
 logger = get_logger(__name__)
 
-my_player_service = MyPlayersService()
+player_scores_service = PlayerScoresService()
 
-class MyFixturesService(Service):
-    def __init__(self):
-        self.db = MongoDB.get_database()
-        self.collection = self.db["my-fixtures"]
 
+class MyFixturesService:
     async def update_player_score(self, player: dict):
-        """
-        Update the player's current score and fixture information in the collection.
-        """
+        """Points of a player, shared by every team that has them (research R2)."""
         try:
-           return  await my_player_service.update_player_score_by_player_id(player)
+            return await player_scores_service.apply(player)
         except Exception as e:
-            logger.error(f"Error updating player score for player_id {player['player_id']}: {e}")
-            return 0
+            logger.error(f"Error updating the score of player {player.get('player_id')}: {e}")
+            return False

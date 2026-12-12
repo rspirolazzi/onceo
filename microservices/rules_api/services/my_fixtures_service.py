@@ -2,13 +2,12 @@ from mongo import MongoDB
 from .base_service import Service
 from services.rule_service import calculate_match_scores  # Import the rules function
 from logger import get_logger
-from .my_players_service import MyPlayersService
 from producers.player import publish_player_to_exchange
+from datetime import datetime, timezone
+
 from pymongo import ReturnDocument  # Importar ReturnDocument para find_one_and_update
 
 logger = get_logger(__name__)
-
-my_player_service = MyPlayersService()
 
 class MyFixturesService(Service):
     def __init__(self):
@@ -30,7 +29,8 @@ class MyFixturesService(Service):
             score, 
             scores
         )
-        await publish_player_to_exchange(player_updated)
+        if player_updated:
+            await publish_player_to_exchange(player_updated)
         
 
     async def calculate_player_score(self, players_statistics: dict):
@@ -44,7 +44,6 @@ class MyFixturesService(Service):
 
             return True
         except Exception as e:
-            print(f"Error calculating player score: {e}")
             logger.error(f"Error calculating player score: {e}")
             return False
 
@@ -70,59 +69,59 @@ class MyFixturesService(Service):
 
     async def update_player_score_with_history(self, player_id: int, current_fixture_id: int, current_score: float, current_scores: dict):
         """
-        Update or create a player's score in the collection 'players_by_score' with historical data.
+        The player's total is the sum of their scores by match, so processing a match again
+        changes nothing (spec 004, research R3).
         """
         try:
-            players_by_score_collection = self.db["players_by_score"]
-
-            # Fetch the existing document for the player
-            existing_player = await players_by_score_collection.find_one({"player_id": player_id})
-
-            # Initialize before values
-            before_score = 0
-            before_fixture_id = None
-            before_scores = {}
-            games_played = 0
-
-            # If the player exists, set before values and increment current_score
-            if existing_player:
-                # Skip update if current_fixture_id is the same as fixture_id
-                if existing_player.get("current_fixture_id") == current_fixture_id:
-                    logger.info(f"Skipping update for player_id {player_id} as current_fixture_id matches fixture_id.")
-                    return self.serialize(existing_player)
-
-                before_score = existing_player.get("current_score", 0)
-                before_fixture_id = existing_player.get("current_fixture_id")
-                before_scores = existing_player.get("current_scores", {})
-                games_played = existing_player.get("games_played", 0)
-                current_score += before_score  # Increment current_score by the previous score
-
-            # Increment games_played
-            games_played += 1
-
-            # Prepare the update document
-            update_document = {
-                "$set": {
+            totals = await self.collection.aggregate([
+                {"$match": {"player_id": player_id}},
+                {"$group": {"_id": None, "total": {"$sum": "$score"}, "games": {"$sum": 1}}},
+            ]).to_list(None)
+            total = totals[0] if totals else {"total": 0, "games": 0}
+            updated = await self.db["players_by_score"].find_one_and_update(
+                {"player_id": player_id},
+                {"$set": {
                     "player_id": player_id,
                     "current_fixture_id": current_fixture_id,
-                    "current_score": current_score,
+                    "current_score": total["total"],
                     "current_scores": current_scores,
-                    "before_score": before_score,
-                    "before_fixture_id": before_fixture_id,
-                    "before_scores": before_scores,
-                    "games_played": games_played,
-                }
-            }
-
-            # Perform the upsert operation and return the updated document
-            update_result = await players_by_score_collection.find_one_and_update(
-                {"player_id": player_id},
-                update_document,
+                    "games_played": total["games"],
+                    "updated_at": datetime.now(timezone.utc).replace(tzinfo=None),
+                }},
                 upsert=True,
-                return_document=ReturnDocument.AFTER  # Devuelve el documento actualizado
+                return_document=ReturnDocument.AFTER,
             )
-
-            return self.serialize(update_result)
+            return score_message(updated)
         except Exception as e:
-            logger.error(f"Error updating player score with history for player_id {player_id}: {e}")
-            return 0
+            logger.error(f"Error updating the total score of player {player_id}: {e}")
+            return None
+
+    async def refresh_old_totals(self):
+        """Totals saved before spec 004 were added up one by one: they are calculated again."""
+        old = {p["player_id"] async for p in self.db["players_by_score"].find({"updated_at": {"$exists": False}}, {"player_id": 1})}
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        async for total in self.collection.aggregate([
+            {"$match": {"player_id": {"$in": list(old)}}},
+            {"$group": {"_id": "$player_id", "total": {"$sum": "$score"}, "games": {"$sum": 1}}},
+        ]):
+            await self.db["players_by_score"].update_one(
+                {"player_id": total["_id"]},
+                {"$set": {"current_score": total["total"], "games_played": total["games"], "updated_at": now}},
+            )
+        return len(old)
+
+    async def all_scores(self):
+        """Every player's total, to send again when rules_api starts."""
+        async for player in self.db["players_by_score"].find({"updated_at": {"$exists": True}}):
+            yield score_message(player)
+
+
+def score_message(player: dict) -> dict:
+    """What my_team_api receives: the total and when it was calculated."""
+    return {
+        "player_id": player["player_id"],
+        "current_score": player.get("current_score", 0),
+        "games_played": player.get("games_played", 0),
+        "current_fixture_id": player.get("current_fixture_id"),
+        "updated_at": player["updated_at"].replace(tzinfo=timezone.utc).isoformat(),
+    }

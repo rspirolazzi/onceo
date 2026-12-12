@@ -29,7 +29,7 @@ Los datos incluidos son de la **Copa de la Liga Profesional 2023**: 28 equipos, 
 4. Con el botón **Titulares y puntos**, elegí los 11 titulares: hasta 1 arquero, 4 defensores, 4 mediocampistas y 4 delanteros. Los vas a ver ubicados en la cancha.
 5. En esa misma pantalla aparecen los puntos de cada jugador y el total. El total suma solo a los titulares: si cambiás uno, el total se actualiza.
 
-Los puntos llegan cuando se procesan los partidos. Si armás el equipo después de esa carga, vas a ver 0 hasta que el administrador [recalcule los puntajes](docs/es/docker.md#datos-de-ejemplo-y-puntajes).
+Los puntos son de cada jugador y llegan cuando se procesan sus partidos. Si agregás a un jugador después, ves los puntos que ya tiene acumulados.
 
 ## Reglas del juego
 
@@ -40,7 +40,8 @@ Estas son las reglas que el sistema aplica hoy.
 - Podés crear varios equipos. El nombre lleva al menos 3 caracteres: letras sin tilde, números y espacios.
 - El plantel tiene hasta **15 jugadores**. No hace falta completarlo para guardarlo.
 - No hay presupuesto ni límite de jugadores de un mismo club.
-- Un jugador no se puede repetir en el plantel. Por una limitación técnica, tampoco puede estar en dos equipos de Onceo a la vez, aunque sean de usuarios distintos.
+- Un jugador no se puede repetir en el plantel, pero puede estar en todos los equipos de Onceo que lo elijan. Todos ven los mismos puntos.
+- Las reglas se controlan también en el servidor: si algo no se cumple, el plantel no cambia y la pantalla dice por qué.
 
 | Puesto | Plantel (máximo) | Titulares (máximo) |
 |---|---|---|

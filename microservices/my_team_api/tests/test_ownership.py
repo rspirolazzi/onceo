@@ -47,9 +47,9 @@ class OwnershipTest(unittest.TestCase):
         cls.client.__enter__()
         cls.db = AsyncMongoMockClient()["my_onceo"]
         # Other test modules may have imported the services with the real database first
-        for service, collection in ((teams.service, "teams"), (ownership.teams_service, "teams"),
-                                    (my_players.service, "my-players")):
-            service.db, service.collection = cls.db, cls.db[collection]
+        for service in (teams.service, ownership.teams_service):
+            service.db, service.collection = cls.db, cls.db["teams"]
+        my_players.service.db = cls.db
 
     @classmethod
     def tearDownClass(cls):
@@ -57,14 +57,16 @@ class OwnershipTest(unittest.TestCase):
 
     def setUp(self):
         self.run_async(self.db["teams"].delete_many({}))
-        self.run_async(self.db["my-players"].delete_many({}))
+        self.run_async(self.db["players"].delete_many({}))
+        self.run_async(self.db["players"].insert_many([
+            {"id": i, "name": f"Jugador {i}", "statistics": [{"games": {"position": "Defender"}}]} for i in (1, 2)
+        ]))
         self.ana_team = self.create("Equipo de Ana", ANA)
         self.bruno_team = self.create("Equipo de Bruno", BRUNO)
-        # Different players in each team: sharing one is spec 004
-        for prefix, team in (("a", self.ana_team), ("b", self.bruno_team)):
-            squad = [{"_id": f"{prefix}1", "id": 1, "name": "Uno", "starter": False},
-                     {"_id": f"{prefix}2", "id": 2, "name": "Dos", "starter": True}]
-            self.assertEqual(self.client.put(f"/my-players/my-team/{team}", json=squad, headers=self.owner(team)).status_code, 200)
+        # The same players in both teams (spec 004)
+        for team in (self.ana_team, self.bruno_team):
+            self.assertEqual(self.client.put(f"/my-players/my-team/{team}", json=[1, 2], headers=self.owner(team)).status_code, 200)
+            self.assertEqual(self.client.post(f"/my-players/my-team/{team}/starter/2", headers=self.owner(team)).status_code, 200)
 
     def run_async(self, coroutine):
         async def wait():
@@ -79,9 +81,7 @@ class OwnershipTest(unittest.TestCase):
         return bearer(ANA if team == self.ana_team else BRUNO)
 
     def snapshot(self):
-        teams = self.run_async(self.db["teams"].find().sort("_id").to_list(None))
-        players = self.run_async(self.db["my-players"].find().sort([("my_team_id", 1), ("_id", 1)]).to_list(None))
-        return teams, players
+        return self.run_async(self.db["teams"].find().sort("_id").to_list(None))
 
     def test_each_user_lists_only_their_teams(self):
         names = [t["name"] for t in self.client.get("/teams", headers=bearer(ANA)).json()]
@@ -96,8 +96,8 @@ class OwnershipTest(unittest.TestCase):
             ("delete", f"/teams/{other}", None),
             ("get", f"/my-players/my-team/{other}", None),
             ("put", f"/my-players/my-team/{other}", []),
-            ("post", f"/my-players/my-team/{other}/starter/b1", None),
-            ("delete", f"/my-players/my-team/{other}/starter/b2", None),
+            ("post", f"/my-players/my-team/{other}/starter/1", None),
+            ("delete", f"/my-players/my-team/{other}/starter/2", None),
         ]
         for method, url, body in attempts:
             with self.subTest(f"{method} {url}"):
@@ -117,32 +117,31 @@ class OwnershipTest(unittest.TestCase):
         team, headers = self.ana_team, bearer(ANA)
         self.assertEqual(self.client.get(f"/teams/{team}", headers=headers).json()["name"], "Equipo de Ana")
         self.assertEqual(len(self.client.get(f"/my-players/my-team/{team}", headers=headers).json()), 2)
-        self.assertEqual(self.client.post(f"/my-players/my-team/{team}/starter/a1", headers=headers).status_code, 200)
-        self.assertEqual(self.client.post(f"/my-players/my-team/{team}/starter/a1", headers=headers).status_code, 200)
-        self.assertEqual(self.client.delete(f"/my-players/my-team/{team}/starter/p9", headers=headers).status_code, 404)
+        self.assertEqual(self.client.post(f"/my-players/my-team/{team}/starter/1", headers=headers).status_code, 200)
+        self.assertEqual(self.client.post(f"/my-players/my-team/{team}/starter/1", headers=headers).status_code, 200)
+        self.assertEqual(self.client.delete(f"/my-players/my-team/{team}/starter/99", headers=headers).status_code, 404)
         renamed = self.client.put(f"/teams/{team}", json={"name": "Nuevo", "user_id": str(BRUNO)}, headers=headers).json()
         self.assertEqual((renamed["name"], renamed["user_id"]), ("Nuevo", str(ANA)))
 
-    def test_deleting_a_team_deletes_its_squad(self):
+    def test_deleting_a_team_keeps_the_other_teams_squad(self):
         self.assertEqual(self.client.delete(f"/teams/{self.ana_team}", headers=bearer(ANA)).status_code, 204)
-        teams, players = self.snapshot()
+        teams = self.snapshot()
         self.assertEqual([t["user_id"] for t in teams], [BRUNO])
-        self.assertEqual({p["my_team_id"] for p in players}, {self.bruno_team})
+        self.assertEqual(teams[0]["squad"], [{"player_id": 1, "starter": False}, {"player_id": 2, "starter": True}])
 
     def test_whoever_rejects_new_terms_can_still_delete_all_their_teams(self):
         old_terms = bearer(ANA, accepted=False)
         self.assertEqual(self.client.delete(f"/teams/{self.ana_team}", headers=old_terms).status_code, 403)
         self.assertEqual(self.client.get("/teams", headers=old_terms).status_code, 403)
         self.assertEqual(self.client.delete("/teams", headers=old_terms).status_code, 204)
-        teams, _ = self.snapshot()
-        self.assertEqual([t["user_id"] for t in teams], [BRUNO])
+        self.assertEqual([t["user_id"] for t in self.snapshot()], [BRUNO])
 
     def test_deleting_all_teams_only_touches_the_users_own(self):
         self.create("Otro de Ana", ANA)
         self.assertEqual(self.client.delete("/teams", headers=bearer(ANA)).status_code, 204)
-        teams, players = self.snapshot()
+        teams = self.snapshot()
         self.assertEqual([t["user_id"] for t in teams], [BRUNO])
-        self.assertEqual({p["my_team_id"] for p in players}, {self.bruno_team})
+        self.assertEqual(len(teams[0]["squad"]), 2)
 
 
 class ReadOnlyLeagueTest(unittest.TestCase):

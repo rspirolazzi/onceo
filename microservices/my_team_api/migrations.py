@@ -1,0 +1,43 @@
+"""Squads from before spec 004 move into their team (research R6). Safe to run again if cut short."""
+from datetime import datetime
+
+from bson import ObjectId
+
+from logger import get_logger
+
+logger = get_logger(__name__)
+
+# Older than any calculation, so the next rules_api message replaces it
+OLD = datetime(2000, 1, 1)
+
+
+async def migrate_squads(db) -> int:
+    if "my-players" not in await db.list_collection_names():
+        return 0
+    places: dict[str, list] = {}
+    scores: dict[int, dict] = {}
+    async for row in db["my-players"].find({}, {"id": 1, "my_team_id": 1, "starter": 1, "current_score": 1,
+                                                 "games_played": 1, "current_fixture_id": 1}):
+        if not isinstance(row.get("id"), int) or not ObjectId.is_valid(str(row.get("my_team_id", ""))):
+            continue
+        team_places = places.setdefault(row["my_team_id"], [])
+        if all(place["player_id"] != row["id"] for place in team_places):
+            team_places.append({"player_id": row["id"], "starter": bool(row.get("starter"))})
+        # The copy with the most matches is the most recent one
+        if "current_score" in row and row.get("games_played", 0) >= scores.get(row["id"], {}).get("games_played", -1):
+            scores[row["id"]] = {"current_score": row["current_score"], "games_played": row.get("games_played", 0),
+                                 "current_fixture_id": row.get("current_fixture_id"), "updated_at": OLD}
+
+    for player_id, score in scores.items():
+        # A score calculated by rules_api is never replaced
+        await db["player_scores"].update_one({"_id": player_id}, {"$setOnInsert": score}, upsert=True)
+
+    moved = 0
+    for team_id, squad in places.items():
+        result = await db["teams"].update_one(
+            {"_id": ObjectId(team_id), "squad": {"$exists": False}}, {"$set": {"squad": squad, "squad_version": 0}}
+        )
+        moved += result.modified_count
+    await db["my-players"].drop()
+    logger.info("Moved %s squads into their teams", moved)
+    return moved

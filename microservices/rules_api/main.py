@@ -11,6 +11,10 @@ async def initialize_services():
     await MongoDB.initialize_database()
     await MongoDB.create_indexes()
     logger.info("MongoDB initialized.")
+    # my_team_api may have missed scores while it was stopped (spec 004)
+    from producers.player import publish_all_scores
+    from services.my_fixtures_service import MyFixturesService
+    await publish_all_scores(MyFixturesService())
 
 async def main():
     # Startup logic

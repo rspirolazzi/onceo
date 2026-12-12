@@ -50,8 +50,8 @@ Paths are relative to `http://localhost:8000/api/v1` and all of them require `X-
 | `GET`, `POST /my-team/teams` | Account with acceptance | List and create own teams |
 | `DELETE /my-team/teams` | Account with acceptance | Delete every own team and its squad |
 | `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Account with acceptance | View, rename and delete an own team |
-| `GET`, `PUT /my-team/my-players/my-team/{id}` | Account with acceptance | View and replace an own team's squad |
-| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Account with acceptance | Set or remove a starter |
+| `GET`, `PUT /my-team/my-players/my-team/{id}` | Account with acceptance | View and replace an own team's squad. `PUT` takes a list of player ids (or of players, of which only `id` is used). 422 with the reason if a rule is broken |
+| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Account with acceptance | Set or remove a starter, by the player's numeric `id`. 422 over the limits, 409 if the squad changed meanwhile |
 | `GET /users/legal` | No | Current version of the terms |
 | `GET /users/me` | Sign-in | Own account; 404 if it does not exist yet |
 | `POST /users/me` | Sign-in | Create the account, or complete an older one: `{name, age, accepted_version}` |
@@ -96,7 +96,7 @@ If your installation still uses the project's former name, [move the data](renam
 | Database | Main collections |
 |---|---|
 | `onceo` | `teams`, `players`, `fixtures` (with `players_statistics`), `gateway` |
-| `my_onceo` | `teams` (users'), `players`, `my-players` (squads) |
+| `my_onceo` | `teams` (users', with their squads), `players`, `player_scores` (each player's points) |
 | `users_onceo` | `users` (name, age, email, acceptances), `photos` (own photo as WebP) |
 | `rules_onceo` | `players_score_by_fixtures`, `players_by_score` (running total) |
 | `fetch_onceo` | `fetch_rapidapi` cache |
@@ -113,10 +113,10 @@ The files in `fetch_rapidapi/dummy/` are already clean. Docker copies `data_poli
 
 1. A match's statistics reach `rules_api`.
 2. `services/rule_service.py` calculates each player's score. It receives the whole match, because man of the match and clean sheets depend on the other players.
-3. The match score is saved and **added** to the player's running total.
-4. The total is published and `my_team_api` copies it to the player in `my-players`.
+3. The match score is saved (one per player and match) and the total becomes the **sum** of their matches, with the time of the calculation in `updated_at`.
+4. The total is published and `my_team_api` stores it in `player_scores`, one per player, unless it already has a newer one. Every team with that player reads the same score.
 
-Because totals are cumulative, reprocessing matches adds them again. Only each player's last processed match is skipped. To regenerate everything, use [`--recalcular`](docker.md#sample-data-and-scores).
+Processing the same match twice changes nothing. On startup, `rules_api` publishes every total again, in case `my_team_api` was stopped. To regenerate everything, use [`--recalcular`](docker.md#sample-data-and-scores).
 
 The rules must match the **Reglas** page (`frontend/src/app/rules/page.tsx`). If you change a value, update both places, recalculate, and run the tests from `microservices/rules_api`:
 
@@ -229,7 +229,6 @@ That last one fails if:
 - The `config.yml`, `request.http` and `frontend/.env` files of earlier installations hold real credentials. They are no longer used and git ignores them: [migrate and delete them](docker.md#moving-from-the-previous-configuration).
 
 **Behaviour**
-- The same player cannot be in two teams: it is stored with the same `_id`, and the second insert fails after the previous squad has already been deleted.
 - Own goals do not cost points: the API does not say who scored them in the per-player statistics.
 - `goals.conceded` only has data for goalkeepers. For everyone else it is always 0, even if the team conceded.
 - `games_played` also counts matches where the player stayed on the bench.

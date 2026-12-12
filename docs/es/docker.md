@@ -140,7 +140,7 @@ Los puertos se publican solo en `127.0.0.1`: no son accesibles desde otras compu
 
 Volver a ejecutar `docker compose up -d` agrega solo lo que falte, sin duplicar puntajes ni tocar usuarios o equipos. Si están completos, o si importaste datos reales, no carga nada.
 
-Los puntos se asignan a los jugadores que ya están en un equipo cuando se procesan las estadísticas. Para que un equipo creado después reciba los suyos:
+Los puntos son de cada jugador: un equipo creado después ve los que sus jugadores ya tienen. Para calcular todo de nuevo, por ejemplo después de cambiar una regla:
 
 ```powershell
 docker compose run --rm seed python seed_dummy.py --recalcular
