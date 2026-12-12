@@ -140,13 +140,32 @@ Ports are published on `127.0.0.1` only: other computers cannot reach them.
 
 Running `docker compose up -d` again adds only what is missing, without duplicating scores or touching users or teams. If the data is complete, or if you imported real data, it loads nothing.
 
-Points belong to each player: a team created later sees the points its players already have. To calculate everything again, for example after changing a rule:
+To calculate everything again, for example after changing a rule:
 
 ```powershell
 docker compose run --rm seed python seed_dummy.py --recalcular
 ```
 
 It deletes the calculated scores (not users or teams) and generates them again. It takes about 40 seconds. Do not run two at once: scores would be counted twice. If that happens, run it once more.
+
+### Simulated date
+
+The sample data is from 2023 and all its matchdays are over. To try the building period, closed changes and points by matchday, set the game's time in the root `.env`, in Argentina time:
+
+```dotenv
+SIMULATED_NOW=2023-08-10 12:00
+```
+
+Then run `docker compose up -d my_team_api`. The time stays fixed: to move forward, change it and run it again. Some useful moments:
+
+| `SIMULATED_NOW` | What happens |
+|---|---|
+| `2023-08-10 12:00` | Building period: teams are created and squads built |
+| `2023-09-02 20:00` | Matchday 3 is being played: changes are closed |
+| `2023-09-06 12:00` | Between matchdays: starters can change; only someone with no team can create one |
+| `2023-11-20 12:00` | Break with a building period |
+
+It only works if `NEXTAUTH_URL` points to `localhost` or `127.0.0.1`: with any other address, `my_team_api` does not start. Delete the line to go back to the real time.
 
 ## Logs
 

@@ -59,7 +59,13 @@ services:
   my_team_api:
     build: { context: ./microservices, args: { SERVICE: my_team_api } }
     command: uvicorn main:app --host 0.0.0.0 --port 8002
-    environment: { <<: *backend-env, SERVICE_HOST: my_team_api, NEXTAUTH_SECRET: "${NEXTAUTH_SECRET:-}" }
+    environment:
+      <<: *backend-env
+      SERVICE_HOST: my_team_api
+      NEXTAUTH_SECRET: "${NEXTAUTH_SECRET:-}"
+      # Only to try the calendar on a local installation (docs/en/docker.md)
+      SIMULATED_NOW: "${SIMULATED_NOW:-}"
+      NEXTAUTH_URL: "${NEXTAUTH_URL:-}"
     ports: ["127.0.0.1:8002:8002"]
     depends_on: *infra
     restart: unless-stopped

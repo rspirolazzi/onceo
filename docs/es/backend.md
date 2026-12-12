@@ -47,11 +47,13 @@ Las rutas son relativas a `http://localhost:8000/api/v1` y todas requieren `X-TO
 | `GET /league/players/{id}` | No | Jugador con estadísticas |
 | `GET /league/fixtures/{season}` | No | Partidos de una temporada |
 | `GET /my-team/players?position=` | No | Jugadores elegibles: `Goalkeeper`, `Defender`, `Midfielder`, `Attacker` |
-| `GET`, `POST /my-team/teams` | Cuenta con aceptación | Listar y crear equipos propios |
+| `GET`, `POST /my-team/teams` | Cuenta con aceptación | Listar y crear equipos propios. Crear fuera del período de armado: 423, salvo el primero entre fechas |
 | `DELETE /my-team/teams` | Cuenta con aceptación | Borrar todos los equipos propios y sus planteles |
 | `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Cuenta con aceptación | Ver, renombrar y borrar un equipo propio |
-| `GET`, `PUT /my-team/my-players/my-team/{id}` | Cuenta con aceptación | Ver y reemplazar el plantel de un equipo propio. `PUT` recibe una lista de ids de jugadores (o de jugadores, de los que solo se usa `id`). 422 con el motivo si no cumple una regla |
+| `GET`, `PUT /my-team/my-players/my-team/{id}` | Cuenta con aceptación | Ver y reemplazar el plantel de un equipo propio. `PUT` recibe una lista de ids de jugadores (o de jugadores, de los que solo se usa `id`). 422 con el motivo si no cumple una regla; 423 mientras se juega una fecha |
 | `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Cuenta con aceptación | Marcar o quitar un titular, por el `id` numérico del jugador. 422 si supera los límites, 409 si el plantel cambió mientras tanto |
+| `GET /my-team/my-players/my-team/{id}/matchdays` | Cuenta con aceptación | Puntos de cada fecha comenzada, con el once de ese momento, y el total |
+| `GET /my-team/calendar` | Cuenta con aceptación | Si los cambios están abiertos, hasta cuándo, y si la cuenta puede crear un equipo |
 | `GET /users/legal` | No | Versión vigente de los términos |
 | `GET /users/me` | Ingreso | La cuenta propia; 404 si todavía no existe |
 | `POST /users/me` | Ingreso | Crear la cuenta, o completar una anterior: `{name, age, accepted_version}` |
@@ -123,6 +125,38 @@ Las reglas tienen que coincidir con la página **Reglas** (`frontend/src/app/rul
 ```powershell
 python -m unittest discover tests
 ```
+
+## Calendario de la liga
+
+`my_team_api` cierra los cambios mientras se juega una fecha y calcula los puntos de cada equipo por fecha (spec 005).
+
+- **Partidos:** guarda una copia de cada partido (fecha, horario y estado) en `my_onceo.fixtures`. Llegan por la cola `onceo.my-fixtures`. La carga de ejemplo los publica si faltan. Si importaste partidos reales antes de esta versión, procesalos de nuevo desde el menú de `fetch_rapidapi`.
+- **Fechas:** se agrupan por `league.round`. Una fecha empieza con su primer partido y termina con el último más `match_minutes`. Un partido postergado (después de la mitad de la fecha siguiente) o adelantado (antes de la mitad de la anterior) no abre ni cierra los cambios.
+- **Onces:** cada cambio de plantel o de titulares guarda una entrada en `teams.lineups`, con la hora del servidor. Cada partido suma con el once vigente al comenzar su fecha, o al comenzar el partido si es adelantado.
+- **Puntos:** `rules_api` manda los puntos de cada jugador en cada partido; `my_team_api` los guarda en `player_scores.by_fixture`.
+
+### Configurar los períodos de armado
+
+Van en `microservices/my_team_api/settings.yml`, con los horarios en la zona de la liga:
+
+```yaml
+game:
+  league: 1032            # la liga en juego
+  leagues:
+    1032:
+      season: 2023
+      timezone: America/Argentina/Buenos_Aires
+      match_minutes: 120  # duración de un partido, para saber cuándo termina la fecha
+      building_periods:
+        - { start: "2023-07-01 00:00", end: "2023-08-17 18:00" }
+        - { start: "2023-11-15 00:00", end: "2023-11-24 12:00" }
+```
+
+1. Mirá los horarios de la temporada en `GET /league/fixtures/{season}`.
+2. Elegí días sin partidos: antes de la primera fecha, o en un receso.
+3. Reiniciá `my_team_api` y abrí `GET /my-team/calendar` con una cuenta.
+
+Si un período termina antes de empezar, se superpone con otro o la zona horaria no existe, `my_team_api` no arranca y `docker compose logs my_team_api` dice por qué. Si un período cae sobre una fecha, se descarta: el log y `warnings` en `GET /my-team/calendar` dicen cuál.
 
 ## Levantarlo
 

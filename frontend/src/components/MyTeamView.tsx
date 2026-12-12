@@ -7,6 +7,8 @@ import { MyTeam } from "../../models/MyTeams";
 import MyTeamPlayerSelect from "./MyTeamPlayerSelect";
 import { Player } from "@/models/players";
 import { serverMessage } from "@/lib/errors";
+import { useCalendar } from "@/lib/calendar";
+import CalendarNotice from "./CalendarNotice";
 
 type MyTeamViewProps = {
     teamId: string;
@@ -18,6 +20,8 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
     const [loading, setLoading] = useState(true);
     const [resultado, setResultado] = useState<"guardado" | "error" | null>(null);
     const [error, setError] = useState("");
+    const calendar = useCalendar();
+    const closed = calendar?.changes_open === false;
 
     useEffect(() => {
         async function fetchTeam() {
@@ -59,6 +63,7 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
     return (
         <>
             <h1>{team.name}</h1>
+            <CalendarNotice calendar={calendar} />
             <MyTeamPlayerSelect
                 teamId={teamId}
                 onChange={(updatedPlayers: Player[]) => {
@@ -67,7 +72,7 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
                 }}
             />
             <div className="d-flex flex-wrap align-items-center gap-3 mt-4">
-                <Button size="lg" onClick={handleSave}>Guardar plantel</Button>
+                <Button size="lg" onClick={handleSave} disabled={closed}>Guardar plantel</Button>
                 <Link href={`/my-team/${teamId}/manage`}>Elegir titulares</Link>
             </div>
             {resultado === "guardado" && <Alert variant="success" className="mt-3">Plantel guardado.</Alert>}

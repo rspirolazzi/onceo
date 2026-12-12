@@ -126,6 +126,13 @@
       "durable": true,
       "auto_delete": false,
       "arguments": {}
+    },
+    {
+      "name": "onceo.my-fixtures",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
     }
   ],
   "bindings": [
@@ -191,6 +198,14 @@
       "destination": "onceo.my_fixtures_rule_players_statistics",
       "destination_type": "queue",
       "routing_key": "players_statistics",
+      "arguments": {}
+    },
+    {
+      "source": "onceo.fixtures",
+      "vhost": "/",
+      "destination": "onceo.my-fixtures",
+      "destination_type": "queue",
+      "routing_key": "sync",
       "arguments": {}
     }
   ]
