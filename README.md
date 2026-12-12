@@ -151,3 +151,4 @@ Si ya lo tenías instalado con el nombre anterior del proyecto, [pasá tus datos
 - [Backend](docs/es/backend.md)
 - [Datos personales](docs/es/datos-personales.md)
 - [Publicar Onceo](docs/es/publicar.md)
+- [Desplegar Onceo](docs/es/desplegar.md)

@@ -64,6 +64,7 @@ Esta configuración es para desarrollo local. Para producción hacen falta:
 
 ## 7. Antes de abrir
 
+- Configurá el despliegue: [desplegar.md](desplegar.md).
 - Configurá los períodos de armado de la temporada en curso: [Calendario de la liga](backend.md#calendario-de-la-liga). Sin partidos de esa temporada no hay fechas ni cierre.
 - `SIMULATED_NOW` no va en una instalación pública: con `NEXTAUTH_URL` público, `my_team_api` no arranca si está definida.
 - Pasá los escenarios de [quickstart.md](../../specs/003-public-release/quickstart.md) en una instalación aparte.

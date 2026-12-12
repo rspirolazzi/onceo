@@ -1,0 +1,36 @@
+# Importer of real data, run by hand: only its image is updated. Builds and deploys microservices/fetch_rapidapi (docs/en/deploy.md).
+name: Deploy fetch_rapidapi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "microservices/fetch_rapidapi/**"
+      - "microservices/Dockerfile"
+      - "microservices/service_config.py"
+      - "microservices/data_policy.py"
+      - "microservices/wait_for_rabbitmq.py"
+      - "microservices/requirements-dev.txt"
+      - "microservices/tests/**"
+      - ".github/workflows/_python-service.yml"
+      - ".github/workflows/deploy-fetch-rapidapi.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-fetch-rapidapi
+  cancel-in-progress: false
+
+jobs:
+  service:
+    uses: ./.github/workflows/_python-service.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      folder: fetch_rapidapi
+      service: fetch_rapidapi
+      start: false
+    secrets: inherit

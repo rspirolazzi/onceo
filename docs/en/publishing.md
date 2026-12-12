@@ -64,6 +64,7 @@ This setup is for local development. Production needs:
 
 ## 7. Before opening
 
+- Set up the deploy: [deploy.md](deploy.md).
 - Set the building periods of the current season: [League calendar](backend.md#league-calendar). Without that season's matches there are no matchdays and nothing closes.
 - `SIMULATED_NOW` does not belong in a public installation: with a public `NEXTAUTH_URL`, `my_team_api` does not start if it is set.
 - Run the scenarios in [quickstart.md](../../specs/003-public-release/quickstart.md) on a separate installation.

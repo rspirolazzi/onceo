@@ -1,0 +1,153 @@
+# Test, build, push and deploy the Onceo web (frontend/). See docs/en/deploy.md for the
+# required GitHub secrets and variables.
+name: Deploy web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web
+  cancel-in-progress: false
+
+env:
+  SERVICE: frontend
+
+jobs:
+  verify:
+    name: Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # Lint and type checks are left out, as in frontend/Dockerfile: the code has known
+      # earlier errors (docs/en/frontend.md, "Known issues").
+      - name: Test
+        run: npm test
+
+  deploy:
+    name: Build, push and deploy
+    needs: verify
+    # A manual run from another branch only verifies; production is deployed from main only.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Only this job can publish packages, with the token of this run.
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check configuration
+        env:
+          DROPLET_IP: ${{ secrets.DROPLET_IP }}
+          DROPLET_USER: ${{ secrets.DROPLET_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DROPLET_SSH_FINGERPRINT: ${{ secrets.DROPLET_SSH_FINGERPRINT }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+        run: |
+          missing=0
+          for name in DROPLET_IP DROPLET_USER SSH_PRIVATE_KEY DROPLET_SSH_FINGERPRINT DEPLOY_PATH PUBLIC_URL; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing GitHub secret or variable: $name"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      # The registry requires the owner in lowercase.
+      - name: Image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/onceo-frontend" >> "$GITHUB_OUTPUT"
+
+      # Private GitHub registry, with the token GitHub gives this run.
+      - name: Log in to the GitHub registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      # Secrets and the public address are read when the container starts, never built in.
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: frontend
+          file: frontend/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,scope=frontend,mode=max
+
+      - name: Update the container on the server
+        uses: appleboy/ssh-action@v1.2.5
+        env:
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          SERVICE: ${{ env.SERVICE }}
+        with:
+          host: ${{ secrets.DROPLET_IP }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          fingerprint: ${{ secrets.DROPLET_SSH_FINGERPRINT }}
+          envs: DEPLOY_PATH,SERVICE
+          script: |
+            set -euo pipefail
+            cd "$DEPLOY_PATH"
+
+            # A private image needs the server's read-only `docker login ghcr.io`.
+            # On failure, stop before touching the running container.
+            if ! docker compose pull "$SERVICE"; then
+              echo "::error::The server could not pull $SERVICE from ghcr.io. Check its 'docker login ghcr.io' session (docs/en/deploy.md). The running version was not changed."
+              exit 1
+            fi
+            docker compose up -d --no-deps "$SERVICE"
+
+            # Remove dangling images (no tag, not used).
+            docker image prune -f
+
+            # Rollout report: services and the image actually in place.
+            docker compose ps
+            docker compose images "$SERVICE"
+
+      # The legal pages say «Texto incompleto» while the owner's details are missing, and then
+      # Onceo cannot be published (docs/en/publishing.md).
+      - name: Check the published site
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+        run: bash deploy/check-public-site.sh "$PUBLIC_URL"

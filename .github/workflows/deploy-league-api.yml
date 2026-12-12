@@ -1,0 +1,35 @@
+# League data: teams, players and matches. Builds and deploys microservices/league_api (docs/en/deploy.md).
+name: Deploy league_api
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "microservices/league_api/**"
+      - "microservices/Dockerfile"
+      - "microservices/service_config.py"
+      - "microservices/data_policy.py"
+      - "microservices/wait_for_rabbitmq.py"
+      - "microservices/requirements-dev.txt"
+      - "microservices/tests/**"
+      - ".github/workflows/_python-service.yml"
+      - ".github/workflows/deploy-league-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-league-api
+  cancel-in-progress: false
+
+jobs:
+  service:
+    uses: ./.github/workflows/_python-service.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      folder: league_api
+      service: league_api
+    secrets: inherit

@@ -1,0 +1,108 @@
+# Onceo in production: the images the deploy workflows publish in ghcr.io (docs/en/deploy.md).
+# Copy this file, docker/rabbitmq/ and a .env (deploy/.env.example) to DEPLOY_PATH on the server.
+# Nothing is built here, and no database or queue port is published.
+name: onceo
+
+x-backend-env: &backend-env
+  MONGODB_URI: "${MONGODB_URI:-mongodb://mongo:27017}"
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_USER: "${RABBITMQ_USER:-}"
+  RABBITMQ_PASSWORD: "${RABBITMQ_PASSWORD:-}"
+
+x-infra: &infra
+  mongo:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+  mongo:
+    image: mongo:7
+    volumes: ["mongo_data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: rabbitmq
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - ./docker/rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-onceo.conf:ro
+      - ./docker/rabbitmq/definitions.json:/etc/rabbitmq/definitions.json:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    image: "ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER in .env}/onceo-api:${ONCEO_TAG:-latest}"
+    command: uvicorn main:app --host 0.0.0.0 --port 8000
+    environment: { <<: *backend-env, X_TOKEN: "${X_TOKEN:-}" }
+    depends_on: *infra
+    restart: unless-stopped
+
+  league_api:
+    image: "ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER in .env}/onceo-league-api:${ONCEO_TAG:-latest}"
+    command: uvicorn main:app --host 0.0.0.0 --port 8001
+    environment: { <<: *backend-env, SERVICE_HOST: league_api }
+    depends_on: *infra
+    restart: unless-stopped
+
+  my_team_api:
+    image: "ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER in .env}/onceo-my-team-api:${ONCEO_TAG:-latest}"
+    command: uvicorn main:app --host 0.0.0.0 --port 8002
+    environment:
+      <<: *backend-env
+      SERVICE_HOST: my_team_api
+      NEXTAUTH_SECRET: "${NEXTAUTH_SECRET:-}"
+      # With the public address, SIMULATED_NOW is refused (docs/en/docker.md)
+      NEXTAUTH_URL: "${NEXTAUTH_URL:-}"
+    depends_on: *infra
+    restart: unless-stopped
+
+  user_api:
+    image: "ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER in .env}/onceo-user-api:${ONCEO_TAG:-latest}"
+    command: uvicorn main:app --host 0.0.0.0 --port 8003
+    environment: { <<: *backend-env, SERVICE_HOST: user_api, NEXTAUTH_SECRET: "${NEXTAUTH_SECRET:-}" }
+    depends_on: *infra
+    restart: unless-stopped
+
+  rules_api:
+    image: "ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER in .env}/onceo-rules-api:${ONCEO_TAG:-latest}"
+    environment: *backend-env
+    depends_on: *infra
+    restart: unless-stopped
+
+  # Real data importer, run by hand: docker compose run --rm fetch_rapidapi
+  fetch_rapidapi:
+    image: "ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER in .env}/onceo-fetch-rapidapi:${ONCEO_TAG:-latest}"
+    profiles: [tools]
+    environment: { <<: *backend-env, RAPIDAPI_KEY: "${RAPIDAPI_KEY:-}" }
+    depends_on: *infra
+
+  frontend:
+    image: "ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER in .env}/onceo-frontend:${ONCEO_TAG:-latest}"
+    environment:
+      API_URL: http://api:8000/api/v1
+      NEXTAUTH_URL: "${NEXTAUTH_URL:?Set NEXTAUTH_URL in .env}"
+      X_TOKEN: "${X_TOKEN:-}"
+      NEXTAUTH_SECRET: "${NEXTAUTH_SECRET:-}"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
+      LEGAL_OWNER: "${LEGAL_OWNER:-}"
+      LEGAL_CONTACT_EMAIL: "${LEGAL_CONTACT_EMAIL:-}"
+      LEGAL_ADDRESS: "${LEGAL_ADDRESS:-}"
+    # Only for the reverse proxy with HTTPS on the same server
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  rabbitmq_data:
