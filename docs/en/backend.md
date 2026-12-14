@@ -47,13 +47,13 @@ Paths are relative to `http://localhost:8000/api/v1` and all of them require `X-
 | `GET /league/players/{id}` | No | Player with statistics |
 | `GET /league/fixtures/{season}` | No | Matches of a season |
 | `GET /my-team/players?position=` | No | Selectable players: `Goalkeeper`, `Defender`, `Midfielder`, `Attacker` |
-| `GET`, `POST /my-team/teams` | Account with acceptance | List and create own teams. Creating outside the building period: 423, except the first one between matchdays |
-| `DELETE /my-team/teams` | Account with acceptance | Delete every own team and its squad |
+| `GET`, `POST /my-team/teams` | Account with acceptance | List and create own teams. With the squad closed: 423, except an account's first one between matchdays. The list has `points`, each team's total |
+| `DELETE /my-team/teams` | Account with acceptance | Delete every own team, its squad and its history |
 | `GET`, `PUT`, `DELETE /my-team/teams/{id}` | Account with acceptance | View, rename and delete an own team |
-| `GET`, `PUT /my-team/my-players/my-team/{id}` | Account with acceptance | View and replace an own team's squad. `PUT` takes a list of player ids (or of players, of which only `id` is used). 422 with the reason if a rule is broken; 423 while a matchday is played |
-| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Account with acceptance | Set or remove a starter, by the player's numeric `id`. 422 over the limits, 409 if the squad changed meanwhile |
-| `GET /my-team/my-players/my-team/{id}/matchdays` | Account with acceptance | Points of each matchday already started, with that moment's lineup, and the total |
-| `GET /my-team/calendar` | Account with acceptance | Whether changes are open, until when, and whether the account can create a team |
+| `GET`, `PUT /my-team/my-players/my-team/{id}` | Account with acceptance | View and replace an own team's squad. `PUT` takes a list of player ids (or of players, of which only `id` is used). 422 with the reason if a rule is broken; 423 if the players change while the squad is closed |
+| `POST`, `DELETE /my-team/my-players/my-team/{id}/starter/{player_id}` | Account with acceptance | Set or remove a starter, by the player's numeric `id`. 422 over the limits, 409 if the squad changed meanwhile, 423 while the starters are closed |
+| `GET /my-team/my-players/my-team/{id}/matchdays` | Account with acceptance | Points of each matchday already started, with that moment's lineup, and the total, read from the history |
+| `GET /my-team/calendar` | Account with acceptance | Whether the squad and the starters can change, until when, and whether the account can create a team. With `?team={id}`, that own team's squad (404 if it is not) |
 | `GET /users/legal` | No | Current version of the terms |
 | `GET /users/me` | Sign-in | Own account; 404 if it does not exist yet |
 | `POST /users/me` | Sign-in | Create the account, or complete an older one: `{name, age, accepted_version}` |
@@ -128,35 +128,43 @@ python -m unittest discover tests
 
 ## League calendar
 
-`my_team_api` closes changes while a matchday is played and calculates each team's points by matchday (spec 005).
+`my_team_api` applies the two locks and keeps each team's points in each match (specs 005 and 006).
 
-- **Matches:** it keeps a copy of each match (round, time and status) in `my_onceo.fixtures`. They arrive through the `onceo.my-fixtures` queue. The sample data load publishes them if they are missing. If you imported real matches before this version, process them again from the `fetch_rapidapi` menu.
-- **Matchdays:** grouped by `league.round`. A matchday starts with its first match and ends with its last plus `match_minutes`. A postponed match (after the middle of the next matchday) or one played early (before the middle of the previous one) neither opens nor closes changes.
-- **Lineups:** each change of squad or starters saves an entry in `teams.lineups`, with the server's time. Each match counts with the lineup in place when its matchday started, or when the match started if it was played early.
-- **Points:** `rules_api` sends each player's points in each match; `my_team_api` stores them in `player_scores.by_fixture`.
+- **Matches:** it keeps a copy of each match (round, time and status) in `my_onceo.fixtures`. They arrive through the `onceo.my-fixtures` queue. The sample data load publishes them if they are missing. If you imported real matches before 005, process them again from the `fetch_rapidapi` menu.
+- **Matchdays:** grouped by `league.round`. A matchday starts with its first match and ends with its last plus `match_minutes`. A postponed match (after the middle of the next matchday) or one played early (before the middle of the previous one) neither opens nor closes anything.
+- **Squad:** closed from the league's start minus `squad_lock_days` until its end, except in breaks. A team created with the squad closed (an account's first, between matchdays) saves `squad_open_until` and chooses its squad until the starters lock of its first matchday.
+- **Starters:** closed from each matchday's start minus `starters_lock_hours` until it ends. Saving the squad with the same players does not count as a squad change.
+- **Lineups:** each change saves an entry in `teams.lineups`, with the server's time. Each match counts with the lineup in place when its matchday started, or when the match started if it was played early.
+- **History:** `rules_api` sends each player's points in each match. `my_team_api` stores them in `player_scores.by_fixture` and rewrites `my_onceo.team_match_points`: one document per team and match, with each player's points, whether they were a starter, and the total. The team total, its matchdays and the totals of `GET /my-team/teams` come from there. On startup it fills in what is missing.
 
-### Setting the building periods
+### League in play
 
-They go in `microservices/my_team_api/settings.yml`, with times in the league's time zone:
+It lives in `my_onceo.leagues`. The first time it starts, `my_team_api` saves the one in `game.initial_league` of `microservices/my_team_api/settings.yml` (the 2023 season of the sample data). After that it is changed only with the command, without restarting:
 
-```yaml
-game:
-  league: 1032            # the league in play
-  leagues:
-    1032:
-      season: 2023
-      timezone: America/Argentina/Buenos_Aires
-      match_minutes: 120  # length of a match, to know when the matchday ends
-      building_periods:
-        - { start: "2023-07-01 00:00", end: "2023-08-17 18:00" }
-        - { start: "2023-11-15 00:00", end: "2023-11-24 12:00" }
+```powershell
+docker compose exec my_team_api python league_admin.py show
 ```
 
-1. Look at the season's match times in `GET /league/fixtures/{season}`.
-2. Pick days without matches: before the first matchday, or during a break.
-3. Restart `my_team_api` and open `GET /my-team/calendar` with an account.
+```powershell
+docker compose exec my_team_api python league_admin.py set --league 1032 --season 2023 --squad-lock-days 2 --starters-lock-hours 2 --current
+```
 
-If a period ends before it starts, overlaps another one, or the time zone does not exist, `my_team_api` does not start and `docker compose logs my_team_api` says why. If a period falls on a matchday, it is dropped: the log and `warnings` in `GET /my-team/calendar` say which one.
+| Option | What it is |
+|---|---|
+| `--league`, `--season` | Which league to change. Required |
+| `--start`, `--end` | Start and end, in the league's time (`YYYY-MM-DD HH:MM`). Required for a new league |
+| `--timezone` | IANA time zone. Default `America/Argentina/Buenos_Aires` |
+| `--squad-lock-days` | Days before the start when the squad closes |
+| `--starters-lock-hours` | Hours before each matchday when the starters close. Decimals allowed |
+| `--break "start,end"` | A break. Repeat it for each one; it replaces the previous ones |
+| `--no-breaks` | Removes the breaks |
+| `--current` | Marks it as the league in play and unmarks the others |
+
+1. Look at the season's match times in `GET /league/fixtures/{season}`.
+2. Set the start and end, and pick breaks on days without matches.
+3. Check the result with `show` or in `GET /my-team/calendar`.
+
+If something cannot work (end before start, negative days or hours, a time zone that does not exist, or a break that ends before it starts, falls outside the league, overlaps another one or has matches), the command saves nothing, says why and exits with code 2. With no league in play it exits with 1. If a match is moved into a break, the break is ignored: the log and `warnings` in `GET /my-team/calendar` say so.
 
 ## Running it
 

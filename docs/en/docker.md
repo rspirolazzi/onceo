@@ -150,20 +150,27 @@ It deletes the calculated scores (not users or teams) and generates them again. 
 
 ### Simulated date
 
-The sample data is from 2023 and all its matchdays are over. To try the building period, closed changes and points by matchday, set the game's time in the root `.env`, in Argentina time:
+The sample data is from 2023 and all its matchdays are over. To try the locks and points by matchday, set the game's time in the root `.env`, in Argentina time:
 
 ```dotenv
 SIMULATED_NOW=2023-08-10 12:00
 ```
 
-Then run `docker compose up -d my_team_api`. The time stays fixed: to move forward, change it and run it again. Some useful moments:
+Then run `docker compose up -d my_team_api`. The time stays fixed: to move forward, change it and run it again. The sample league closes the squad and the starters right at the start. To see the notices ahead of time, set lock days and hours ([League in play](backend.md#league-in-play)):
+
+```powershell
+docker compose exec my_team_api python league_admin.py set --league 1032 --season 2023 --squad-lock-days 2 --starters-lock-hours 2
+```
+
+With those values, some useful moments:
 
 | `SIMULATED_NOW` | What happens |
 |---|---|
-| `2023-08-10 12:00` | Building period: teams are created and squads built |
-| `2023-09-02 20:00` | Matchday 3 is being played: changes are closed |
+| `2023-08-10 12:00` | Before the league: teams are created and squads built |
+| `2023-08-16 12:00` | The squad is already closed; the starters are open |
+| `2023-09-02 20:00` | Matchday 3 is being played: squad and starters closed |
 | `2023-09-06 12:00` | Between matchdays: starters can change; only someone with no team can create one |
-| `2023-11-20 12:00` | Break with a building period |
+| `2023-11-20 12:00` | Break: the squad can change |
 
 It only works if `NEXTAUTH_URL` points to `localhost` or `127.0.0.1`: with any other address, `my_team_api` does not start. Delete the line to go back to the real time.
 

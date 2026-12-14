@@ -81,15 +81,20 @@ comunicación entre servicios.
   delanteros.
 - Los titulares MUST ser como máximo 11: 1 arquero, 4 defensores, 4 mediocampistas y 4 delanteros.
 - El total del equipo MUST sumar solo a los titulares.
-- Los equipos MUST armarse solo dentro del período de armado de su liga, que tiene fecha de inicio y
-  de fin. Ese período MUST estar en la configuración de cada liga y MUST caer en fechas en que esa
-  liga no se juega.
-- Como excepción, quien todavía no tiene un equipo en una liga ya empezada MUST poder armar el primero
-  entre fechas. Ese equipo suma desde la fecha siguiente, sin puntos de las anteriores.
-- Los cambios en un equipo MUST permitirse solo hasta el comienzo de cada fecha. Una fecha es la ronda
-  de partidos en la que los equipos suman puntos, y comienza con su primer partido.
-- Cada fecha MUST sumar solo los puntos de quienes eran titulares cuando comenzó. Un cambio posterior
-  MUST NOT modificar los puntos de las fechas ya comenzadas.
+- Cada liga en juego MUST tener guardados su inicio, su final, los días de cierre del plantel, las horas de
+  cierre de los titulares y sus recesos. Cambiarlos MUST NOT requerir cambiar el código.
+- El plantel MUST quedar fijo desde el inicio de la liga menos los días de cierre hasta su final. Solo MUST poder
+  cambiarse fuera de ese lapso y durante los recesos de la liga, que MUST NOT tener partidos.
+- Como excepción, quien no tiene un equipo en una liga ya empezada MUST poder crear uno entre fechas y elegir su
+  plantel. Ese equipo suma desde la fecha siguiente, sin puntos de las anteriores, y su plantel queda fijo como el
+  de los demás.
+- Los titulares MUST poder cambiarse solo hasta las horas de cierre antes del comienzo de cada fecha, y MUST
+  volver a abrirse cuando esa fecha termina. Una fecha es la ronda de partidos en la que los equipos suman puntos, y
+  comienza con su primer partido.
+- Cada fecha MUST sumar solo los puntos de quienes eran titulares cuando cerraron sus titulares. Un cambio
+  posterior MUST NOT modificar los puntos de las fechas ya cerradas.
+- Lo que sumó cada equipo en cada partido, jugador por jugador, MUST quedar guardado. Ese historial solo MUST
+  cambiar si se corrigen las estadísticas del partido, y el total del equipo MUST ser la suma de su historial.
 
 **Razón**: los usuarios tienen que poder verificar sus puntos con las reglas publicadas, y nadie debe
 poder armar o cambiar su equipo cuando ya conoce los resultados.
@@ -160,4 +165,4 @@ poder armar o cambiar su equipo cuando ya conoce los resultados.
 - **Código anterior**: los incumplimientos previos a la ratificación MUST corregirse con trabajo
   planificado, y los cambios nuevos MUST NOT agravarlos.
 
-**Version**: 1.4.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-11
+**Version**: 1.5.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-12

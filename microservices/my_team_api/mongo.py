@@ -40,6 +40,17 @@ class MongoDB:
         await migrate_squads(db)
         # Teams from before spec 005 keep their points
         await add_first_lineups(db)
+        # The league in play is stored data since spec 006. A wrong initial league stops the service
+        from game_calendar import CalendarConfigError
+        from migrations import add_first_league, fill_history
+        try:
+            await add_first_league(db, (config.get("game") or {}).get("initial_league"))
+        except CalendarConfigError as error:
+            import sys
+            sys.exit(f"Configuración del calendario: {error}")
+        await db["team_match_points"].create_index("team_id")
+        await db["team_match_points"].create_index([("league_id", 1), ("season", 1), ("matchday", 1)])
+        await fill_history(db)
         # Images and injury status saved before they were removed (data_policy.py)
         await clean_database_async(db)
         # Verificar y crear la colección "teams" si no existe

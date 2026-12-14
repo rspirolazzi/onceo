@@ -13,21 +13,29 @@ export default function RulesPage() {
                 <h2>2. Calendario</h2>
                 <p>
                     Una <strong>fecha</strong> es una ronda de partidos de la liga: empieza con su primer partido y termina con el
-                    último. Los equipos se crean en el <strong>período de armado</strong> de la liga, en días sin partidos. Si
-                    todavía no tenés equipo y la liga ya empezó, podés crear el primero entre fechas: suma desde la fecha
-                    siguiente.
+                    último.
                 </p>
                 <p>
-                    El plantel y los titulares se cambian hasta que empieza cada fecha. <strong>Mientras se juega, los cambios
-                    están cerrados</strong> y se abren cuando termina. <strong>Cada fecha suma solo a quienes eran titulares cuando
-                    empezó</strong>, y el total del equipo es la suma de sus fechas. Un partido postergado suma en su fecha con
-                    los titulares del comienzo de esa fecha; uno adelantado, con los del momento en que empezó.
+                    <strong>El plantel queda fijo mientras se juega la liga</strong>: desde unos días antes de que empiece hasta que
+                    termina, no podés agregar ni quitar jugadores. Se vuelve a abrir en los recesos de la liga, si los hay. Si
+                    todavía no tenés equipo y la liga ya empezó, podés crear el primero entre fechas y elegir su plantel: suma
+                    desde la fecha siguiente y después su plantel también queda fijo.
+                </p>
+                <p>
+                    <strong>Los titulares se cambian hasta unas horas antes de cada fecha</strong>. Desde ese momento y mientras se
+                    juega, están cerrados; se abren cuando termina. La pantalla de tu equipo dice hasta cuándo podés cambiar cada
+                    cosa, en hora argentina.
+                </p>
+                <p>
+                    <strong>Cada fecha suma solo a quienes eran titulares cuando se cerraron los titulares</strong>, y el total del
+                    equipo es la suma de lo que hizo en cada partido. Un partido postergado suma en su fecha con esos mismos
+                    titulares; uno adelantado, con los del momento en que empezó.
                 </p>
             </section>
             <section>
                 <h2>3. Puntuación</h2>
                 <p>
-                    Tus jugadores suman o restan según lo que hicieron en cada partido real. En cada fecha, tu equipo suma solo a los titulares que tenía cuando empezó.
+                    Tus jugadores suman o restan según lo que hicieron en cada partido real. En cada fecha, tu equipo suma solo a los titulares que tenía cuando se cerraron los cambios de titulares.
                 </p>
                 <table className="table mt-4">
                     <thead>

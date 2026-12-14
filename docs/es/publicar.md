@@ -64,6 +64,6 @@ Esta configuración es para desarrollo local. Para producción hacen falta:
 
 ## 7. Antes de abrir
 
-- Configurá los períodos de armado de la temporada en curso: [Calendario de la liga](backend.md#calendario-de-la-liga). Sin partidos de esa temporada no hay fechas ni cierre.
+- Cargá la liga en curso con `league_admin.py`: inicio, final, días de cierre del plantel, horas de cierre de los titulares y recesos ([Liga en juego](backend.md#liga-en-juego)). La de ejemplo es la temporada 2023. Sin partidos de la temporada en curso no hay fechas ni cierre de titulares.
 - `SIMULATED_NOW` no va en una instalación pública: con `NEXTAUTH_URL` público, `my_team_api` no arranca si está definida.
 - Pasá los escenarios de [quickstart.md](../../specs/003-public-release/quickstart.md) en una instalación aparte.

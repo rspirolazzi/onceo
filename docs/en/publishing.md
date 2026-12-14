@@ -64,6 +64,6 @@ This setup is for local development. Production needs:
 
 ## 7. Before opening
 
-- Set the building periods of the current season: [League calendar](backend.md#league-calendar). Without that season's matches there are no matchdays and nothing closes.
+- Load the current league with `league_admin.py`: start, end, squad lock days, starters lock hours and breaks ([League in play](backend.md#league-in-play)). The sample one is the 2023 season. Without the current season's matches there are no matchdays and the starters never close.
 - `SIMULATED_NOW` does not belong in a public installation: with a public `NEXTAUTH_URL`, `my_team_api` does not start if it is set.
 - Run the scenarios in [quickstart.md](../../specs/003-public-release/quickstart.md) on a separate installation.

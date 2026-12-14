@@ -3,13 +3,20 @@ import React from "react";
 import { Alert } from "react-bootstrap";
 import { CalendarStatus } from "@/lib/calendar";
 
-/** Whether the team can change now and until when (spec 005, US4). */
+/** Whether the squad and the starters can change now, and until when (spec 006, FR-020). */
 export default function CalendarNotice({ calendar }: { calendar: CalendarStatus | null }) {
     if (!calendar) return null;
+    const { squad, starters } = calendar;
     return (
-        <Alert variant={calendar.changes_open ? "info" : "warning"} className="mb-4" role="status">
-            {!calendar.changes_open && <strong>Cambios cerrados. </strong>}
-            {calendar.message}
+        <Alert variant={squad.open && starters.open ? "info" : "warning"} className="mb-4" role="status">
+            <p className="mb-1">
+                <strong>{starters.open ? "Titulares: " : "Titulares cerrados. "}</strong>
+                {starters.message}
+            </p>
+            <p className="mb-0">
+                <strong>{squad.open ? "Plantel: " : "Plantel cerrado. "}</strong>
+                {squad.message}
+            </p>
         </Alert>
     );
 }

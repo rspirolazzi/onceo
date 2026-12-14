@@ -1,7 +1,7 @@
 """From microservices/my_team_api: python -m unittest discover tests
 
 Each matchday adds up only who were starters when it started; later changes never change it (spec 005,
-FR-009 to FR-011 and FR-016).
+FR-009 to FR-011 and FR-016). Since spec 006 the points are read from the saved history.
 """
 import unittest
 from datetime import timedelta
@@ -13,7 +13,7 @@ from mongomock_motor import AsyncMongoMockClient
 from test_ownership import ANA, BRUNO, bearer, main
 from migrations import OLD, add_first_lineups
 from services.player_scores_service import PlayerScoresService
-from support import art, match, set_time, use_database
+from support import art, match, save_league, set_time, use_database
 
 DAY = art("2024-03-01 18:00")
 # Round 1: 11, 12 and 14 on day 1, 13 postponed to day 20. Round 2: 21 and 22, and 23 advanced to day 1.
@@ -27,7 +27,9 @@ MATCHES = [
 POINTS = {1: {11: 5, 13: 7, 21: 1, 23: 2}, 2: {11: 3, 21: 6}, 3: {22: 10}}
 
 
-class MatchdaysTest(unittest.TestCase):
+class MatchdaysBase(unittest.TestCase):
+    """A database mock with the matches of MATCHES and the points of POINTS. Shared with test_history.py."""
+
     @classmethod
     def setUpClass(cls):
         cls.client = TestClient(main.app)
@@ -42,13 +44,14 @@ class MatchdaysTest(unittest.TestCase):
         cls.client.__exit__(None, None, None)
 
     def setUp(self):
-        for name in ("teams", "players", "fixtures", "player_scores"):
+        for name in ("teams", "players", "fixtures", "player_scores", "team_match_points", "leagues"):
             self.run_async(self.db[name].delete_many({}))
+        # The 2023 league: these 2024 matches are after its end, with the squad open
+        self.run_async(save_league(self.db))
         self.run_async(self.db["fixtures"].insert_many([dict(m) for m in MATCHES]))
         self.run_async(self.db["players"].insert_many([
             {"id": i, "name": f"Jugador {i}", "statistics": [{"games": {"position": "Defender"}}]} for i in POINTS
         ]))
-        self.send_points("2024-04-01T00:00:00+00:00")
 
     def run_async(self, coroutine):
         async def wait():
@@ -79,6 +82,8 @@ class MatchdaysTest(unittest.TestCase):
 
     def matchdays(self, user, team, when=DAY + timedelta(days=30)):
         set_time(when)
+        # rules_api sends the points after the matches (an equal or older calculation is ignored)
+        self.send_points("2024-04-01T00:00:00+00:00")
         return self.client.get(f"/my-players/my-team/{team}/matchdays", headers=bearer(user)).json()
 
     def ana_team(self):
@@ -88,6 +93,8 @@ class MatchdaysTest(unittest.TestCase):
         self.change(ANA, team, DAY + timedelta(days=3), starters=[2], benched=[1])
         return team
 
+
+class MatchdaysTest(MatchdaysBase):
     def test_each_matchday_counts_its_own_starters(self):
         result = self.matchdays(ANA, self.ana_team())
         second, first = result["matchdays"]
