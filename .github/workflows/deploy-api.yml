@@ -1,0 +1,35 @@
+# Gateway: the only entry to the backend. Builds and deploys microservices/api (docs/en/deploy.md).
+name: Deploy api
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "microservices/api/**"
+      - "microservices/Dockerfile"
+      - "microservices/service_config.py"
+      - "microservices/data_policy.py"
+      - "microservices/wait_for_rabbitmq.py"
+      - "microservices/requirements-dev.txt"
+      - "microservices/tests/**"
+      - ".github/workflows/_python-service.yml"
+      - ".github/workflows/deploy-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+jobs:
+  service:
+    uses: ./.github/workflows/_python-service.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      folder: api
+      service: api
+    secrets: inherit

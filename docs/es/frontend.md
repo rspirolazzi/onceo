@@ -127,7 +127,7 @@ Para comprobar la conexión, <http://localhost:3000/api/v1/league/teams> debe de
 
 ## Problemas conocidos
 
-- El código tiene errores de tipos (por ejemplo, `session.user.jwt` no está declarado), por lo que `npm run build` puede fallar. La imagen Docker los omite con `SKIP_BUILD_CHECKS=1`.
+- El código tiene errores de tipos (por ejemplo, `session.user.jwt` no está declarado), por lo que `npm run build` puede fallar. `npm run lint` también marca errores (tipos `any`). La imagen Docker y el workflow de despliegue omiten los dos controles; las pruebas sí se ejecutan.
 - `lib/backend.ts` y los callbacks de NextAuth imprimen tokens y datos del usuario en la consola del servidor.
 - El JWT del backend vence a las 24 horas y la sesión web a los 30 días. Pasado un día hay que volver a entrar para usar **Mis equipos**.
 - El proxy reenvía el `Content-Length` original pero vuelve a serializar el cuerpo. Un cliente que envíe JSON con espacios (Postman, curl) puede quedar esperando. Los navegadores no se ven afectados.

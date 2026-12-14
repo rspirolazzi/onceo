@@ -1,0 +1,35 @@
+# Users' teams, squads, calendar and points by matchday. Builds and deploys microservices/my_team_api (docs/en/deploy.md).
+name: Deploy my_team_api
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "microservices/my_team_api/**"
+      - "microservices/Dockerfile"
+      - "microservices/service_config.py"
+      - "microservices/data_policy.py"
+      - "microservices/wait_for_rabbitmq.py"
+      - "microservices/requirements-dev.txt"
+      - "microservices/tests/**"
+      - ".github/workflows/_python-service.yml"
+      - ".github/workflows/deploy-my-team-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-my-team-api
+  cancel-in-progress: false
+
+jobs:
+  service:
+    uses: ./.github/workflows/_python-service.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      folder: my_team_api
+      service: my_team_api
+    secrets: inherit

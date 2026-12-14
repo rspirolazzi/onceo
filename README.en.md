@@ -153,3 +153,4 @@ If you already had it installed under the project's former name, [move your data
 - [Backend](docs/en/backend.md)
 - [Personal data](docs/en/personal-data.md)
 - [Publishing Onceo](docs/en/publishing.md)
+- [Deploying Onceo](docs/en/deploy.md)
