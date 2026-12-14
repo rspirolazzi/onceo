@@ -20,8 +20,9 @@ export default function MyTeamView({ teamId }: MyTeamViewProps) {
     const [loading, setLoading] = useState(true);
     const [resultado, setResultado] = useState<"guardado" | "error" | null>(null);
     const [error, setError] = useState("");
-    const calendar = useCalendar();
-    const closed = calendar?.changes_open === false;
+    const calendar = useCalendar(teamId);
+    // The squad stays fixed while the league is played (spec 006)
+    const closed = calendar?.squad.open === false;
 
     useEffect(() => {
         async function fetchTeam() {

@@ -29,7 +29,7 @@ The web interface is in Spanish. This guide uses the labels as they appear on sc
 2. From the menu on your picture, choose **Mis equipos** (my teams), then **Crear equipo** (create team). Give it a name (unaccented letters, numbers and spaces).
 3. Use the **Armar plantel** (build squad) button to build the squad: up to 3 goalkeepers, 4 defenders, 4 midfielders and 4 attackers. Press **Guardar plantel** (save squad).
 4. Use the **Titulares y puntos** (starters and points) button to pick the 11 starters: up to 1 goalkeeper, 4 defenders, 4 midfielders and 4 attackers. They appear on the pitch.
-5. The same screen shows whether you can make changes and until when, each player's season points, and your team's points in each matchday.
+5. The same screen shows until when you can change the squad and the starters, each player's season points, and your team's points in each matchday. **Mis equipos** (my teams) shows each team's total.
 
 A player's season points help you pick them: your team only adds what your starters do from the moment you pick them, matchday by matchday.
 
@@ -40,10 +40,10 @@ These are the rules the system applies today.
 ### Calendar
 
 - A **matchday** is a round of league matches. It starts with its first match and ends with its last.
-- Teams are created in the league's **building period**, which falls on days without matches.
-- If you have no team yet and the league has started, you can create your first one **between matchdays**. It scores from the next matchday, without the points of earlier ones.
-- The squad and the starters can change until each matchday starts. **While a matchday is played, changes are closed**: they open again when it ends. Your team's screen says which matchday is next and until when you can make changes, in Argentina time.
-- A postponed match does not keep changes closed: it counts in its matchday, with the starters there were when that matchday started. A match played early counts with the starters there were when that match started.
+- **The squad stays fixed while the league is played.** From some days before the start until the end you cannot add or remove players, except in the league's **breaks**. Onceo's administrator sets the days and the breaks.
+- Teams are created while the squad is open. If you have no team yet and the league has started, you can create your first one **between matchdays** and choose its squad. It scores from the next matchday, without the points of earlier ones, and then its squad stays fixed.
+- **Starters can change until some hours before each matchday.** From then and while it is played they are closed; they open when the matchday ends. Your team's screen says until when you can change the squad and the starters, in Argentina time.
+- A postponed match does not keep the starters closed: it counts in its matchday, with that matchday's starters. A match played early counts with the starters there were when that match started.
 - Renaming or deleting a team is always allowed.
 
 ### Team and squad
@@ -65,9 +65,9 @@ These are the rules the system applies today.
 ### Starters
 
 - Within those limits you can play, for example, 4-4-2, 4-3-3 or 3-4-3.
-- **Each matchday counts only who were starters when it started.** Substitutes' points are shown but not added.
-- A change counts from the next matchday: it never changes the points of a matchday that has started.
-- The team total is the sum of its matchdays.
+- **Each matchday counts only who were starters when the starters closed.** Substitutes' points are shown but not added.
+- A change counts from the next matchday: it never changes the points of a closed matchday.
+- Onceo keeps what your team scored in each match. The team total is the sum of that history.
 - Between matchdays you can change starters as often as you like.
 - **You are responsible for your starters.** Onceo does not report injuries, suspensions or call-ups: check who plays before each matchday.
 

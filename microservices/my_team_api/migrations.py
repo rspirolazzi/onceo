@@ -55,3 +55,27 @@ async def add_first_lineups(db) -> int:
     if added:
         logger.info("Added the first lineup of %s teams", added)
     return added
+
+
+async def add_first_league(db, initial: dict | None) -> bool:
+    """The first league in play, from settings.yml, only while my_onceo.leagues is empty (spec 006, R3)."""
+    if await db["leagues"].find_one({}, {"_id": 1}) is not None or not initial:
+        return False
+    from services.league_service import LeagueService
+    service = LeagueService()
+    service.db = db
+    league = await service.save(dict(initial), current=True)
+    logger.info("Saved the first league in play: %s", league.key)
+    return True
+
+
+async def fill_history(db) -> int:
+    """Every team's points in every match already started, as the 005 showed them (FR-025)."""
+    from services.calendar_service import CalendarService
+    from services.history_service import HistoryService
+    calendar_service, history = CalendarService(), HistoryService()
+    calendar_service.db = history.db = db
+    kept = await history.refresh_all(await calendar_service.calendar())
+    if kept:
+        logger.info("History up to date: %s team matches", kept)
+    return kept

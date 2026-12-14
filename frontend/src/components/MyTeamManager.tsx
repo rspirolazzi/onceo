@@ -31,8 +31,9 @@ export default function MyTeamManager({ teamId }: MyTeamManagerProps) {
     const [message, setMessage] = useState<string | null>(null);
     const [highlightedPlayer, setHighlightedPlayer] = useState<number | null>(null); // Estado para el jugador resaltado
     const [matchdays, setMatchdays] = useState<{ total: number; matchdays: Matchday[] }>({ total: 0, matchdays: [] });
-    const calendar = useCalendar();
-    const closed = calendar?.changes_open === false;
+    const calendar = useCalendar(teamId);
+    // Only the starters change here; the squad is chosen in MyTeamView
+    const closed = calendar?.starters.open === false;
 
     const loadPlayers = async () => {
         const playersResponse = await apiFrontend.get<Player[]>(`/my-team/my-players/my-team/${teamId}`);

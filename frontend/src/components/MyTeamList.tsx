@@ -5,6 +5,9 @@ import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { MyTeam } from "../../models/MyTeams";
 
+// The team's total: the sum of its starters' points in each match (spec 006)
+const puntos = (valor: number) => valor.toLocaleString("es-AR", { maximumFractionDigits: 1 });
+
 export default function MyTeamList() {
     const { status } = useSession();
     const [teams, setTeams] = useState<MyTeam[]>([]);
@@ -50,7 +53,12 @@ export default function MyTeamList() {
                 <ul className="mis-equipos">
                     {teams.map((team) => (
                         <li key={team._id}>
-                            <h2 className="h4 mb-0">{team.name}</h2>
+                            <div>
+                                <h2 className="h4 mb-0">{team.name}</h2>
+                                <p className="mb-0 text-secondary">
+                                    Puntos: <strong className="text-body">{puntos(Number(team.points || 0))}</strong>
+                                </p>
+                            </div>
                             <div className="d-flex flex-wrap gap-2">
                                 <Link href={`/my-team/${team._id}/view`} className="btn btn-outline-dark">Armar plantel</Link>
                                 <Link href={`/my-team/${team._id}/manage`} className="btn btn-primary">Titulares y puntos</Link>

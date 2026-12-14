@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 from pymongo.errors import DuplicateKeyError
 
 from mongo import MongoDB
+from services.calendar_service import CalendarService
+from services.history_service import HistoryService
 
 
 def parse_time(value) -> datetime:
@@ -21,6 +23,8 @@ def parse_time(value) -> datetime:
 class PlayerScoresService:
     def __init__(self):
         self.db = MongoDB.get_database()
+        self.calendar = CalendarService()
+        self.history = HistoryService()
 
     async def apply(self, message: dict) -> bool:
         """Saves the player's points, unless a newer calculation is already saved."""
@@ -45,4 +49,10 @@ class PlayerScoresService:
         except DuplicateKeyError:
             # The player already has a newer or equal calculation
             return False
-        return bool(result.matched_count or result.upserted_id is not None)
+        saved = bool(result.matched_count or result.upserted_id is not None)
+        if saved and isinstance(message.get("fixtures"), list):
+            # The teams that had the player keep what they scored in each match (spec 006)
+            self.calendar.db = self.history.db = self.db
+            await self.history.refresh_player(player_id, [int(f["fixture_id"]) for f in message["fixtures"]],
+                                              await self.calendar.calendar())
+        return saved

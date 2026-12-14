@@ -11,11 +11,13 @@ describe("RulesPage", () => {
         expect(screen.getByText(/no informa lesiones, suspensiones ni convocatorias/)).toBeDefined();
     });
 
-    it("explains the building period, when changes close and points by matchday", () => {
+    it("explains the squad lock, the starters lock and points by matchday", () => {
         const { container } = render(<RulesPage />);
-        expect(container.textContent).toMatch(/período de armado/);
-        expect(container.textContent).toMatch(/Mientras se juega, los cambios\s+están cerrados/);
-        expect(container.textContent).toMatch(/Cada fecha suma solo a quienes eran titulares cuando\s+empezó/);
+        expect(container.textContent).toMatch(/El plantel queda fijo mientras se juega la liga/);
+        expect(container.textContent).toMatch(/recesos/);
+        expect(container.textContent).toMatch(/Los titulares se cambian hasta unas horas antes de cada fecha/);
+        expect(container.textContent).toMatch(/Cada fecha suma solo a quienes eran titulares cuando se cerraron los titulares/);
+        expect(container.textContent).not.toMatch(/período de armado/);
     });
 
     it("does not announce prizes", () => {
